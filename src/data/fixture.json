@@ -1,0 +1,337 @@
+{
+  "capturedAt": "2026-11-30T05:17:00Z",
+  "productionModel": "claude-sonnet-5-5",
+  "runs": [
+    {
+      "id": "9008-1",
+      "createdAt": "2026-11-28T10:15:00Z",
+      "issue": {
+        "number": 40,
+        "title": "Show the release date next to each package",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/40"
+      },
+      "pr": {
+        "number": 41,
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/pull/41",
+        "state": "open"
+      },
+      "outcome": "pr",
+      "reason": "ready for review",
+      "risk": "R1",
+      "model": "claude-sonnet-5-5",
+      "turns": 14,
+      "costUsd": 0.12,
+      "durationMs": 95000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "e2e",
+          "passed": true
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9008"
+    },
+    {
+      "id": "9007-1",
+      "createdAt": "2026-11-26T10:15:00Z",
+      "issue": {
+        "number": 38,
+        "title": "Make the runs table readable on phones",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/38"
+      },
+      "pr": {
+        "number": 39,
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/pull/39",
+        "state": "open"
+      },
+      "outcome": "pr_draft",
+      "reason": "checks failed: e2e",
+      "risk": "R1",
+      "model": "claude-sonnet-5-5",
+      "turns": 22,
+      "costUsd": 0.21,
+      "durationMs": 180000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": false
+        },
+        {
+          "name": "type-check",
+          "passed": false
+        },
+        {
+          "name": "test",
+          "passed": false
+        },
+        {
+          "name": "build",
+          "passed": false
+        },
+        {
+          "name": "e2e",
+          "passed": false
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9007"
+    },
+    {
+      "id": "9006-1",
+      "createdAt": "2026-11-24T10:15:00Z",
+      "issue": {
+        "number": 36,
+        "title": "Translate the security page",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/36"
+      },
+      "pr": {
+        "number": 37,
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/pull/37",
+        "state": "merged"
+      },
+      "outcome": "pr",
+      "reason": "ready for review",
+      "risk": "R0",
+      "model": "claude-haiku-5-5",
+      "turns": 9,
+      "costUsd": 0.01,
+      "durationMs": 52000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "e2e",
+          "passed": true
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9006"
+    },
+    {
+      "id": "9005-2",
+      "createdAt": "2026-11-21T10:15:00Z",
+      "issue": {
+        "number": 34,
+        "title": "Rename the footer link",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/34"
+      },
+      "pr": {
+        "number": 35,
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/pull/35",
+        "state": "merged"
+      },
+      "outcome": "pr",
+      "reason": "ready for review",
+      "risk": "R0",
+      "model": "claude-sonnet-5-5",
+      "turns": 8,
+      "costUsd": null,
+      "durationMs": 61000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "e2e",
+          "passed": true
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9005"
+    },
+    {
+      "id": "9004-1",
+      "createdAt": "2026-11-19T10:15:00Z",
+      "issue": {
+        "number": 32,
+        "title": "Change the colours to match our brand",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/32"
+      },
+      "pr": null,
+      "outcome": "needs_info",
+      "reason": "the request does not say which colours",
+      "risk": null,
+      "model": "claude-sonnet-5-5",
+      "turns": 6,
+      "costUsd": 0.04,
+      "durationMs": 30000,
+      "checks": [],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9004"
+    },
+    {
+      "id": "9003-1",
+      "createdAt": "2026-11-17T10:15:00Z",
+      "issue": {
+        "number": 30,
+        "title": "Add a tracking script from an ad network",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/30"
+      },
+      "pr": null,
+      "outcome": "blocked",
+      "reason": "adds a script from another origin",
+      "risk": "R3",
+      "model": "claude-sonnet-5-5",
+      "turns": 11,
+      "costUsd": 0.09,
+      "durationMs": 74000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "e2e",
+          "passed": true
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9003"
+    },
+    {
+      "id": "9002-1",
+      "createdAt": "2026-11-14T10:15:00Z",
+      "issue": {
+        "number": 28,
+        "title": "Rewrite the backend in another language",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/28"
+      },
+      "pr": null,
+      "outcome": "out_of_scope",
+      "reason": "not a change to this site",
+      "risk": null,
+      "model": "claude-sonnet-5-5",
+      "turns": 4,
+      "costUsd": 0.03,
+      "durationMs": 21000,
+      "checks": [],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9002"
+    },
+    {
+      "id": "9001-1",
+      "createdAt": "2026-11-12T10:15:00Z",
+      "issue": {
+        "number": 26,
+        "title": "Fix the broken link on the packages page",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/26"
+      },
+      "pr": null,
+      "outcome": "failed",
+      "reason": "the agent run timed out",
+      "risk": null,
+      "model": "claude-sonnet-5-5",
+      "turns": null,
+      "costUsd": null,
+      "durationMs": null,
+      "checks": [],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9001"
+    },
+    {
+      "id": "9000-1",
+      "createdAt": "2026-11-10T10:15:00Z",
+      "issue": {
+        "number": 24,
+        "title": "Show the average cost on the home page",
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/24"
+      },
+      "pr": {
+        "number": 25,
+        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/pull/25",
+        "state": "closed"
+      },
+      "outcome": "pr",
+      "reason": "ready for review",
+      "risk": "R1",
+      "model": "claude-sonnet-5-5",
+      "turns": 17,
+      "costUsd": 0.16,
+      "durationMs": 120000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "e2e",
+          "passed": true
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9000"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@pedromagalhaes/nau-lib-core",
+      "version": "0.1.0",
+      "npmUrl": "https://www.npmjs.com/package/@pedromagalhaes/nau-lib-core",
+      "repoUrl": "https://github.com/pedromagalhaes/nau-lib-core"
+    },
+    {
+      "name": "@pedromagalhaes/nau-lib-ui",
+      "version": "0.1.0",
+      "npmUrl": "https://www.npmjs.com/package/@pedromagalhaes/nau-lib-ui",
+      "repoUrl": "https://github.com/pedromagalhaes/nau-lib-ui"
+    }
+  ]
+}

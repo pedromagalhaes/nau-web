@@ -1,0 +1,86 @@
+import { RISK_LEVELS, RUN_OUTCOMES, type SiteData } from './types.ts'
+
+type Check = (value: unknown) => boolean
+
+const isString: Check = (v) => typeof v === 'string'
+const isNumber: Check = (v) => typeof v === 'number' && Number.isFinite(v)
+const isBool: Check = (v) => typeof v === 'boolean'
+const isDate: Check = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v))
+const startsWith =
+  (...prefixes: string[]): Check =>
+  (v) =>
+    typeof v === 'string' && prefixes.some((prefix) => v.startsWith(prefix))
+// Snapshot links end up in hrefs, so they must point where the site says they do.
+const SANDBOX = 'https://github.com/pedromagalhaes/ai-delivery-sandbox/'
+const isSandboxUrl = startsWith(SANDBOX)
+const orNull =
+  (check: Check): Check =>
+  (v) =>
+    v === null || check(v)
+const oneOf =
+  (values: readonly string[]): Check =>
+  (v) =>
+    typeof v === 'string' && values.includes(v)
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
+
+function field(obj: Record<string, unknown>, key: string, check: Check, path: string) {
+  if (!(key in obj) || !check(obj[key])) throw new Error(`Invalid site data at ${path}.${key}`)
+}
+
+function list(value: unknown, path: string): unknown[] {
+  if (!Array.isArray(value)) throw new Error(`Invalid site data at ${path}`)
+  return value
+}
+
+function object(value: unknown, path: string): Record<string, unknown> {
+  if (!isObject(value)) throw new Error(`Invalid site data at ${path}`)
+  return value
+}
+
+// Checks the snapshot at build time, so a bad capture fails the deploy instead of the page.
+export function validateSiteData(value: unknown): SiteData {
+  const data = object(value, 'root')
+  field(data, 'capturedAt', isDate, 'root')
+  field(data, 'productionModel', isString, 'root')
+
+  list(data.runs, 'runs').forEach((item, i) => {
+    const path = `runs[${i}]`
+    const run = object(item, path)
+    field(run, 'id', isString, path)
+    field(run, 'createdAt', isDate, path)
+    const issue = object(run.issue, `${path}.issue`)
+    field(issue, 'number', isNumber, `${path}.issue`)
+    field(issue, 'title', isString, `${path}.issue`)
+    field(issue, 'url', isSandboxUrl, `${path}.issue`)
+    if (run.pr !== null) {
+      const pr = object(run.pr, `${path}.pr`)
+      field(pr, 'number', isNumber, `${path}.pr`)
+      field(pr, 'url', isSandboxUrl, `${path}.pr`)
+      field(pr, 'state', oneOf(['open', 'merged', 'closed']), `${path}.pr`)
+    }
+    field(run, 'outcome', oneOf(RUN_OUTCOMES), path)
+    field(run, 'reason', isString, path)
+    field(run, 'risk', orNull(oneOf(RISK_LEVELS)), path)
+    field(run, 'model', isString, path)
+    field(run, 'turns', orNull(isNumber), path)
+    field(run, 'costUsd', orNull(isNumber), path)
+    field(run, 'durationMs', orNull(isNumber), path)
+    field(run, 'runUrl', isSandboxUrl, path)
+    list(run.checks, `${path}.checks`).forEach((c, j) => {
+      const check = object(c, `${path}.checks[${j}]`)
+      field(check, 'name', isString, `${path}.checks[${j}]`)
+      field(check, 'passed', isBool, `${path}.checks[${j}]`)
+    })
+  })
+
+  list(data.packages, 'packages').forEach((item, i) => {
+    const path = `packages[${i}]`
+    const pkg = object(item, path)
+    for (const key of ['name', 'version']) field(pkg, key, isString, path)
+    field(pkg, 'npmUrl', startsWith('https://www.npmjs.com/package/'), path)
+    field(pkg, 'repoUrl', startsWith('https://github.com/pedromagalhaes/'), path)
+  })
+
+  return data as unknown as SiteData
+}

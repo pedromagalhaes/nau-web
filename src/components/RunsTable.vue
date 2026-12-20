@@ -1,0 +1,147 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useLocale } from '@/composables/useLocale'
+import type { RunSortKey, SortDirection } from '@/composables/useRunFilters'
+import { formatDate, formatDuration, formatUsd } from '@/data/format'
+import type { RunEntry } from '@/data/types'
+
+const props = defineProps<{
+  runs: RunEntry[]
+  sort: RunSortKey
+  direction: SortDirection
+}>()
+const emit = defineEmits<{ sort: [key: RunSortKey] }>()
+const { locale, t } = useLocale()
+
+const columns = ['date', 'issue', 'outcome', 'risk', 'model', 'cost', 'duration'] as const
+type Column = (typeof columns)[number]
+
+function isSortKey(key: Column): key is RunSortKey {
+  return key === 'date' || key === 'cost' || key === 'duration'
+}
+
+function ariaSort(key: RunSortKey) {
+  if (props.sort !== key) return 'none'
+  return props.direction === 'asc' ? 'ascending' : 'descending'
+}
+
+const rows = computed(() =>
+  props.runs.map((run) => ({
+    run,
+    date: formatDate(run.createdAt, locale.value),
+    outcome: t.value.runs.outcomes[run.outcome],
+    risk: run.risk ?? '-',
+    cost: formatUsd(run.costUsd, locale.value),
+    duration: formatDuration(run.durationMs, locale.value),
+  })),
+)
+</script>
+
+<template>
+  <div class="runs-table">
+    <table class="runs-table__table">
+      <caption class="runs-table__caption">
+        {{
+          t.runs.caption
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th
+            v-for="column in columns"
+            :key="column"
+            scope="col"
+            :aria-sort="isSortKey(column) ? ariaSort(column) : undefined"
+          >
+            <button
+              v-if="isSortKey(column)"
+              type="button"
+              class="runs-table__sort"
+              @click="emit('sort', column)"
+            >
+              {{ t.runs.columns[column] }}
+              <span aria-hidden="true" class="runs-table__arrow">
+                {{ sort === column ? (direction === 'asc' ? '↑' : '↓') : '' }}
+              </span>
+            </button>
+            <template v-else>{{ t.runs.columns[column] }}</template>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="row in rows" :key="row.run.id">
+          <td>{{ row.date }}</td>
+          <td>
+            <RouterLink :to="{ name: 'run', params: { id: row.run.id } }">
+              {{ row.run.issue.title }}
+            </RouterLink>
+          </td>
+          <td>{{ row.outcome }}</td>
+          <td>{{ row.risk }}</td>
+          <td>{{ row.run.model }}</td>
+          <td data-testid="cost">{{ row.cost }}</td>
+          <td data-testid="duration">{{ row.duration }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<style scoped>
+.runs-table {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.runs-table__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.runs-table__caption {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  color: var(--color-text-muted);
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+td a {
+  color: var(--color-text);
+}
+
+.runs-table__sort {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.runs-table__sort:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.runs-table__arrow {
+  display: inline-block;
+  min-width: 1ch;
+}
+</style>

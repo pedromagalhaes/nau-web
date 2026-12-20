@@ -1,0 +1,72 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import RunPage from '../RunPage.vue'
+import fixture from '@/data/fixture.json'
+import en from '@/i18n/en.json'
+import type { SiteData } from '@/data/types'
+import { routes } from '@/router'
+import { formatDate, formatDuration, formatUsd } from '@/data/format'
+import { useLocale } from '@/composables/useLocale'
+
+const data = fixture as SiteData
+
+async function mountRun(id: string) {
+  const router = createRouter({ history: createMemoryHistory(), routes })
+  await router.push(`/runs/${id}`)
+  await router.isReady()
+  return mount(RunPage, {
+    props: { id },
+    global: { plugins: [router], provide: { siteData: data } },
+  })
+}
+
+describe('RunPage', () => {
+  afterEach(() => useLocale().setLocale('en'))
+
+  it('shows the details of a run', async () => {
+    const wrapper = await mountRun('9008-1')
+    const run = data.runs[0]
+    if (!run) throw new Error('fixture has no runs')
+    expect(wrapper.find('h1').text()).toBe(run.issue.title)
+
+    const links = wrapper.findAll('a')
+    const issueLink = links.find((a) => a.attributes('href') === run.issue.url)
+    const prLink = links.find((a) => a.attributes('href') === run.pr?.url)
+    expect(issueLink?.text()).toContain(String(run.issue.number))
+    expect(issueLink?.attributes('rel')).toBe('noopener')
+    expect(issueLink?.attributes('target')).toBeUndefined()
+    expect(prLink?.text()).toContain(String(run.pr?.number))
+    expect(wrapper.text()).toContain(en.runs.outcomes.pr)
+    expect(wrapper.text()).toContain(en.run.prState.open)
+
+    const text = wrapper.text()
+    expect(text).toContain(run.reason)
+    expect(text).toContain(run.risk ?? '-')
+    run.checks.forEach((check) => expect(text).toContain(check.name))
+    expect(text).toContain(en.run.passed)
+    expect(text).toContain(run.model)
+    expect(text).toContain(String(run.turns))
+    expect(text).toContain(formatUsd(run.costUsd, 'en'))
+    expect(text).toContain(formatDuration(run.durationMs, 'en'))
+    expect(text).toContain(formatDate(run.createdAt, 'en'))
+
+    const actions = links.find((a) => a.attributes('href') === run.runUrl)
+    expect(actions?.exists()).toBe(true)
+  })
+
+  it('shows the no-PR line and dashes for a run with nulls', async () => {
+    const wrapper = await mountRun('9001-1')
+    expect(wrapper.text()).toContain(en.run.noPr)
+    expect(wrapper.text()).toContain(en.runs.outcomes.failed)
+    expect(wrapper.text()).not.toContain('NaN')
+    expect(wrapper.text()).not.toContain('undefined')
+  })
+
+  it('shows the not-found state and a link back to the runs for an unknown id', async () => {
+    const wrapper = await mountRun('nope')
+    expect(wrapper.text()).toContain(en.run.notFound)
+    const back = wrapper.findAll('a').find((a) => a.text() === en.run.backToRuns)
+    expect(back?.attributes('href')).toMatch(/\/runs$/)
+  })
+})

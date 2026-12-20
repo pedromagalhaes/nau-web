@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "siteName": "AI Delivery Sandbox"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "pipeline": "Pipeline",
+    "runs": "Runs",
+    "packages": "Packages",
+    "security": "Security"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "pt": "Portuguese"
+  },
+  "theme": {
+    "label": "Colour theme",
+    "system": "System theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "footer": {
+    "text": "This site will be changed by the pipeline it describes.",
+    "repo": "Source on GitHub"
+  },
+  "common": {
+    "notRecorded": "-",
+    "capturedAt": "Data captured {date}"
+  },
+  "home": {
+    "title": "AI Delivery Sandbox",
+    "pitch": "A ticket goes in, a reviewed pull request comes out",
+    "intro": "The value is not that AI writes code. It is that a deterministic risk gate, isolated jobs and human review make its changes safe to accept.",
+    "seeRuns": "See the runs",
+    "viewOnGitHub": "View on GitHub",
+    "stats": {
+      "tickets": "Tickets handled",
+      "averageCost": "Average cost per run",
+      "merged": "Pull requests merged"
+    },
+    "statsNote": "Counted on the production model only; dry runs are listed on the runs page.",
+    "noProductionRuns": "No runs on the production model are recorded yet.",
+    "latestRun": "Latest run",
+    "outcomes": {
+      "pr": "Pull request",
+      "pr_draft": "Draft pull request",
+      "needs_info": "Needs information",
+      "out_of_scope": "Out of scope",
+      "blocked": "Blocked",
+      "failed": "Failed"
+    }
+  },
+  "pipeline": {
+    "title": "Pipeline",
+    "intro": "Five jobs run in order. Agent code never runs in a job that holds a credential, and every decision is made in a job where no agent code ran. Only the publish job holds the GitHub App token.",
+    "diagramLabel": "The five pipeline jobs, in order",
+    "labels": {
+      "does": "What it does",
+      "may": "What it may do",
+      "never": "What it never gets"
+    },
+    "jobs": {
+      "intake": {
+        "name": "Intake",
+        "does": "Freezes the ticket as it was when the ai-pilot label was added, with its comments and screenshots.",
+        "may": "Read the repository and comment on the issue.",
+        "never": "The model key or the GitHub App token. No agent code runs here."
+      },
+      "agent": {
+        "name": "Agent",
+        "does": "Runs Claude Code on the frozen ticket in a container, and writes out a patch and a result file.",
+        "may": "Edit files in its own copy of the repository, within the 15 minute timeout and the USD 3 budget.",
+        "never": "A GitHub token: the checkout keeps no credentials. The container reaches only the model proxy, and the model key stays in that proxy."
+      },
+      "gate": {
+        "name": "Gate",
+        "does": "Applies the patch to a clean checkout and assigns a risk level, R0 to R3, with plain code and a policy file. No AI is involved.",
+        "may": "Read the repository and the patch. It applies the patch but runs nothing from it.",
+        "never": "Write access, any token or the model key."
+      },
+      "checks": {
+        "name": "Checks",
+        "does": "Runs lint, format, type-check, unit tests, build and end-to-end tests on the change, for R0 to R2 only.",
+        "may": "Run the agent's code on a checkout with no credentials.",
+        "never": "Any secret or write access."
+      },
+      "publish": {
+        "name": "Publish",
+        "does": "Commits the change, opens or updates the pull request, comments and labels the issue, and records the run.",
+        "may": "Write to the repository, pull requests and issues with the GitHub App token. It runs only if intake succeeded.",
+        "never": "Agent code: it never runs here."
+      }
+    }
+  },
+  "runs": {
+    "title": "Runs",
+    "intro": "Every recorded run, newest first. The headline numbers on the home page count only the production model.",
+    "caption": "Recorded runs",
+    "empty": "No runs match these filters.",
+    "clearFilters": "Clear filters",
+    "filters": {
+      "outcome": "Outcome",
+      "risk": "Risk",
+      "model": "Model",
+      "all": "All",
+      "noRisk": "No risk recorded"
+    },
+    "columns": {
+      "date": "Date",
+      "issue": "Issue",
+      "outcome": "Outcome",
+      "risk": "Risk",
+      "model": "Model",
+      "cost": "Cost",
+      "duration": "Duration"
+    },
+    "outcomes": {
+      "pr": "Pull request",
+      "pr_draft": "Draft pull request",
+      "needs_info": "Needs information",
+      "out_of_scope": "Out of scope",
+      "blocked": "Blocked",
+      "failed": "Failed"
+    }
+  },
+  "run": {
+    "title": "Run",
+    "backToRuns": "Back to the runs",
+    "notFound": "There is no run with this id.",
+    "issue": "Issue",
+    "pullRequest": "Pull request",
+    "noPr": "No pull request was opened for this run.",
+    "prState": {
+      "open": "Open",
+      "merged": "Merged",
+      "closed": "Closed"
+    },
+    "outcome": "Outcome",
+    "reason": "Reason",
+    "risk": "Risk",
+    "checks": "Checks",
+    "noChecks": "No checks were run.",
+    "passed": "Passed",
+    "failed": "Failed",
+    "model": "Model",
+    "turns": "Turns",
+    "cost": "Cost",
+    "duration": "Duration",
+    "date": "Date",
+    "actions": "View the run on GitHub Actions"
+  },
+  "packages": {
+    "title": "Packages",
+    "intro": "The two packages this site is built on. Versions and links are read from npm when the site data is captured.",
+    "version": "Version",
+    "install": "Install",
+    "npm": "View on npm",
+    "repo": "View the repository",
+    "components": "Components",
+    "descriptions": {
+      "core": "Shared models, services, utilities and fixtures.",
+      "ui": "Design system components and themes."
+    }
+  },
+  "security": {
+    "title": "Security",
+    "intro": "The pipeline treats the agent as untrusted. Its output is checked by code and by a person before anything reaches the main branch.",
+    "risksTitle": "Risk levels",
+    "risks": {
+      "R0": "Copy or design tokens only. The full checks run, and a person reviews the pull request before it merges.",
+      "R1": "A small change in allowed code, such as a bug fix with a regression test. The full checks run, and a developer reviews it.",
+      "R2": "A larger or riskier change: more than 5 files or 150 lines, or tests removed or skipped. A developer triages it before review.",
+      "R3": "Forbidden: workflows, config, policy, dependencies, new external scripts or network calls, symlinks. Blocked outright, with no pull request."
+    },
+    "spendingTitle": "Spending and time limits",
+    "spending": {
+      "cli": "USD 3 per run in the agent CLI, which stops itself at that budget.",
+      "proxy": "USD 4.50 per run in the model proxy, counted from real token usage, request by request.",
+      "timeout": "A timeout of 15 minutes for each agent run.",
+      "monthly": "A monthly cap on the API account."
+    },
+    "reviewTitle": "Human review",
+    "review": "Every pull request needs a human approval before it merges. The agent cannot approve or merge, and branch protection requires the checks and a review.",
+    "startTitle": "Who can start the agent",
+    "ownerOnly": "Only the repository owner can start the agent. Adding the ai-pilot label starts a run, and only people with triage access can add labels: today that is the owner alone. The site itself never creates tickets.",
+    "limitsTitle": "Known limits",
+    "limits": [
+      "Four real tickets are not a success rate. The 40-ticket catalogue has not been run as a whole yet.",
+      "The target is a small static site. Real codebases have more context, slower tests and less forgiving changes.",
+      "The checks job runs agent code, which could tamper with later steps of that job. Green checks are not proof on their own.",
+      "Prompt injection is contained, not solved. The container, the gate and human review stop a malicious ticket, not the agent's judgement.",
+      "A ticket is frozen when it is labelled, but an edit made just before the label goes on is not caught.",
+      "One agent and one model. There is no comparison with other agents or models yet."
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is nothing at this address.",
+    "back": "Back to the home page"
+  }
+}
