@@ -2,6 +2,8 @@
 
 The project site: a Vue 3 app in English and Portuguese, built on `@pedromagalhaes/nau-lib-ui` and `@pedromagalhaes/nau-lib-core`, deployed to GitHub Pages.
 
+During local development, also read the shared workspace rules in `../AGENTS.md` when present.
+
 ## Rules
 
 - Every visible string lives in `src/i18n/en.json` and `src/i18n/pt.json`, with the same keys in both.
