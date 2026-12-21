@@ -8,8 +8,9 @@ const MODEL = data.productionModel
 
 const run = (overrides: Partial<RunEntry>): RunEntry => ({
   id: 'x',
+  targetRepo: 'ai-delivery-sandbox',
   createdAt: '2026-11-28T10:15:00Z',
-  issue: { number: 1, title: 't', url: 'u' },
+  issue: { source: 'github-issue', number: 1, title: 't', url: 'u' },
   pr: null,
   outcome: 'pr',
   reason: '',
@@ -41,6 +42,17 @@ describe('headlineStats', () => {
     expect(stats.mergedShare).toBe(0.25)
   })
 
+  it('separates sources and repositories while deduplicating repeated runs', () => {
+    const pr = { number: 7, state: 'merged' as const, url: 'u' }
+    const git = run({ pr })
+    const jira = run({
+      targetRepo: 'nau-web',
+      issue: { source: 'jira', key: 'NAU-1', title: 'NAU-1', url: null },
+      pr: { ...pr, state: 'open' },
+    })
+    expect(headlineStats([git, jira, jira], MODEL)).toMatchObject({ tickets: 2, mergedShare: 0.5 })
+  })
+
   it('ignores runs from other models', () => {
     const withoutHaiku = data.runs.filter((r) => r.model !== 'claude-haiku-5-5')
     expect(data.runs.length).toBeGreaterThan(withoutHaiku.length)
@@ -50,8 +62,8 @@ describe('headlineStats', () => {
   it('excludes a null cost from the average but still counts its issue', () => {
     const stats = headlineStats(
       [
-        run({ issue: { number: 5, title: 't', url: 'u' }, costUsd: 0.2 }),
-        run({ issue: { number: 6, title: 't', url: 'u' }, costUsd: null }),
+        run({ issue: { source: 'github-issue', number: 5, title: 't', url: 'u' }, costUsd: 0.2 }),
+        run({ issue: { source: 'github-issue', number: 6, title: 't', url: 'u' }, costUsd: null }),
       ],
       MODEL,
     )

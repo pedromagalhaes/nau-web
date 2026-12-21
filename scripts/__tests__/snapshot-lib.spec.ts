@@ -1,5 +1,12 @@
-import { describe, expect, it } from 'vitest'
-import { issueNumberOf, parseRunRecord, prNumberOf, prStateOf, toRunEntry } from '../snapshot-lib'
+import { describe, expect, it, vi } from 'vitest'
+import {
+  resolveRun,
+  issueNumberOf,
+  parseRunRecord,
+  prNumberOf,
+  prStateOf,
+  toRunEntry,
+} from '../snapshot-lib'
 
 const record = {
   ticket: '#12',
@@ -82,5 +89,99 @@ describe('snapshot helpers', () => {
 
   it('accepts a valid run file', () => {
     expect(parseRunRecord(JSON.stringify(record), 'runs/9.json').ticket).toBe('#12')
+  })
+})
+
+describe('multi-repository run log', () => {
+  const jira = {
+    ...record,
+    source: 'jira',
+    ticket: 'NAU-4',
+    targetRepo: 'nau-web',
+    prNumber: 13,
+    prUrl: undefined,
+    issueUrl: undefined,
+  }
+  it.each(['nau-web', 'nau-lib-ui', 'nau-lib-core'])(
+    'looks up only the target PR for Jira in %s',
+    async (targetRepo) => {
+      const get = vi
+        .fn<(url: string) => Promise<unknown>>()
+        .mockResolvedValue({ state: 'open', merged_at: null })
+      const entry = await resolveRun(
+        JSON.stringify({
+          ...jira,
+          targetRepo,
+          title: 'private',
+          description: 'private',
+          reason: 'private',
+          checks: [{ name: 'private', passed: true }],
+        }),
+        'runs/99.json',
+        get,
+      )
+      expect(get.mock.calls).toEqual([
+        ['https://api.github.com/repos/pedromagalhaes/' + targetRepo + '/pulls/13'],
+      ])
+      expect(entry.issue).toEqual({ source: 'jira', key: 'NAU-4', title: 'NAU-4', url: null })
+      expect(entry.pr?.url).toBe('https://github.com/pedromagalhaes/' + targetRepo + '/pull/13')
+      expect(JSON.stringify(entry)).not.toContain('private')
+    },
+  )
+
+  it('resolves both legacy URLs in the sandbox', async () => {
+    const get = vi
+      .fn<(url: string) => Promise<unknown>>()
+      .mockResolvedValueOnce({ title: 'Legacy' })
+      .mockResolvedValueOnce({ state: 'closed', merged_at: null })
+    const entry = await resolveRun(JSON.stringify(record), 'runs/99.json', get)
+    expect(entry).toMatchObject({
+      targetRepo: 'ai-delivery-sandbox',
+      issue: { source: 'github-issue', number: 12, title: 'Legacy' },
+      pr: { number: 13, state: 'closed' },
+    })
+    expect(get.mock.calls.map(([url]) => url)).toEqual(
+      [record.issueUrl, record.prUrl.replace('/pull/', '/pulls/')].map((url) =>
+        url.replace('github.com', 'api.github.com/repos'),
+      ),
+    )
+  })
+
+  it('rejects malformed GitHub responses', async () => {
+    const get = vi.fn<(url: string) => Promise<unknown>>().mockResolvedValue({})
+    await expect(resolveRun(JSON.stringify(record), 'runs/99.json', get)).rejects.toThrow(
+      'invalid issue response',
+    )
+    await expect(resolveRun(JSON.stringify(jira), 'runs/99.json', get)).rejects.toThrow(
+      'invalid PR response',
+    )
+  })
+
+  it('makes no request for a Jira run without a PR', async () => {
+    const get = vi.fn<(url: string) => Promise<unknown>>()
+    const entry = await resolveRun(
+      JSON.stringify({ ...jira, prNumber: null, outcome: 'blocked' }),
+      'runs/99.json',
+      get,
+    )
+    expect(entry.pr).toBeNull()
+    expect(get).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    { targetRepo: 'other/nau-web' },
+    { targetRepo: undefined },
+    { source: 'unknown' },
+    { ticket: '#4' },
+    { prNumber: 0 },
+    { prNumber: 1.5 },
+    { prUrl: record.prUrl },
+    { prUrl: 'https://github.com/pedromagalhaes/nau-web/pull/12' },
+  ])('rejects invalid routing before any request %o', async (extra) => {
+    const get = vi.fn<(url: string) => Promise<unknown>>()
+    await expect(
+      resolveRun(JSON.stringify({ ...jira, ...extra }), 'runs/bad.json', get),
+    ).rejects.toThrow('runs/bad.json')
+    expect(get).not.toHaveBeenCalled()
   })
 })

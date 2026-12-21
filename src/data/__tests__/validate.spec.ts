@@ -52,15 +52,35 @@ describe('fixture', () => {
     expect(data.runs.some((r) => r.costUsd === null)).toBe(true)
   })
 
-  it('links only to the sandbox repo and lists two packages', () => {
-    const urls = data.runs.flatMap((r) => [r.issue.url, r.pr?.url, r.runUrl].filter(Boolean))
+  it('checks sandbox and target links and lists two packages', () => {
+    const urls = data.runs.flatMap((r) => [r.issue.url, r.runUrl].filter(Boolean))
     for (const url of urls) {
       expect(url).toMatch(/^https:\/\/github\.com\/pedromagalhaes\/ai-delivery-sandbox\//)
+    }
+    for (const run of data.runs) {
+      if (!run.pr) continue
+      expect(run.pr.url).toBe(
+        'https://github.com/pedromagalhaes/' + run.targetRepo + '/pull/' + run.pr.number,
+      )
     }
     expect(data.packages.map((p) => p.name)).toEqual([
       '@pedromagalhaes/nau-lib-core',
       '@pedromagalhaes/nau-lib-ui',
     ])
+  })
+
+  it('normalizes historical snapshots and rejects mismatched repositories', () => {
+    const input = clone()
+    const first = input.runs[0]!
+    delete first.targetRepo
+    delete (first.issue as Record<string, unknown>).source
+    expect(validateSiteData(input).runs[0]).toEqual(fixture.runs[0])
+    const mismatch = clone()
+    mismatch.runs[0]!.targetRepo = 'nau-lib-ui'
+    expect(() => validateSiteData(mismatch)).toThrow('.pr.url')
+    const invalid = clone()
+    invalid.runs[0]!.runUrl = 'https://github.com/pedromagalhaes/nau-web/actions/runs/123'
+    expect(() => validateSiteData(invalid)).toThrow('.runUrl')
   })
 
   it('rejects a date that does not parse', () => {

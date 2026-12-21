@@ -109,7 +109,7 @@
     },
     "columns": {
       "date": "Date",
-      "issue": "Issue",
+      "issue": "Ticket",
       "outcome": "Outcome",
       "risk": "Risk",
       "model": "Model",
@@ -129,7 +129,9 @@
     "title": "Run",
     "backToRuns": "Back to the runs",
     "notFound": "There is no run with this id.",
-    "issue": "Issue",
+    "issue": "Ticket",
+    "target": "Target repository",
+    "sources": { "jira": "Jira", "github-issue": "GitHub" },
     "pullRequest": "Pull request",
     "noPr": "No pull request was opened for this run.",
     "prState": {

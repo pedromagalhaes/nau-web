@@ -33,3 +33,15 @@ test('no horizontal page scroll at 390 px', async ({ page }) => {
   )
   expect(overflow).toBeLessThanOrEqual(0)
 })
+
+test('a Jira row opens its public details in both languages', async ({ page }) => {
+  await page.goto('/#/runs')
+  const row = page.getByRole('row').filter({ hasText: 'NAU-40' })
+  await expect(row).toContainText('nau-web')
+  await row.getByRole('link', { name: 'NAU-40' }).click()
+  await expect(page.getByText('Target repository', { exact: true })).toBeVisible()
+  await expect(page.locator('a[href$="/nau-web/pull/37"]')).toBeVisible()
+  await page.getByTestId('lang-pt').click()
+  await expect(page.getByText('Repositório de destino', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'NAU-40' })).toBeVisible()
+})

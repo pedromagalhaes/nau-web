@@ -11,7 +11,7 @@ const { locale, t } = useLocale()
 const outcome = computed(() => t.value.home.outcomes[props.run.outcome])
 const details = computed(
   () =>
-    `${props.run.model} · ${formatUsd(props.run.costUsd, locale.value)} · ${formatDate(props.run.createdAt, locale.value)}`,
+    `${t.value.run.sources[props.run.issue.source]} · ${props.run.targetRepo} · ${props.run.model} · ${formatUsd(props.run.costUsd, locale.value)} · ${formatDate(props.run.createdAt, locale.value)}`,
 )
 </script>
 

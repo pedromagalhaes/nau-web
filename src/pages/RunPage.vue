@@ -17,7 +17,7 @@ const facts = computed(() => {
   if (!entry) return []
   return [
     { label: t.value.run.outcome, value: t.value.runs.outcomes[entry.outcome] },
-    { label: t.value.run.reason, value: entry.reason },
+    ...(entry.reason ? [{ label: t.value.run.reason, value: entry.reason }] : []),
     { label: t.value.run.risk, value: entry.risk ?? '-' },
     { label: t.value.run.model, value: entry.model },
     { label: t.value.run.turns, value: entry.turns === null ? '-' : String(entry.turns) },
@@ -39,8 +39,16 @@ const facts = computed(() => {
         <div class="run__fact">
           <dt>{{ t.run.issue }}</dt>
           <dd>
-            <a :href="run.issue.url" rel="noopener">#{{ run.issue.number }}</a>
+            {{ t.run.sources[run.issue.source] }}
+            <a v-if="run.issue.source === 'github-issue'" :href="run.issue.url" rel="noopener"
+              >#{{ run.issue.number }}</a
+            >
+            <template v-else>{{ run.issue.key }}</template>
           </dd>
+        </div>
+        <div class="run__fact">
+          <dt>{{ t.run.target }}</dt>
+          <dd>{{ run.targetRepo }}</dd>
         </div>
         <div class="run__fact">
           <dt>{{ t.run.pullRequest }}</dt>

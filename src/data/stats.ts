@@ -9,7 +9,11 @@ export interface HeadlineStats {
 export function headlineStats(runs: RunEntry[], productionModel: string): HeadlineStats {
   const production = runs.filter((run) => run.model === productionModel)
 
-  const tickets = new Set(production.map((run) => run.issue.number)).size
+  const tickets = new Set(
+    production.map(({ issue }) =>
+      issue.source === 'jira' ? 'jira:' + issue.key : 'github-issue:' + issue.number,
+    ),
+  ).size
 
   const costs = production.flatMap((run) => (run.costUsd === null ? [] : [run.costUsd]))
   const averageCostUsd = costs.length
@@ -17,7 +21,11 @@ export function headlineStats(runs: RunEntry[], productionModel: string): Headli
     : null
 
   // Re-runs update the same PR, so count PRs, not runs.
-  const prs = new Map(production.flatMap((run) => (run.pr ? [[run.pr.number, run.pr.state]] : [])))
+  const prs = new Map(
+    production.flatMap((run) =>
+      run.pr ? [[run.targetRepo + '#' + run.pr.number, run.pr.state]] : [],
+    ),
+  )
   const merged = [...prs.values()].filter((state) => state === 'merged').length
   const mergedShare = prs.size ? merged / prs.size : null
 

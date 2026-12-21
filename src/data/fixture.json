@@ -6,6 +6,7 @@
       "id": "9008-1",
       "createdAt": "2026-11-28T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 40,
         "title": "Show the release date next to each package",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/40"
@@ -44,12 +45,14 @@
           "passed": true
         }
       ],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9008"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9008",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9007-1",
       "createdAt": "2026-11-26T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 38,
         "title": "Make the runs table readable on phones",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/38"
@@ -88,23 +91,25 @@
           "passed": false
         }
       ],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9007"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9007",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9006-1",
       "createdAt": "2026-11-24T10:15:00Z",
       "issue": {
-        "number": 36,
-        "title": "Translate the security page",
-        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/36"
+        "source": "jira",
+        "key": "NAU-40",
+        "title": "NAU-40",
+        "url": null
       },
       "pr": {
         "number": 37,
-        "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/pull/37",
+        "url": "https://github.com/pedromagalhaes/nau-web/pull/37",
         "state": "merged"
       },
       "outcome": "pr",
-      "reason": "ready for review",
+      "reason": "",
       "risk": "R0",
       "model": "claude-haiku-5-5",
       "turns": 9,
@@ -132,12 +137,14 @@
           "passed": true
         }
       ],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9006"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9006",
+      "targetRepo": "nau-web"
     },
     {
       "id": "9005-2",
       "createdAt": "2026-11-21T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 34,
         "title": "Rename the footer link",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/34"
@@ -176,12 +183,14 @@
           "passed": true
         }
       ],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9005"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9005",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9004-1",
       "createdAt": "2026-11-19T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 32,
         "title": "Change the colours to match our brand",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/32"
@@ -195,12 +204,14 @@
       "costUsd": 0.04,
       "durationMs": 30000,
       "checks": [],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9004"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9004",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9003-1",
       "createdAt": "2026-11-17T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 30,
         "title": "Add a tracking script from an ad network",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/30"
@@ -235,12 +246,14 @@
           "passed": true
         }
       ],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9003"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9003",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9002-1",
       "createdAt": "2026-11-14T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 28,
         "title": "Rewrite the backend in another language",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/28"
@@ -254,12 +267,14 @@
       "costUsd": 0.03,
       "durationMs": 21000,
       "checks": [],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9002"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9002",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9001-1",
       "createdAt": "2026-11-12T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 26,
         "title": "Fix the broken link on the packages page",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/26"
@@ -273,12 +288,14 @@
       "costUsd": null,
       "durationMs": null,
       "checks": [],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9001"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9001",
+      "targetRepo": "ai-delivery-sandbox"
     },
     {
       "id": "9000-1",
       "createdAt": "2026-11-10T10:15:00Z",
       "issue": {
+        "source": "github-issue",
         "number": 24,
         "title": "Show the average cost on the home page",
         "url": "https://github.com/pedromagalhaes/ai-delivery-sandbox/issues/24"
@@ -317,7 +334,8 @@
           "passed": true
         }
       ],
-      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9000"
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/9000",
+      "targetRepo": "ai-delivery-sandbox"
     }
   ],
   "packages": [
