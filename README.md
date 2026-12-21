@@ -32,18 +32,31 @@ The Runs page includes dry runs. [Home metrics](src/data/stats.ts) count only
 the configured production model, with distinct tickets, average reported
 cost per run and the share of distinct PRs merged.
 
-## Jira and the next site change
+## Tickets and target repositories
 
 The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) has validated
 a Jira homepage request targeting this repository. That read-only check
 creates no PR or delivery record. The site does not submit tickets or start
 the agent.
 
-Today the snapshot expects issue and PR links in the sandbox. Before the
-first agent PR here, the site needs to support multiple ticket sources and
-target repositories while preserving historical records. The planned update
-will show the target on Runs and Run detail, and count PRs by repository and
-number so two repositories can both have a PR #4.
+The reader supports mixed run logs. Historical records without `source` and
+`targetRepo` default to `github-issue` and `ai-delivery-sandbox`. GitHub issue
+numbers and Actions links always belong to the sandbox. New records include
+both fields. For example, these fields identify a fictional Jira delivery:
+
+```json
+{ "source": "jira", "ticket": "NAU-40", "targetRepo": "nau-web", "prNumber": 37 }
+```
+
+Jira targets are `nau-web`, `nau-lib-ui` and `nau-lib-core`. The site shows
+the key without a Jira link or free-text ticket content. The build looks up
+the PR in the target repository and checks any supplied `prUrl` against it.
+Use a null PR number for a run without a PR. Keep Jira content out of the
+public run log itself, including reasons and check names.
+
+Runs and run details identify the source and repository. Headline statistics
+count tickets by source and ID and PRs by target and number. The fixture
+exercises both formats. The Jira workflow currently checks the baseline only.
 
 ## Development
 

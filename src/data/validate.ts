@@ -1,4 +1,14 @@
-import { RISK_LEVELS, RUN_OUTCOMES, type SiteData } from './types.ts'
+import {
+  SANDBOX,
+  TARGETS,
+  github,
+  positiveId,
+  jiraKey,
+  type Target,
+  RISK_LEVELS,
+  RUN_OUTCOMES,
+  type SiteData,
+} from './types.ts'
 
 type Check = (value: unknown) => boolean
 
@@ -11,8 +21,10 @@ const startsWith =
   (v) =>
     typeof v === 'string' && prefixes.some((prefix) => v.startsWith(prefix))
 // Snapshot links end up in hrefs, so they must point where the site says they do.
-const SANDBOX = 'https://github.com/pedromagalhaes/ai-delivery-sandbox/'
-const isSandboxUrl = startsWith(SANDBOX)
+const isRunUrl: Check = (url) =>
+  typeof url === 'string' &&
+  url.startsWith(github(SANDBOX)) &&
+  /^\/actions\/runs\/[1-9]\d*$/.test(url.slice(github(SANDBOX).length))
 const orNull =
   (check: Check): Check =>
   (v) =>
@@ -44,19 +56,39 @@ export function validateSiteData(value: unknown): SiteData {
   field(data, 'capturedAt', isDate, 'root')
   field(data, 'productionModel', isString, 'root')
 
-  list(data.runs, 'runs').forEach((item, i) => {
+  const runs = list(data.runs, 'runs').map((item, i) => {
     const path = `runs[${i}]`
-    const run = object(item, path)
+    const raw = object(item, path)
+    const original = object(raw.issue, `${path}.issue`)
+    const legacy = !('source' in original) && !('targetRepo' in raw)
+    const run: Record<string, unknown> = legacy
+      ? { ...raw, targetRepo: SANDBOX, issue: { ...original, source: 'github-issue' } }
+      : raw
+    field(run, 'targetRepo', oneOf(TARGETS), path)
     field(run, 'id', isString, path)
     field(run, 'createdAt', isDate, path)
     const issue = object(run.issue, `${path}.issue`)
-    field(issue, 'number', isNumber, `${path}.issue`)
-    field(issue, 'title', isString, `${path}.issue`)
-    field(issue, 'url', isSandboxUrl, `${path}.issue`)
+    field(issue, 'source', oneOf(['jira', 'github-issue']), `${path}.issue`)
+    if (issue.source === 'jira') {
+      field(run, 'targetRepo', (v) => v !== SANDBOX, path)
+      field(issue, 'key', jiraKey, `${path}.issue`)
+      field(issue, 'title', (v) => v === issue.key, `${path}.issue`)
+      field(issue, 'url', (v) => v === null, `${path}.issue`)
+      field(run, 'reason', (v) => v === '', path)
+    } else {
+      field(issue, 'number', positiveId, `${path}.issue`)
+      field(issue, 'title', isString, `${path}.issue`)
+      field(issue, 'url', (v) => v === `${github(SANDBOX)}/issues/${issue.number}`, `${path}.issue`)
+    }
     if (run.pr !== null) {
       const pr = object(run.pr, `${path}.pr`)
-      field(pr, 'number', isNumber, `${path}.pr`)
-      field(pr, 'url', isSandboxUrl, `${path}.pr`)
+      field(pr, 'number', positiveId, `${path}.pr`)
+      field(
+        pr,
+        'url',
+        (v) => v === `${github(run.targetRepo as Target)}/pull/${pr.number}`,
+        `${path}.pr`,
+      )
       field(pr, 'state', oneOf(['open', 'merged', 'closed']), `${path}.pr`)
     }
     field(run, 'outcome', oneOf(RUN_OUTCOMES), path)
@@ -66,12 +98,13 @@ export function validateSiteData(value: unknown): SiteData {
     field(run, 'turns', orNull(isNumber), path)
     field(run, 'costUsd', orNull(isNumber), path)
     field(run, 'durationMs', orNull(isNumber), path)
-    field(run, 'runUrl', isSandboxUrl, path)
+    field(run, 'runUrl', isRunUrl, path)
     list(run.checks, `${path}.checks`).forEach((c, j) => {
       const check = object(c, `${path}.checks[${j}]`)
       field(check, 'name', isString, `${path}.checks[${j}]`)
       field(check, 'passed', isBool, `${path}.checks[${j}]`)
     })
+    return run
   })
 
   list(data.packages, 'packages').forEach((item, i) => {
@@ -82,5 +115,5 @@ export function validateSiteData(value: unknown): SiteData {
     field(pkg, 'repoUrl', startsWith('https://github.com/pedromagalhaes/'), path)
   })
 
-  return data as unknown as SiteData
+  return { ...data, runs } as unknown as SiteData
 }

@@ -76,6 +76,13 @@ const rows = computed(() =>
             <RouterLink :to="{ name: 'run', params: { id: row.run.id } }">
               {{ row.run.issue.title }}
             </RouterLink>
+            <span class="runs-table__source"
+              >{{ t.run.sources[row.run.issue.source]
+              }}<template v-if="row.run.issue.source === 'github-issue'">
+                #{{ row.run.issue.number }}</template
+              >
+              · {{ row.run.targetRepo }}</span
+            >
           </td>
           <td>{{ row.outcome }}</td>
           <td>{{ row.risk }}</td>
@@ -120,6 +127,12 @@ td {
 th {
   color: var(--color-text-muted);
   font-weight: 600;
+}
+
+.runs-table__source {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
 }
 
 td a {

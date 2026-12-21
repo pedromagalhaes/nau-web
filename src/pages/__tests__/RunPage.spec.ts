@@ -27,7 +27,7 @@ describe('RunPage', () => {
   it('shows the details of a run', async () => {
     const wrapper = await mountRun('9008-1')
     const run = data.runs[0]
-    if (!run) throw new Error('fixture has no runs')
+    if (!run || run.issue.source !== 'github-issue') throw new Error('fixture has no runs')
     expect(wrapper.find('h1').text()).toBe(run.issue.title)
 
     const links = wrapper.findAll('a')
@@ -53,6 +53,15 @@ describe('RunPage', () => {
 
     const actions = links.find((a) => a.attributes('href') === run.runUrl)
     expect(actions?.exists()).toBe(true)
+  })
+
+  it('shows the Jira key and target without linking to a private ticket', async () => {
+    const wrapper = await mountRun('9006-1')
+    expect(wrapper.find('h1').text()).toBe('NAU-40')
+    expect(wrapper.text()).toContain('Jira')
+    expect(wrapper.text()).toContain('nau-web')
+    expect(wrapper.find('a[href$="/nau-web/pull/37"]').exists()).toBe(true)
+    expect(wrapper.find('a[href*="issues/"],a[href*="atlassian"]').exists()).toBe(false)
   })
 
   it('shows the no-PR line and dashes for a run with nulls', async () => {

@@ -109,7 +109,7 @@
     },
     "columns": {
       "date": "Data",
-      "issue": "Issue",
+      "issue": "Ticket",
       "outcome": "Resultado",
       "risk": "Risco",
       "model": "Modelo",
@@ -129,7 +129,9 @@
     "title": "Execução",
     "backToRuns": "Voltar às execuções",
     "notFound": "Não há nenhuma execução com este identificador.",
-    "issue": "Issue",
+    "issue": "Ticket",
+    "target": "Repositório de destino",
+    "sources": { "jira": "Jira", "github-issue": "GitHub" },
     "pullRequest": "Pull request",
     "noPr": "Esta execução não abriu nenhum pull request.",
     "prState": {

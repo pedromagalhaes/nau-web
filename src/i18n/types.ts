@@ -47,6 +47,8 @@ export interface RunCopy extends PageTitle {
   backToRuns: string
   notFound: string
   issue: string
+  target: string
+  sources: { jira: string; 'github-issue': string }
   pullRequest: string
   noPr: string
   prState: { open: string; merged: string; closed: string }

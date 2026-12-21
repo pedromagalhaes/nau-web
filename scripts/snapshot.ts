@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs'
 import { validateSiteData } from '../src/data/validate.ts'
 import type { PackageEntry, RunEntry, SiteData } from '../src/data/types.ts'
-import { issueNumberOf, parseRunRecord, prNumberOf, prStateOf, toRunEntry } from './snapshot-lib.ts'
+import { resolveRun } from './snapshot-lib.ts'
 
 const REPO = 'pedromagalhaes/ai-delivery-sandbox'
 const PACKAGES = ['@pedromagalhaes/nau-lib-core', '@pedromagalhaes/nau-lib-ui']
@@ -39,20 +39,7 @@ async function runs(): Promise<RunEntry[]> {
   const entries: RunEntry[] = []
   for (const file of files.filter((f) => f.name.endsWith('.json'))) {
     try {
-      const record = parseRunRecord(await getText(file.download_url), file.path)
-      const issueNumber = issueNumberOf(record.ticket as string)
-      const issue = await getJson<{ title: string }>(
-        `https://api.github.com/repos/${REPO}/issues/${issueNumber}`,
-      )
-      let pr: RunEntry['pr'] = null
-      if (typeof record.prUrl === 'string' && record.prUrl) {
-        const number = prNumberOf(record.prUrl)
-        const data = await getJson<{ state: string; merged_at: string | null }>(
-          `https://api.github.com/repos/${REPO}/pulls/${number}`,
-        )
-        pr = { number, url: record.prUrl, state: prStateOf(data) }
-      }
-      entries.push(toRunEntry(record, file.path, issue, pr))
+      entries.push(await resolveRun(await getText(file.download_url), file.path, getJson))
     } catch (err) {
       throw new Error(`${file.path}: ${(err as Error).message}`)
     }
