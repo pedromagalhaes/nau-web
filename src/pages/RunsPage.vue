@@ -17,6 +17,7 @@ const { locale, t } = useLocale()
 
 const headline = computed(() => headlineStats(data.runs))
 const real = computed(() => realRuns(data.runs))
+const hasExamples = computed(() => data.runs.some((run) => run.demo))
 const hasRealRuns = computed(() => real.value.length > 0)
 const modelsLine = computed(() =>
   t.value.runs.models.replace('{models}', realModels(data.runs).join(', ')),
@@ -65,7 +66,7 @@ function onSort(key: RunSortKey) {
       </div>
       <template v-if="hasRealRuns">
         <p class="runs__note" data-testid="models">{{ modelsLine }}</p>
-        <p class="runs__note">{{ t.runs.statsNote }}</p>
+        <p v-if="hasExamples" class="runs__note" data-testid="stats-note">{{ t.runs.statsNote }}</p>
       </template>
       <p v-else class="runs__note" data-testid="no-real-runs">{{ t.runs.noRealRuns }}</p>
     </PageBand>

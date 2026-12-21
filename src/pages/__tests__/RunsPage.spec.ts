@@ -28,6 +28,13 @@ const statValues = (wrapper: Awaited<ReturnType<typeof mountRuns>>) =>
 describe('RunsPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
+  it('mentions examples only when the table has some', async () => {
+    const withExamples = await mountRuns()
+    expect(withExamples.find('[data-testid="stats-note"]').text()).toBe(en.runs.statsNote)
+    const realOnly = await mountRuns({ ...data, runs: data.runs.filter((run) => !run.demo) })
+    expect(realOnly.find('[data-testid="stats-note"]').exists()).toBe(false)
+  })
+
   it('opens with a band of real-run numbers', async () => {
     const wrapper = await mountRuns()
     expect(wrapper.find('.band h1').text()).toBe(en.runs.title)
