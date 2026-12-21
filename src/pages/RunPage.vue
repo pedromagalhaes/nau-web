@@ -99,7 +99,7 @@ const facts = computed(() => {
         <div class="run__fact">
           <dt>{{ t.run.pullRequest }}</dt>
           <dd v-if="run.pr">
-            <a :href="run.pr.url" rel="noopener">#{{ run.pr.number }}</a>
+            <a :href="run.pr.url ?? undefined" rel="noopener">#{{ run.pr.number }}</a>
             · {{ t.run.prState[run.pr.state] }}
           </dd>
           <dd v-else>{{ t.run.noPr }}</dd>
@@ -124,7 +124,7 @@ const facts = computed(() => {
       </section>
 
       <p>
-        <a :href="run.runUrl" rel="noopener">{{ t.run.actions }}</a>
+        <a :href="run.runUrl ?? undefined" rel="noopener">{{ t.run.actions }}</a>
       </p>
 
       <CapturedAt :iso="data.capturedAt" />

@@ -7,18 +7,22 @@ export const TARGETS = [SANDBOX, 'nau-web', 'nau-lib-ui', 'nau-lib-core'] as con
 export type Target = (typeof TARGETS)[number]
 export const OWNER = 'pedromagalhaes'
 export const github = (repo: Target) => `https://github.com/${OWNER}/${repo}`
+export const sandboxFile = (path: string) => `${github(SANDBOX)}/blob/main/${path}`
+export const LINKEDIN = 'https://www.linkedin.com/in/pedroalexandremagalhaes/'
 export const jiraKey = (key: unknown) => typeof key === 'string' && /^NAU-[1-9]\d*$/.test(key)
 export const positiveId = (id: unknown): id is number =>
   typeof id === 'number' && Number.isSafeInteger(id) && id > 0
 
 export interface RunEntry {
   id: string
+  // Invented for the site preview; never counted as a real run.
+  demo?: true
   createdAt: string
   targetRepo: Target
   issue:
     | { source: 'github-issue'; number: number; title: string; url: string }
     | { source: 'jira'; key: string; title: string; url: null }
-  pr: { number: number; url: string; state: PrState } | null
+  pr: { number: number; url: string | null; state: PrState } | null
   outcome: RunOutcome
   reason: string
   risk: RiskLevel | null
@@ -27,7 +31,7 @@ export interface RunEntry {
   costUsd: number | null
   durationMs: number | null
   checks: { name: string; passed: boolean }[]
-  runUrl: string
+  runUrl: string | null
 }
 
 export interface PackageEntry {
@@ -39,7 +43,6 @@ export interface PackageEntry {
 
 export interface SiteData {
   capturedAt: string
-  productionModel: string
   runs: RunEntry[]
   packages: PackageEntry[]
 }

@@ -1,0 +1,128 @@
+{
+  "runs": [
+    {
+      "id": "9103-1",
+      "demo": true,
+      "createdAt": "2026-12-21T18:00:00Z",
+      "targetRepo": "nau-web",
+      "issue": {
+        "source": "jira",
+        "key": "NAU-7",
+        "title": "NAU-7",
+        "url": null
+      },
+      "pr": null,
+      "outcome": "blocked",
+      "reason": "",
+      "risk": "R3",
+      "model": "claude-haiku-5-5",
+      "turns": 9,
+      "costUsd": 0.006,
+      "durationMs": 24000,
+      "checks": [],
+      "runUrl": null
+    },
+    {
+      "id": "9102-1",
+      "demo": true,
+      "createdAt": "2026-12-21T17:00:00Z",
+      "targetRepo": "nau-lib-ui",
+      "issue": {
+        "source": "jira",
+        "key": "NAU-6",
+        "title": "NAU-6",
+        "url": null
+      },
+      "pr": {
+        "number": 1,
+        "url": null,
+        "state": "open"
+      },
+      "outcome": "pr",
+      "reason": "",
+      "risk": "R0",
+      "model": "claude-haiku-5-5",
+      "turns": 11,
+      "costUsd": 0.008,
+      "durationMs": 31000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "format:check",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "verify:dist",
+          "passed": true
+        }
+      ],
+      "runUrl": null
+    },
+    {
+      "id": "9101-1",
+      "demo": true,
+      "createdAt": "2026-12-21T16:30:00Z",
+      "targetRepo": "nau-lib-core",
+      "issue": {
+        "source": "jira",
+        "key": "NAU-5",
+        "title": "NAU-5",
+        "url": null
+      },
+      "pr": {
+        "number": 1,
+        "url": null,
+        "state": "open"
+      },
+      "outcome": "pr",
+      "reason": "",
+      "risk": "R1",
+      "model": "claude-haiku-5-5",
+      "turns": 18,
+      "costUsd": 0.012,
+      "durationMs": 52000,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "format:check",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build",
+          "passed": true
+        },
+        {
+          "name": "verify:dist",
+          "passed": true
+        }
+      ],
+      "runUrl": null
+    }
+  ]
+}

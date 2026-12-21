@@ -1,6 +1,5 @@
 {
   "capturedAt": "2026-11-30T05:17:00Z",
-  "productionModel": "claude-sonnet-5-5",
   "runs": [
     {
       "id": "50839273707-1",
@@ -54,6 +53,7 @@
     },
     {
       "id": "9008-1",
+      "demo": true,
       "createdAt": "2026-11-28T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -100,6 +100,7 @@
     },
     {
       "id": "9007-1",
+      "demo": true,
       "createdAt": "2026-11-26T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -146,6 +147,7 @@
     },
     {
       "id": "9006-1",
+      "demo": true,
       "createdAt": "2026-11-24T10:15:00Z",
       "issue": {
         "source": "jira",
@@ -192,6 +194,7 @@
     },
     {
       "id": "9005-2",
+      "demo": true,
       "createdAt": "2026-11-21T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -238,6 +241,7 @@
     },
     {
       "id": "9004-1",
+      "demo": true,
       "createdAt": "2026-11-19T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -259,6 +263,7 @@
     },
     {
       "id": "9003-1",
+      "demo": true,
       "createdAt": "2026-11-17T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -301,6 +306,7 @@
     },
     {
       "id": "9002-1",
+      "demo": true,
       "createdAt": "2026-11-14T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -322,6 +328,7 @@
     },
     {
       "id": "9001-1",
+      "demo": true,
       "createdAt": "2026-11-12T10:15:00Z",
       "issue": {
         "source": "github-issue",
@@ -343,6 +350,7 @@
     },
     {
       "id": "9000-1",
+      "demo": true,
       "createdAt": "2026-11-10T10:15:00Z",
       "issue": {
         "source": "github-issue",

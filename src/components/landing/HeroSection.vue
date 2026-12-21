@@ -40,7 +40,7 @@ function scrollToNext() {
           v-if="run?.pr"
           class="hero__button"
           data-testid="real-pr"
-          :href="run.pr.url"
+          :href="run.pr.url ?? undefined"
           rel="noopener"
           >{{ t.landing.common.seeRealPr }}</a
         >

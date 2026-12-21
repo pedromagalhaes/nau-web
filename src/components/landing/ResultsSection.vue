@@ -53,7 +53,7 @@ const numbers = computed(() => {
         v-if="run?.pr"
         class="results__button results__button--primary"
         data-testid="real-pr"
-        :href="run.pr.url"
+        :href="run.pr.url ?? undefined"
         rel="noopener"
         >{{ t.landing.common.seeRealPr }}</a
       >

@@ -38,7 +38,7 @@ const checksOf = (n: number) => `${Math.round(n)}/${checks.value?.total ?? 0}`
       <header class="output__head">
         <b>
           {{ t.landing.story.prTitle }}
-          <a v-if="run?.pr" data-testid="real-pr" :href="run.pr.url" rel="noopener"
+          <a v-if="run?.pr" data-testid="real-pr" :href="run.pr.url ?? undefined" rel="noopener"
             >#{{ run.pr.number }}</a
           >
         </b>

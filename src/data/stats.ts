@@ -6,8 +6,16 @@ export interface HeadlineStats {
   mergedShare: number | null
 }
 
-export function headlineStats(runs: RunEntry[], productionModel: string): HeadlineStats {
-  const production = runs.filter((run) => run.model === productionModel)
+export function realRuns(runs: readonly RunEntry[]): RunEntry[] {
+  return runs.filter((run) => !run.demo)
+}
+
+export function realModels(runs: readonly RunEntry[]): string[] {
+  return [...new Set(realRuns(runs).map((run) => run.model))].sort()
+}
+
+export function headlineStats(runs: readonly RunEntry[]): HeadlineStats {
+  const production = realRuns(runs)
 
   const tickets = new Set(
     production.map(({ issue }) =>

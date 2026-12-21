@@ -10,15 +10,13 @@ import { useLocale } from '@/composables/useLocale'
 import { useRunFilters, type RunSortKey } from '@/composables/useRunFilters'
 import { useSiteData } from '@/composables/useSiteData'
 import { formatShare, formatUsd } from '@/data/format'
-import { headlineStats } from '@/data/stats'
+import { headlineStats, realRuns } from '@/data/stats'
 
 const data = useSiteData()
 const { locale, t } = useLocale()
 
-const headline = computed(() => headlineStats(data.runs, data.productionModel))
-const hasProductionRuns = computed(() =>
-  data.runs.some((run) => run.model === data.productionModel),
-)
+const headline = computed(() => headlineStats(data.runs))
+const hasProductionRuns = computed(() => realRuns(data.runs).length > 0)
 const latestRun = computed(() =>
   data.runs.reduce<(typeof data.runs)[number] | undefined>(
     (latest, run) => (!latest || run.createdAt > latest.createdAt ? run : latest),

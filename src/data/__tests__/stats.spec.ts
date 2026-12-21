@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import fixture from '../fixture.json'
 import type { RunEntry, SiteData } from '../types'
-import { headlineStats } from '../stats'
+import { headlineStats, realModels, realRuns } from '../stats'
 
 const data = fixture as SiteData
-const MODEL = data.productionModel
+const MODEL = 'claude-haiku-5-5'
 
 const run = (overrides: Partial<RunEntry>): RunEntry => ({
   id: 'x',
@@ -24,22 +24,38 @@ const run = (overrides: Partial<RunEntry>): RunEntry => ({
   ...overrides,
 })
 
+describe('real runs', () => {
+  it('ignores demo runs and counts every real model', () => {
+    const stats = headlineStats(data.runs)
+    expect(stats.tickets).toBe(1)
+    expect(stats.averageCostUsd).toBeCloseTo(0.00963026, 10)
+    expect(realModels(data.runs)).toEqual(['claude-haiku-5-5'])
+  })
+
+  it('keeps only runs without the demo flag', () => {
+    expect(realRuns([run({ id: 'a' }), run({ id: 'b', demo: true })]).map((r) => r.id)).toEqual([
+      'a',
+    ])
+  })
+
+  it('lists each real model once, sorted', () => {
+    const runs = [
+      run({ model: 'm-b' }),
+      run({ model: 'm-a' }),
+      run({ model: 'm-b' }),
+      run({ model: 'm-c', demo: true }),
+    ]
+    expect(realModels(runs)).toEqual(['m-a', 'm-b'])
+  })
+})
+
 describe('headlineStats', () => {
   it('returns null for all stats when there are no runs', () => {
-    expect(headlineStats([], 'claude-sonnet-5-5')).toEqual({
+    expect(headlineStats([])).toEqual({
       tickets: null,
       averageCostUsd: null,
       mergedShare: null,
     })
-  })
-
-  it('computes the fixture values by hand', () => {
-    // Sonnet runs: 8 distinct issues; costs 0.12+0.21+0.04+0.09+0.03+0.16 = 0.65 over 6 runs;
-    // 4 runs have a PR (4 with a PR, 1 merged) -> 0.25.
-    const stats = headlineStats(data.runs, MODEL)
-    expect(stats.tickets).toBe(8)
-    expect(stats.averageCostUsd).toBeCloseTo(0.65 / 6, 10)
-    expect(stats.mergedShare).toBe(0.25)
   })
 
   it('separates sources and repositories while deduplicating repeated runs', () => {
@@ -50,38 +66,34 @@ describe('headlineStats', () => {
       issue: { source: 'jira', key: 'NAU-1', title: 'NAU-1', url: null },
       pr: { ...pr, state: 'open' },
     })
-    expect(headlineStats([git, jira, jira], MODEL)).toMatchObject({ tickets: 2, mergedShare: 0.5 })
+    expect(headlineStats([git, jira, jira])).toMatchObject({ tickets: 2, mergedShare: 0.5 })
   })
 
-  it('ignores runs from other models', () => {
-    const withoutHaiku = data.runs.filter((r) => r.model !== 'claude-haiku-5-5')
-    expect(data.runs.length).toBeGreaterThan(withoutHaiku.length)
-    expect(headlineStats(withoutHaiku, MODEL)).toEqual(headlineStats(data.runs, MODEL))
+  it('counts real runs from every model', () => {
+    const other = run({
+      model: 'claude-sonnet-5-5',
+      issue: { source: 'github-issue', number: 2, title: 't', url: 'u' },
+    })
+    expect(headlineStats([run({}), other]).tickets).toBe(2)
   })
 
   it('excludes a null cost from the average but still counts its issue', () => {
-    const stats = headlineStats(
-      [
-        run({ issue: { source: 'github-issue', number: 5, title: 't', url: 'u' }, costUsd: 0.2 }),
-        run({ issue: { source: 'github-issue', number: 6, title: 't', url: 'u' }, costUsd: null }),
-      ],
-      MODEL,
-    )
+    const stats = headlineStats([
+      run({ issue: { source: 'github-issue', number: 5, title: 't', url: 'u' }, costUsd: 0.2 }),
+      run({ issue: { source: 'github-issue', number: 6, title: 't', url: 'u' }, costUsd: null }),
+    ])
     expect(stats.tickets).toBe(2)
     expect(stats.averageCostUsd).toBeCloseTo(0.2, 10)
   })
 
   it('returns null average when every cost is null', () => {
-    expect(headlineStats([run({ costUsd: null })], MODEL).averageCostUsd).toBeNull()
+    expect(headlineStats([run({ costUsd: null })]).averageCostUsd).toBeNull()
   })
 
   it('counts each merged pull request once, however many runs updated it', () => {
     const merged = { number: 5, url: 'u', state: 'merged' as const }
     const open = { number: 6, url: 'u', state: 'open' as const }
-    const stats = headlineStats(
-      [run({ pr: merged }), run({ pr: merged }), run({ pr: open })],
-      MODEL,
-    )
+    const stats = headlineStats([run({ pr: merged }), run({ pr: merged }), run({ pr: open })])
     expect(stats.mergedShare).toBe(0.5)
   })
 })

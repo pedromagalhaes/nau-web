@@ -27,16 +27,16 @@ const statValues = (wrapper: Awaited<ReturnType<typeof mountRuns>>) =>
 describe('RunsPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
-  it('opens with a band of production-model numbers', async () => {
+  it('opens with a band of real-run numbers', async () => {
     const wrapper = await mountRuns()
     expect(wrapper.find('.band h1').text()).toBe(en.runs.title)
-    expect(statValues(wrapper)).toEqual(['8', formatUsd(0.65 / 6, 'en'), formatShare(0.25, 'en')])
+    expect(statValues(wrapper)).toEqual(['1', formatUsd(0.00963026, 'en'), formatShare(1, 'en')])
     expect(wrapper.find('[data-testid="no-production-runs"]').exists()).toBe(false)
   })
 
-  it('shows dashes and a note when no production runs exist', async () => {
-    const haikuOnly = data.runs.filter((run) => run.model !== data.productionModel)
-    const wrapper = await mountRuns({ ...data, runs: haikuOnly })
+  it('shows dashes and a note when no real runs exist', async () => {
+    const demoOnly = data.runs.filter((run) => run.demo)
+    const wrapper = await mountRuns({ ...data, runs: demoOnly })
     expect(statValues(wrapper)).toEqual(['-', '-', '-'])
     expect(wrapper.find('[data-testid="no-production-runs"]').text()).toBe(en.runs.noProductionRuns)
   })
