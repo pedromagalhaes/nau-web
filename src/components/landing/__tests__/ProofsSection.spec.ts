@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest'
+import ProofsSection from '../ProofsSection.vue'
+import en from '@/i18n/en.json'
+import { formatUsd } from '@/data/format'
+import { mountSection, nau4 } from './sectionTestUtils'
+
+describe('ProofsSection', () => {
+  it('shows three proofs, each linking to the page that backs it', () => {
+    const proofs = mountSection(ProofsSection).findAll('[data-testid="proof"]')
+    expect(proofs.map((proof) => proof.find('h3').text())).toEqual([
+      en.landing.proofs.sealed.title,
+      en.landing.proofs.verified.title,
+      en.landing.proofs.real.title,
+    ])
+    expect(proofs.map((proof) => proof.find('a').attributes('href'))).toEqual([
+      '/security',
+      '/pipeline',
+      '/runs',
+    ])
+  })
+
+  it('states the budget and the proxy cap in the sealed card', () => {
+    const sealed = mountSection(ProofsSection).findAll('[data-testid="proof"]')[0]!
+    expect(sealed.text()).toContain('$1.00')
+    expect(sealed.text()).toContain('$1.50')
+  })
+
+  it('backs the real card with the featured run cost', () => {
+    const real = mountSection(ProofsSection).findAll('[data-testid="proof"]')[2]!
+    expect(real.find('[data-testid="proof-evidence"]').text()).toBe(
+      en.landing.proofs.real.evidence
+        .replace('{key}', 'NAU-4')
+        .replace('{cost}', formatUsd(nau4.costUsd, 'en')),
+    )
+  })
+
+  it('drops the run evidence without a featured run', () => {
+    const wrapper = mountSection(ProofsSection, { run: null })
+    expect(wrapper.find('[data-testid="proof-evidence"]').exists()).toBe(false)
+    expect(wrapper.html()).not.toMatch(/NaN|undefined|\{/)
+  })
+})

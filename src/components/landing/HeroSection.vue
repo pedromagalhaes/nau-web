@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useSteps } from './useSteps'
 import { useLocale } from '@/composables/useLocale'
 import { AGENT_BUDGET_USD, AGENT_TIMEOUT_MS } from '@/config/limits'
@@ -20,10 +21,6 @@ const barriers = computed(() => {
   ]
 })
 const lit = useSteps(props, () => barriers.value.length, 400, 450)
-
-function scrollToNext() {
-  document.getElementById('s-input')?.scrollIntoView({ block: 'start' })
-}
 </script>
 
 <template>
@@ -33,9 +30,12 @@ function scrollToNext() {
       <h1 class="landing-title hero__title">{{ t.landing.hero.title }}</h1>
       <p class="landing-lead">{{ t.landing.hero.lead }}</p>
       <div class="hero__actions">
-        <button type="button" class="hero__button hero__button--primary" @click="scrollToNext">
-          {{ t.landing.hero.howItWorks }}
-        </button>
+        <RouterLink
+          to="/pipeline"
+          class="hero__button hero__button--primary"
+          data-testid="how-it-works"
+          >{{ t.landing.hero.howItWorks }}</RouterLink
+        >
         <a
           v-if="run?.pr?.url"
           class="hero__button"

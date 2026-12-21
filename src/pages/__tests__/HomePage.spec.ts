@@ -40,21 +40,12 @@ describe('HomePage', () => {
     expect(wrapper.find('section.landing-section').attributes('id')).toBe('s-hero')
   })
 
-  it('renders eight sections in order', async () => {
+  it('renders five sections in order', async () => {
     const wrapper = await mountHome()
     const ids = wrapper
       .findAll('section.landing-section')
       .map((section) => section.attributes('id'))
-    expect(ids).toEqual([
-      's-hero',
-      's-input',
-      's-box',
-      's-shield',
-      's-keys',
-      's-output',
-      's-repos',
-      's-results',
-    ])
+    expect(ids).toEqual(['s-hero', 's-proofs', 's-example', 's-team', 's-closing'])
   })
 
   it('renders without a featured run', async () => {

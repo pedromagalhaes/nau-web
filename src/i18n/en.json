@@ -266,26 +266,20 @@
   },
   "landing": {
     "common": {
-      "example": "example",
-      "planned": "planned",
-      "real": "real",
       "seeRealPr": "See the real PR"
     },
     "sections": {
       "hero": "Start",
-      "input": "What goes in",
-      "box": "The box",
-      "shield": "The shield",
-      "keys": "The keys",
-      "output": "What comes out",
-      "repos": "Repositories",
-      "results": "Results"
+      "proofs": "Proofs",
+      "example": "Example",
+      "team": "In your team",
+      "closing": "See it for yourself"
     },
     "hero": {
       "kicker": "A contained AI agent for real code",
-      "title": "An AI agent that works in a sealed box",
-      "lead": "It takes a Jira ticket and changes code with no internet, no keys and a hard budget. Rules, tests and a person check what comes out.",
-      "howItWorks": "See how it works",
+      "title": "An AI agent that changes real code inside a sealed box",
+      "lead": "Anyone on the team files a Jira ticket. After a person approves it, the agent works with no internet, no keys and a fixed budget. Fixed rules, the repository's tests and a person decide what ships.",
+      "howItWorks": "How it works",
       "boxLabel": "The limits on every run",
       "agent": "AI agent",
       "barriers": {
@@ -295,163 +289,47 @@
         "time": "{time} at most"
       }
     },
-    "story": {
-      "department": "Marketing",
-      "title": "Update the homepage headline",
-      "type": "Content update",
-      "criteria": "4 lines",
-      "prTitle": "NAU-4 change for nau-web",
-      "branch": "ai/jira-NAU-4-10045",
-      "files": {
-        "en": "+1 −1  src/i18n/en.json",
-        "pt": "+1 −1  src/i18n/pt.json",
-        "test": "+8  src/pages/__tests__/HomePage.spec.ts"
+    "proofs": {
+      "title": "Three claims, each with its evidence",
+      "sealed": {
+        "title": "Sealed",
+        "text": "The agent runs in a container with no route to the internet and no credentials. Its budget is {budget}, and a proxy that holds the model key stops it at {cap}.",
+        "link": "See the limits"
       },
-      "headlineBefore": "A ticket goes in, a reviewed pull request comes out"
-    },
-    "input": {
-      "kicker": "01 · What goes in",
-      "title": "A plain Jira ticket. Nothing else.",
-      "fields": "Five fields: title, description, request type, acceptance criteria and repository.",
-      "notSure": "Not sure",
-      "tickets": {
-        "marketing": {
-          "department": "Marketing",
-          "request": "Change the homepage headline"
-        },
-        "support": {
-          "department": "Support",
-          "request": "The countdown shows -1 days",
-          "type": "Bug"
-        },
-        "design": {
-          "department": "Design",
-          "request": "More contrast on dark theme buttons",
-          "type": "Style"
-        },
-        "product": {
-          "department": "Product",
-          "request": "The newsletter accepts invalid emails",
-          "type": "Bug"
-        }
+      "verified": {
+        "title": "Verified",
+        "text": "No AI decides whether a change passes. Fixed rules grade the risk from R0 to R3, the repository's own checks run in a separate job, and a person reviews every pull request.",
+        "link": "See how it works"
+      },
+      "real": {
+        "title": "Real",
+        "text": "Every run is recorded with its cost, checks and pull request.",
+        "evidence": "{key} cost {cost}.",
+        "link": "See the runs"
       }
     },
-    "box": {
-      "kicker": "02 · The box, up close",
-      "title": "Sealed in, watched from outside.",
-      "layers": {
-        "container": {
-          "name": "Sealed container",
-          "text": "A copy of the target repository, nothing else from the runner."
-        },
-        "network": {
-          "name": "Internal network",
-          "text": "No route to the internet. The only door leads to the proxy."
-        },
-        "proxy": {
-          "name": "Model proxy",
-          "text": "Holds the model key and stops the run at its spending cap."
-        },
-        "patch": {
-          "name": "Patch out",
-          "text": "The agent hands back a patch and a result file. It never commits or pushes."
-        }
+    "example": {
+      "title": "One request, end to end",
+      "steps": {
+        "ticket": "Ticket",
+        "approval": "Approval",
+        "sealed": "Sealed run",
+        "risk": "Risk",
+        "checks": "Checks",
+        "pr": "Pull request"
       },
-      "meter": "Cost of {key}",
-      "of": "of",
-      "shareBelow": "Under {share} of the limit.",
-      "share": "{share} of the limit."
+      "approved": "by a person",
+      "link": "See this run"
     },
-    "shield": {
-      "kicker": "03 · The shield",
-      "title": "No AI decides whether it passes.",
-      "lead": "Fixed rules grade the risk. Then the repository's own tests run, in a separate job.",
-      "levels": {
-        "R0": "Text or colours only",
-        "R1": "Code in an allowed area",
-        "R2": "A large or unexpected change",
-        "R3": "A forbidden area: config, dependencies, external scripts"
-      },
-      "outcomes": {
-        "pr": "PR",
-        "draft": "draft PR",
-        "blocked": "blocked"
-      },
-      "checksTitle": "The repository's checks"
+    "team": {
+      "title": "In your team",
+      "text": "You need Jira, GitHub, a repository with tests and a person to review. A typical request costs cents.",
+      "link": "What it would take"
     },
-    "keys": {
-      "kicker": "04 · The keys stay outside",
-      "title": "No job runs agent code and holds a key.",
-      "lead": "A person moves the ticket to Ready for AI, and each approval works once.",
-      "columns": {
-        "job": "Job",
-        "code": "Agent code",
-        "key": "Credential"
-      },
-      "yes": "runs it",
-      "no": "never",
-      "jobs": {
-        "access": {
-          "name": "Access",
-          "credential": "short-lived App token"
-        },
-        "agent": {
-          "name": "Agent",
-          "credential": "none"
-        },
-        "gate": {
-          "name": "Gate",
-          "credential": "read only"
-        },
-        "checks": {
-          "name": "Checks",
-          "credential": "none"
-        },
-        "publish": {
-          "name": "Publish",
-          "credential": "GitHub App"
-        }
-      }
-    },
-    "output": {
-      "kicker": "05 · What comes out",
-      "title": "A pull request for a person. Never a merge.",
-      "openedBy": "opened by the agent",
-      "checks": "checks",
-      "states": {
-        "open": "Open",
-        "merged": "Merged",
-        "closed": "Closed"
-      },
-      "changed": "What it changed",
-      "note": "This was the headline of this site, changed by {key}."
-    },
-    "repos": {
-      "kicker": "06 · Three repositories",
-      "title": "Every request goes to the right code.",
-      "notYet": "libraries not yet exercised by a real ticket",
-      "nodes": {
-        "ui": "Components and design",
-        "core": "Shared logic",
-        "web": "The site, built with both"
-      },
-      "hops": {
-        "pr": "PR in the library",
-        "release": "new version",
-        "site": "the site updates"
-      }
-    },
-    "results": {
-      "kicker": "Real results",
-      "title": "One request, about one cent, inside every limit.",
-      "labels": {
-        "cost": "model cost",
-        "duration": "agent time",
-        "checks": "checks passed",
-        "turns": "agent turns"
-      },
-      "allRuns": "All runs",
-      "code": "Code on GitHub",
+    "closing": {
+      "title": "See it for yourself",
+      "code": "View the code",
+      "linkedin": "Talk to me on LinkedIn",
       "honesty": "The requests are fictional. The code, tests, PRs and costs are real."
     }
   }

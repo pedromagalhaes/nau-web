@@ -266,26 +266,20 @@
   },
   "landing": {
     "common": {
-      "example": "exemplo",
-      "planned": "planeado",
-      "real": "real",
       "seeRealPr": "Ver o PR real"
     },
     "sections": {
       "hero": "Início",
-      "input": "O que entra",
-      "box": "A caixa",
-      "shield": "O escudo",
-      "keys": "As chaves",
-      "output": "O que sai",
-      "repos": "Repositórios",
-      "results": "Resultados"
+      "proofs": "Provas",
+      "example": "Exemplo",
+      "team": "Na sua equipa",
+      "closing": "Veja por si"
     },
     "hero": {
       "kicker": "Um agente de IA contido para código real",
-      "title": "Um agente de IA que trabalha numa caixa selada",
-      "lead": "Recebe um ticket do Jira e altera código sem internet, sem chaves e com um orçamento fixo. Regras, testes e uma pessoa verificam o que sai.",
-      "howItWorks": "Ver como funciona",
+      "title": "Um agente de IA que altera código real dentro de uma caixa selada",
+      "lead": "Qualquer pessoa da equipa abre um ticket no Jira. Depois de uma pessoa o aprovar, o agente trabalha sem internet, sem chaves e com um orçamento fixo. Regras fixas, os testes do repositório e uma pessoa decidem o que segue.",
+      "howItWorks": "Como funciona",
       "boxLabel": "Os limites de cada execução",
       "agent": "Agente de IA",
       "barriers": {
@@ -295,163 +289,47 @@
         "time": "{time} no máximo"
       }
     },
-    "story": {
-      "department": "Marketing",
-      "title": "Atualizar o título da página inicial",
-      "type": "Content update",
-      "criteria": "4 linhas",
-      "prTitle": "NAU-4 change for nau-web",
-      "branch": "ai/jira-NAU-4-10045",
-      "files": {
-        "en": "+1 −1  src/i18n/en.json",
-        "pt": "+1 −1  src/i18n/pt.json",
-        "test": "+8  src/pages/__tests__/HomePage.spec.ts"
+    "proofs": {
+      "title": "Três afirmações, cada uma com a sua prova",
+      "sealed": {
+        "title": "Selado",
+        "text": "O agente corre num contentor sem acesso à internet e sem credenciais. O orçamento é de {budget}, e um proxy que guarda a chave do modelo trava-o aos {cap}.",
+        "link": "Ver os limites"
       },
-      "headlineBefore": "Entra um ticket, sai um pull request revisto"
-    },
-    "input": {
-      "kicker": "01 · O que entra",
-      "title": "Um ticket simples no Jira. Mais nada.",
-      "fields": "Cinco campos: título, descrição, tipo de pedido, critérios de aceitação e repositório.",
-      "notSure": "Not sure",
-      "tickets": {
-        "marketing": {
-          "department": "Marketing",
-          "request": "Mudar o título da página inicial"
-        },
-        "support": {
-          "department": "Suporte",
-          "request": "A contagem decrescente mostra -1 dias",
-          "type": "Bug"
-        },
-        "design": {
-          "department": "Design",
-          "request": "Mais contraste nos botões do tema escuro",
-          "type": "Style"
-        },
-        "product": {
-          "department": "Produto",
-          "request": "A newsletter aceita emails inválidos",
-          "type": "Bug"
-        }
+      "verified": {
+        "title": "Verificado",
+        "text": "Nenhuma IA decide se uma alteração passa. Regras fixas classificam o risco de R0 a R3, as verificações do próprio repositório correm num job separado e uma pessoa revê cada pull request.",
+        "link": "Ver como funciona"
+      },
+      "real": {
+        "title": "Real",
+        "text": "Cada execução fica registada com o custo, as verificações e o pull request.",
+        "evidence": "O {key} custou {cost}.",
+        "link": "Ver as execuções"
       }
     },
-    "box": {
-      "kicker": "02 · A caixa, de perto",
-      "title": "Fechado por dentro, vigiado por fora.",
-      "layers": {
-        "container": {
-          "name": "Contentor selado",
-          "text": "Uma cópia do repositório alvo e mais nada do runner."
-        },
-        "network": {
-          "name": "Rede interna",
-          "text": "Sem caminho para a internet. A única porta dá para o proxy."
-        },
-        "proxy": {
-          "name": "Proxy do modelo",
-          "text": "Guarda a chave do modelo e para a execução no limite de custo."
-        },
-        "patch": {
-          "name": "Sai um patch",
-          "text": "O agente devolve um patch e um ficheiro de resultado. Nunca faz commit nem push."
-        }
+    "example": {
+      "title": "Um pedido, do início ao fim",
+      "steps": {
+        "ticket": "Ticket",
+        "approval": "Aprovação",
+        "sealed": "Execução selada",
+        "risk": "Risco",
+        "checks": "Verificações",
+        "pr": "Pull request"
       },
-      "meter": "Custo do {key}",
-      "of": "de",
-      "shareBelow": "Menos de {share} do limite.",
-      "share": "{share} do limite."
+      "approved": "por uma pessoa",
+      "link": "Ver esta execução"
     },
-    "shield": {
-      "kicker": "03 · O escudo",
-      "title": "Nenhuma IA decide se passa.",
-      "lead": "Regras fixas classificam o risco. Depois correm os testes do próprio repositório, num job à parte.",
-      "levels": {
-        "R0": "Só textos ou cores",
-        "R1": "Código numa zona permitida",
-        "R2": "Uma alteração grande ou fora do previsto",
-        "R3": "Uma zona proibida: configuração, dependências, scripts externos"
-      },
-      "outcomes": {
-        "pr": "PR",
-        "draft": "PR em rascunho",
-        "blocked": "bloqueado"
-      },
-      "checksTitle": "As verificações do repositório"
+    "team": {
+      "title": "Na sua equipa",
+      "text": "Precisa de Jira, GitHub, um repositório com testes e uma pessoa para rever. Um pedido típico custa cêntimos.",
+      "link": "O que seria preciso"
     },
-    "keys": {
-      "kicker": "04 · As chaves ficam fora",
-      "title": "Nenhum job corre código do agente e tem uma chave.",
-      "lead": "Uma pessoa move o ticket para Ready for AI, e cada aprovação só serve uma vez.",
-      "columns": {
-        "job": "Job",
-        "code": "Código do agente",
-        "key": "Credencial"
-      },
-      "yes": "corre",
-      "no": "nunca",
-      "jobs": {
-        "access": {
-          "name": "Acesso",
-          "credential": "token temporário da App"
-        },
-        "agent": {
-          "name": "Agente",
-          "credential": "nenhuma"
-        },
-        "gate": {
-          "name": "Gate",
-          "credential": "só leitura"
-        },
-        "checks": {
-          "name": "Verificações",
-          "credential": "nenhuma"
-        },
-        "publish": {
-          "name": "Publicação",
-          "credential": "GitHub App"
-        }
-      }
-    },
-    "output": {
-      "kicker": "05 · O que sai",
-      "title": "Um pull request para uma pessoa. Nunca um merge.",
-      "openedBy": "aberto pelo agente",
-      "checks": "verificações",
-      "states": {
-        "open": "Aberto",
-        "merged": "Integrado",
-        "closed": "Fechado"
-      },
-      "changed": "O que alterou",
-      "note": "Este era o título deste site, alterado pelo {key}."
-    },
-    "repos": {
-      "kicker": "06 · Três repositórios",
-      "title": "Cada pedido vai ao código certo.",
-      "notYet": "bibliotecas ainda sem ticket real",
-      "nodes": {
-        "ui": "Componentes e design",
-        "core": "Lógica partilhada",
-        "web": "O site, construído com as duas"
-      },
-      "hops": {
-        "pr": "PR na biblioteca",
-        "release": "nova versão",
-        "site": "o site atualiza"
-      }
-    },
-    "results": {
-      "kicker": "Resultados reais",
-      "title": "Um pedido, cerca de um cêntimo, dentro de todos os limites.",
-      "labels": {
-        "cost": "custo do modelo",
-        "duration": "tempo do agente",
-        "checks": "verificações aprovadas",
-        "turns": "turnos do agente"
-      },
-      "allRuns": "Todas as execuções",
-      "code": "Código no GitHub",
+    "closing": {
+      "title": "Veja por si",
+      "code": "Ver o código",
+      "linkedin": "Fale comigo no LinkedIn",
       "honesty": "Os pedidos são fictícios. O código, os testes, os PRs e os custos são reais."
     }
   }

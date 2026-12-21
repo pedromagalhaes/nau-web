@@ -36,12 +36,18 @@ test('no horizontal page scroll at 390 px', async ({ page }) => {
 
 test('a Jira row opens its public details in both languages', async ({ page }) => {
   await page.goto('/#/runs')
-  const row = page.getByRole('row').filter({ hasText: 'NAU-40' })
+  const row = page.getByRole('row').filter({ hasText: 'NAU-4' }).filter({ hasNotText: 'NAU-40' })
   await expect(row).toContainText('nau-web')
-  await row.getByRole('link', { name: 'NAU-40' }).click()
+  await row.getByRole('link', { name: 'NAU-4', exact: true }).click()
   await expect(page.getByText('Target repository', { exact: true })).toBeVisible()
-  await expect(page.locator('a[href$="/nau-web/pull/37"]')).toBeVisible()
+  await expect(page.locator('a[href$="/nau-web/pull/4"]')).toBeVisible()
   await page.getByTestId('lang-pt').click()
   await expect(page.getByText('Repositório de destino', { exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'NAU-40' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'NAU-4', exact: true })).toBeVisible()
+})
+
+test('a demo run is tagged as an example and links nowhere outside the site', async ({ page }) => {
+  await page.goto('/#/runs/9006-1')
+  await expect(page.getByTestId('example-tag')).toBeVisible()
+  await expect(page.locator('main a[href^="http"]')).toHaveCount(0)
 })

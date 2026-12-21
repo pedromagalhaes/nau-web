@@ -13,7 +13,7 @@ const { t } = useLocale()
   display: inline-block;
   padding: 0 var(--space-2);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
   vertical-align: middle;

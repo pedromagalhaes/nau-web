@@ -1,6 +1,6 @@
 import type { ThemeSwitcherLabels } from '@pedromagalhaes/nau-lib-ui'
 import type { LandingTone } from '@/components/landing/tones'
-import type { PrState, RiskLevel, RunOutcome } from '@/data/types'
+import type { RunOutcome } from '@/data/types'
 
 export type Locale = 'en' | 'pt'
 
@@ -109,26 +109,16 @@ export interface SecurityCopy extends PageTitle {
   limits: string[]
 }
 
-export interface TeamTicketCopy {
-  department: string
-  request: string
-  type: string
-}
-
-export interface LayerCopy {
-  name: string
+export interface ProofCopy {
+  title: string
   text: string
+  link: string
 }
 
-export type KeyJob = 'access' | 'agent' | 'gate' | 'checks' | 'publish'
+export type ExampleStep = 'ticket' | 'approval' | 'sealed' | 'risk' | 'checks' | 'pr'
 
 export interface LandingCopy {
-  common: {
-    example: string
-    planned: string
-    real: string
-    seeRealPr: string
-  }
+  common: { seeRealPr: string }
   sections: Record<LandingTone, string>
   hero: {
     kicker: string
@@ -139,78 +129,20 @@ export interface LandingCopy {
     agent: string
     barriers: { internet: string; secrets: string; budget: string; time: string }
   }
-  story: {
-    department: string
+  proofs: {
     title: string
-    type: string
-    criteria: string
-    prTitle: string
-    branch: string
-    files: { en: string; pt: string; test: string }
-    headlineBefore: string
+    sealed: ProofCopy
+    verified: ProofCopy
+    real: ProofCopy & { evidence: string }
   }
-  input: {
-    kicker: string
+  example: {
     title: string
-    fields: string
-    notSure: string
-    tickets: {
-      marketing: { department: string; request: string }
-      support: TeamTicketCopy
-      design: TeamTicketCopy
-      product: TeamTicketCopy
-    }
+    steps: Record<ExampleStep, string>
+    approved: string
+    link: string
   }
-  box: {
-    kicker: string
-    title: string
-    layers: { container: LayerCopy; network: LayerCopy; proxy: LayerCopy; patch: LayerCopy }
-    meter: string
-    of: string
-    shareBelow: string
-    share: string
-  }
-  shield: {
-    kicker: string
-    title: string
-    lead: string
-    levels: Record<RiskLevel, string>
-    outcomes: { pr: string; draft: string; blocked: string }
-    checksTitle: string
-  }
-  keys: {
-    kicker: string
-    title: string
-    lead: string
-    columns: { job: string; code: string; key: string }
-    yes: string
-    no: string
-    jobs: Record<KeyJob, { name: string; credential: string }>
-  }
-  output: {
-    kicker: string
-    title: string
-    openedBy: string
-    checks: string
-    states: Record<PrState, string>
-    changed: string
-    note: string
-  }
-  repos: {
-    kicker: string
-    title: string
-    notYet: string
-    nodes: { ui: string; core: string; web: string }
-    hops: { pr: string; release: string; site: string }
-  }
-  results: {
-    kicker: string
-    title: string
-    labels: { cost: string; duration: string; checks: string; turns: string }
-    allRuns: string
-    code: string
-    honesty: string
-  }
+  team: { title: string; text: string; link: string }
+  closing: { title: string; code: string; linkedin: string; honesty: string }
 }
 
 export interface SiteCopy {

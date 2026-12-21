@@ -1,12 +1,3 @@
-export const LANDING_TONES = [
-  'hero',
-  'input',
-  'box',
-  'shield',
-  'keys',
-  'output',
-  'repos',
-  'results',
-] as const
+export const LANDING_TONES = ['hero', 'proofs', 'example', 'team', 'closing'] as const
 
 export type LandingTone = (typeof LANDING_TONES)[number]

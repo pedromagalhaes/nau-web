@@ -29,6 +29,12 @@ describe('HeroSection', () => {
     expect(lit(false)).toBe(0)
   })
 
+  it('links How it works to the pipeline page', () => {
+    const link = mountSection(HeroSection).find('[data-testid="how-it-works"]')
+    expect(link.text()).toBe(en.landing.hero.howItWorks)
+    expect(link.attributes('href')).toBe('/pipeline')
+  })
+
   it('links See the real PR to the run PR', () => {
     expect(mountSection(HeroSection).find('[data-testid="real-pr"]').attributes('href')).toBe(
       'https://github.com/pedromagalhaes/nau-web/pull/4',

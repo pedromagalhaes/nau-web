@@ -12,12 +12,12 @@ describe('LandingSection', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  const props = { id: 's-input', tone: 'input' as const, label: 'Input' }
+  const props = { id: 's-proofs', tone: 'proofs' as const, label: 'Input' }
 
   it('renders id, tone and label', () => {
     const section = mount(LandingSection, { props }).find('section')
-    expect(section.attributes('id')).toBe('s-input')
-    expect(section.attributes('data-tone')).toBe('input')
+    expect(section.attributes('id')).toBe('s-proofs')
+    expect(section.attributes('data-tone')).toBe('proofs')
     expect(section.attributes('aria-label')).toBe('Input')
   })
 
