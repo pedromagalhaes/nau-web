@@ -94,4 +94,23 @@ const links = computed(() => [
   display: flex;
   gap: var(--space-2);
 }
+
+/* Narrow screens: brand and tools on the first row, links wrap on their own row below. */
+@media (max-width: 760px) {
+  .nav {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .nav__brand {
+    flex: 1;
+  }
+
+  .nav__links {
+    order: 1;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    overflow-x: visible;
+  }
+}
 </style>
