@@ -5,6 +5,8 @@ import en from '@/i18n/en.json'
 import pt from '@/i18n/pt.json'
 import { formatDuration, formatUsd } from '@/data/format'
 import { useLocale } from '@/composables/useLocale'
+import { EVIDENCE } from '@/config/evidence'
+import { sandboxFile } from '@/data/types'
 
 describe('SecurityPage', () => {
   afterEach(() => useLocale().setLocale('en'))
@@ -35,6 +37,37 @@ describe('SecurityPage', () => {
       formatDuration(15 * 60_000, 'en'),
       '0',
     ])
+  })
+
+  it('links each box limit to the file that enforces it', () => {
+    const links = mount(SecurityPage).findAll('[data-testid="box-limit"] a')
+    expect(links.map((a) => a.attributes('href'))).toEqual([
+      sandboxFile(EVIDENCE.workflow),
+      sandboxFile(EVIDENCE.agent),
+      sandboxFile(EVIDENCE.agent),
+      sandboxFile(EVIDENCE.agent),
+    ])
+    for (const link of links) expect(link.attributes('rel')).toBe('noopener')
+  })
+
+  it('says the owner starts each paid run by hand', () => {
+    expect(en.security.ownerOnly).toContain('by hand')
+    expect(pt.security.ownerOnly).toContain('à mão')
+  })
+
+  it('lists the known limits from the sandbox README', () => {
+    const limits = mount(SecurityPage)
+      .findAll('[data-testid="known-limit"]')
+      .map((node) => node.text())
+    for (const part of [
+      'success rate',
+      'checks job runs agent code',
+      'malicious instructions',
+      'Not built yet',
+      'One agent and one model',
+    ]) {
+      expect(limits.some((limit) => limit.includes(part))).toBe(true)
+    }
   })
 
   it('states the current spending limits', () => {

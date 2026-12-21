@@ -270,7 +270,7 @@
     "reviewTitle": "Revisão humana",
     "review": "Cada pull request precisa de aprovação humana antes de ser integrado. O agente não pode aprovar nem integrar, e a proteção do ramo exige as verificações e uma revisão.",
     "startTitle": "Quem pode iniciar o agente",
-    "ownerOnly": "Uma execução paga só começa quando uma pessoa autorizada move o ticket para Ready for AI e o proprietário aprova essa transição exata. Cada aprovação só serve uma vez. O próprio site nunca cria tickets.",
+    "ownerOnly": "Uma execução paga só começa quando uma pessoa autorizada move o ticket para Ready for AI e o proprietário inicia depois à mão essa transição aprovada. Cada aprovação só serve uma vez. O próprio site nunca cria tickets.",
     "limitsTitle": "Limitações conhecidas",
     "limits": [
       "Um ticket é pouco para estimar uma taxa de sucesso.",
@@ -292,7 +292,8 @@
       "cap": "limite rígido por execução no proxy do modelo",
       "time": "por execução do agente",
       "internet": "acesso à internet, tokens ou passwords"
-    }
+    },
+    "codeLink": "Ver o código"
   },
   "notFound": {
     "title": "Página não encontrada",

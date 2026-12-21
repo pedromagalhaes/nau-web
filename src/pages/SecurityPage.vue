@@ -4,7 +4,8 @@ import { RevealOnScroll } from '@pedromagalhaes/nau-lib-ui'
 import PageBand from '@/components/PageBand.vue'
 import { useLocale } from '@/composables/useLocale'
 import { formatDuration, formatUsd } from '@/data/format'
-import { RISK_LEVELS } from '@/data/types'
+import { RISK_LEVELS, sandboxFile } from '@/data/types'
+import { EVIDENCE } from '@/config/evidence'
 import { AGENT_BUDGET_USD, AGENT_TIMEOUT_MS, PROXY_CAP_USD } from '@/config/limits'
 
 const { locale, t } = useLocale()
@@ -23,10 +24,14 @@ const levels = computed(() => {
 const boxLimits = computed(() => {
   const l = t.value.security.boxLimits
   return [
-    { value: formatUsd(AGENT_BUDGET_USD, locale.value), label: l.budget },
-    { value: formatUsd(PROXY_CAP_USD, locale.value), label: l.cap },
-    { value: formatDuration(AGENT_TIMEOUT_MS, locale.value), label: l.time },
-    { value: '0', label: l.internet },
+    { value: formatUsd(AGENT_BUDGET_USD, locale.value), label: l.budget, file: EVIDENCE.workflow },
+    { value: formatUsd(PROXY_CAP_USD, locale.value), label: l.cap, file: EVIDENCE.agent },
+    {
+      value: formatDuration(AGENT_TIMEOUT_MS, locale.value),
+      label: l.time,
+      file: EVIDENCE.agent,
+    },
+    { value: '0', label: l.internet, file: EVIDENCE.agent },
   ]
 })
 const spending = computed(() => Object.values(t.value.security.spending))
@@ -63,6 +68,9 @@ const spending = computed(() => Object.values(t.value.security.spending))
           <li v-for="limit in boxLimits" :key="limit.label" data-testid="box-limit">
             <strong>{{ limit.value }}</strong>
             <span>{{ limit.label }}</span>
+            <a :href="sandboxFile(limit.file)" rel="noopener" class="security__code">{{
+              t.security.codeLink
+            }}</a>
           </li>
         </ul>
         <details class="security__details">
@@ -233,5 +241,9 @@ const spending = computed(() => Object.values(t.value.security.spending))
     grid-column: 2;
     justify-self: start;
   }
+}
+.security__code {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
 }
 </style>

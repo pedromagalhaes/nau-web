@@ -270,7 +270,7 @@
     "reviewTitle": "Human review",
     "review": "Every pull request needs a human approval before it merges. The agent cannot approve or merge, and branch protection requires the checks and a review.",
     "startTitle": "Who can start the agent",
-    "ownerOnly": "A paid run starts only when an authorised person moves the ticket to Ready for AI and the owner approves that exact transition. Each approval works once. The site itself never creates tickets.",
+    "ownerOnly": "A paid run starts only when an authorised person moves the ticket to Ready for AI and the owner then starts that exact approved transition by hand. Each approval works once. The site itself never creates tickets.",
     "limitsTitle": "Known limits",
     "limits": [
       "One ticket is too few to estimate a success rate.",
@@ -292,7 +292,8 @@
       "cap": "hard cap per run in the model proxy",
       "time": "per agent run",
       "internet": "internet access, tokens or passwords"
-    }
+    },
+    "codeLink": "See the code"
   },
   "notFound": {
     "title": "Page not found",
