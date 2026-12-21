@@ -10,15 +10,19 @@ import { useLocale } from '@/composables/useLocale'
 import { useRunFilters, type RunSortKey } from '@/composables/useRunFilters'
 import { useSiteData } from '@/composables/useSiteData'
 import { formatShare, formatUsd } from '@/data/format'
-import { headlineStats, realRuns } from '@/data/stats'
+import { headlineStats, realModels, realRuns } from '@/data/stats'
 
 const data = useSiteData()
 const { locale, t } = useLocale()
 
 const headline = computed(() => headlineStats(data.runs))
-const hasProductionRuns = computed(() => realRuns(data.runs).length > 0)
+const real = computed(() => realRuns(data.runs))
+const hasRealRuns = computed(() => real.value.length > 0)
+const modelsLine = computed(() =>
+  t.value.runs.models.replace('{models}', realModels(data.runs).join(', ')),
+)
 const latestRun = computed(() =>
-  data.runs.reduce<(typeof data.runs)[number] | undefined>(
+  real.value.reduce<(typeof data.runs)[number] | undefined>(
     (latest, run) => (!latest || run.createdAt > latest.createdAt ? run : latest),
     undefined,
   ),
@@ -59,10 +63,11 @@ function onSort(key: RunSortKey) {
       <div class="runs__stats">
         <StatCard v-for="stat in stats" :key="stat.label" :label="stat.label" :value="stat.value" />
       </div>
-      <p v-if="hasProductionRuns" class="runs__note">{{ t.runs.statsNote }}</p>
-      <p v-else class="runs__note" data-testid="no-production-runs">
-        {{ t.runs.noProductionRuns }}
-      </p>
+      <template v-if="hasRealRuns">
+        <p class="runs__note" data-testid="models">{{ modelsLine }}</p>
+        <p class="runs__note">{{ t.runs.statsNote }}</p>
+      </template>
+      <p v-else class="runs__note" data-testid="no-real-runs">{{ t.runs.noRealRuns }}</p>
     </PageBand>
 
     <section v-if="latestRun" class="runs__latest" data-testid="latest-run">

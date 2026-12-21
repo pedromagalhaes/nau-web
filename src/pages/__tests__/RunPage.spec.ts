@@ -11,13 +11,13 @@ import { useLocale } from '@/composables/useLocale'
 
 const data = fixture as SiteData
 
-async function mountRun(id: string) {
+async function mountRun(id: string, siteData: SiteData = data) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push(`/runs/${id}`)
   await router.isReady()
   return mount(RunPage, {
     props: { id },
-    global: { plugins: [router], provide: { siteData: data } },
+    global: { plugins: [router], provide: { siteData } },
   })
 }
 
@@ -25,9 +25,11 @@ describe('RunPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
   it('shows the details of a run', async () => {
-    const wrapper = await mountRun('9008-1')
-    const run = data.runs.find((entry) => entry.id === '9008-1')
-    if (!run || run.issue.source !== 'github-issue') throw new Error('fixture has no runs')
+    const demo = data.runs.find((entry) => entry.id === '9008-1')
+    if (!demo || demo.issue.source !== 'github-issue') throw new Error('fixture has no runs')
+    const { demo: _flag, ...run } = demo
+    if (run.issue.source !== 'github-issue') throw new Error('fixture has no runs')
+    const wrapper = await mountRun('9008-1', { ...data, runs: [run] })
     expect(wrapper.find('h1').text()).toBe(run.issue.title)
 
     const links = wrapper.findAll('a')
@@ -60,8 +62,21 @@ describe('RunPage', () => {
     expect(wrapper.find('h1').text()).toBe('NAU-40')
     expect(wrapper.text()).toContain('Jira')
     expect(wrapper.text()).toContain('nau-web')
-    expect(wrapper.find('a[href$="/nau-web/pull/37"]').exists()).toBe(true)
     expect(wrapper.find('a[href*="issues/"],a[href*="atlassian"]').exists()).toBe(false)
+  })
+
+  it('tags a demo run as an example and links nowhere outside the site', async () => {
+    const wrapper = await mountRun('9006-1')
+    expect(wrapper.find('[data-testid="example-tag"]').text()).toBe(en.common.example)
+    const hrefs = wrapper.findAll('a').map((a) => a.attributes('href'))
+    expect(hrefs.every((href) => href && !href.startsWith('http'))).toBe(true)
+    expect(wrapper.text()).toContain('#37')
+  })
+
+  it('shows no example tag on a real run', async () => {
+    const wrapper = await mountRun('50839273707-1')
+    expect(wrapper.find('[data-testid="example-tag"]').exists()).toBe(false)
+    expect(wrapper.find('a[href$="/nau-web/pull/4"]').exists()).toBe(true)
   })
 
   it('tells the run as an ordered timeline', async () => {

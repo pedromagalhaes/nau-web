@@ -27,6 +27,7 @@
   },
   "common": {
     "notRecorded": "-",
+    "example": "example",
     "capturedAt": "Data captured {date}"
   },
   "home": {
@@ -163,8 +164,9 @@
       "averageCost": "Average cost per run",
       "merged": "Pull requests merged"
     },
-    "statsNote": "Counted on the production model only; dry runs appear in the table below.",
-    "noProductionRuns": "No runs on the production model are recorded yet.",
+    "statsNote": "Counted on real runs only; examples are marked in the table below.",
+    "noRealRuns": "No real runs are recorded yet.",
+    "models": "Model: {models}",
     "latestRun": "Latest run"
   },
   "run": {

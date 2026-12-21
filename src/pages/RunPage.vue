@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import CapturedAt from '@/components/CapturedAt.vue'
+import ExampleTag from '@/components/ExampleTag.vue'
 import PageBand from '@/components/PageBand.vue'
 import { useLocale } from '@/composables/useLocale'
 import { useSiteData } from '@/composables/useSiteData'
@@ -66,7 +67,9 @@ const facts = computed(() => {
     <RouterLink :to="{ name: 'runs' }" class="run__back">{{ t.run.backToRuns }}</RouterLink>
 
     <template v-if="run">
-      <PageBand :title="run.issue.title" :kicker="t.run.title" />
+      <PageBand :title="run.issue.title" :kicker="t.run.title">
+        <ExampleTag v-if="run.demo" class="run__tag" />
+      </PageBand>
 
       <ol class="run__timeline">
         <li
@@ -86,9 +89,10 @@ const facts = computed(() => {
           <dt>{{ t.run.issue }}</dt>
           <dd>
             {{ t.run.sources[run.issue.source] }}
-            <a v-if="run.issue.source === 'github-issue'" :href="run.issue.url" rel="noopener"
-              >#{{ run.issue.number }}</a
-            >
+            <template v-if="run.issue.source === 'github-issue'">
+              <a v-if="!run.demo" :href="run.issue.url" rel="noopener">#{{ run.issue.number }}</a>
+              <template v-else>#{{ run.issue.number }}</template>
+            </template>
             <template v-else>{{ run.issue.key }}</template>
           </dd>
         </div>
@@ -99,7 +103,10 @@ const facts = computed(() => {
         <div class="run__fact">
           <dt>{{ t.run.pullRequest }}</dt>
           <dd v-if="run.pr">
-            <a :href="run.pr.url ?? undefined" rel="noopener">#{{ run.pr.number }}</a>
+            <a v-if="!run.demo && run.pr.url" :href="run.pr.url" rel="noopener"
+              >#{{ run.pr.number }}</a
+            >
+            <template v-else>#{{ run.pr.number }}</template>
             · {{ t.run.prState[run.pr.state] }}
           </dd>
           <dd v-else>{{ t.run.noPr }}</dd>
@@ -123,8 +130,8 @@ const facts = computed(() => {
         <p v-else class="run__muted">{{ t.run.noChecks }}</p>
       </section>
 
-      <p>
-        <a :href="run.runUrl ?? undefined" rel="noopener">{{ t.run.actions }}</a>
+      <p v-if="!run.demo && run.runUrl">
+        <a :href="run.runUrl" rel="noopener">{{ t.run.actions }}</a>
       </p>
 
       <CapturedAt :iso="data.capturedAt" />
@@ -137,6 +144,10 @@ const facts = computed(() => {
 </template>
 
 <style scoped>
+.run__tag {
+  margin-top: var(--space-3);
+}
+
 .run__back {
   color: var(--color-text-muted);
   font-size: var(--text-sm);

@@ -5,6 +5,7 @@ import { useLocale } from '@/composables/useLocale'
 import type { RunSortKey, SortDirection } from '@/composables/useRunFilters'
 import { formatDate, formatDuration, formatUsd } from '@/data/format'
 import type { RunEntry } from '@/data/types'
+import ExampleTag from './ExampleTag.vue'
 
 const props = defineProps<{
   runs: RunEntry[]
@@ -76,6 +77,7 @@ const rows = computed(() =>
             <RouterLink :to="{ name: 'run', params: { id: row.run.id } }">
               {{ row.run.issue.title }}
             </RouterLink>
+            <ExampleTag v-if="row.run.demo" class="runs-table__tag" />
             <span class="runs-table__source"
               >{{ t.run.sources[row.run.issue.source]
               }}<template v-if="row.run.issue.source === 'github-issue'">
@@ -127,6 +129,10 @@ td {
 th {
   color: var(--color-text-muted);
   font-weight: 600;
+}
+
+.runs-table__tag {
+  margin-left: var(--space-2);
 }
 
 .runs-table__source {

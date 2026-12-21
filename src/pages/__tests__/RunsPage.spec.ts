@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import RunsPage from '../RunsPage.vue'
 import fixture from '@/data/fixture.json'
+import { siteData as preview } from '@/data'
 import en from '@/i18n/en.json'
 import type { SiteData } from '@/data/types'
 import { routes } from '@/router'
@@ -31,18 +32,26 @@ describe('RunsPage', () => {
     const wrapper = await mountRuns()
     expect(wrapper.find('.band h1').text()).toBe(en.runs.title)
     expect(statValues(wrapper)).toEqual(['1', formatUsd(0.00963026, 'en'), formatShare(1, 'en')])
-    expect(wrapper.find('[data-testid="no-production-runs"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="no-real-runs"]').exists()).toBe(false)
   })
 
   it('shows dashes and a note when no real runs exist', async () => {
     const demoOnly = data.runs.filter((run) => run.demo)
     const wrapper = await mountRuns({ ...data, runs: demoOnly })
     expect(statValues(wrapper)).toEqual(['-', '-', '-'])
-    expect(wrapper.find('[data-testid="no-production-runs"]').text()).toBe(en.runs.noProductionRuns)
+    expect(wrapper.find('[data-testid="no-real-runs"]').text()).toBe(en.runs.noRealRuns)
+    expect(wrapper.find('[data-testid="latest-run"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="models"]').exists()).toBe(false)
   })
 
-  it('highlights the latest run above the table', async () => {
-    const wrapper = await mountRuns()
+  it('names the models behind the real runs', async () => {
+    const wrapper = await mountRuns(preview)
+    expect(wrapper.find('[data-testid="models"]').text()).toBe('Model: claude-haiku-5-5')
+  })
+
+  it('highlights the newest real run, not a newer demo run', async () => {
+    expect(preview.runs[0]?.demo).toBe(true)
+    const wrapper = await mountRuns(preview)
     const latest = wrapper.find('[data-testid="latest-run"] [data-testid="run-summary"]')
     expect(latest.attributes('href')).toContain('/runs/50839273707-1')
   })

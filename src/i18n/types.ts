@@ -16,7 +16,8 @@ export interface RunsCopy extends PageTitle {
   intro: string
   stats: { tickets: string; averageCost: string; merged: string }
   statsNote: string
-  noProductionRuns: string
+  noRealRuns: string
+  models: string
   latestRun: string
   caption: string
   empty: string
@@ -225,7 +226,7 @@ export interface SiteCopy {
   language: { label: string; en: string; pt: string }
   theme: ThemeSwitcherLabels
   footer: { text: string; repo: string }
-  common: { notRecorded: string; capturedAt: string }
+  common: { notRecorded: string; example: string; capturedAt: string }
   home: HomeCopy
   pipeline: PipelineCopy
   runs: RunsCopy

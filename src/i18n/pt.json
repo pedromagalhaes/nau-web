@@ -27,6 +27,7 @@
   },
   "common": {
     "notRecorded": "-",
+    "example": "exemplo",
     "capturedAt": "Dados recolhidos a {date}"
   },
   "home": {
@@ -163,8 +164,9 @@
       "averageCost": "Custo médio por execução",
       "merged": "Pull requests integrados"
     },
-    "statsNote": "Contabilizado apenas no modelo de produção; as execuções de teste aparecem na tabela abaixo.",
-    "noProductionRuns": "Ainda não há execuções registadas no modelo de produção.",
+    "statsNote": "Contabilizado apenas nas execuções reais; os exemplos estão assinalados na tabela abaixo.",
+    "noRealRuns": "Ainda não há execuções reais registadas.",
+    "models": "Modelo: {models}",
     "latestRun": "Última execução"
   },
   "run": {
