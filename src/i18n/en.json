@@ -31,7 +31,7 @@
   },
   "home": {
     "title": "AI Delivery Sandbox",
-    "pitch": "A ticket goes in, a reviewed pull request comes out",
+    "pitch": "AI-assisted delivery: a ticket goes in, a reviewed pull request comes out",
     "intro": "The value is not that AI writes code. It is that a deterministic risk gate, isolated jobs and human review make its changes safe to accept.",
     "seeRuns": "See the runs",
     "viewOnGitHub": "View on GitHub",
