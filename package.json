@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@pedromagalhaes/nau-lib-core": "0.1.0",
-    "@pedromagalhaes/nau-lib-ui": "0.1.0",
+    "@pedromagalhaes/nau-lib-ui": "0.2.0",
     "vue": "^3.5.47",
     "vue-router": "^5.7.6"
   },

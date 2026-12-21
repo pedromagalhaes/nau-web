@@ -51,3 +51,8 @@ test('a demo run is tagged as an example and links nowhere outside the site', as
   await expect(page.getByTestId('example-tag')).toBeVisible()
   await expect(page.locator('main a[href^="http"]')).toHaveCount(0)
 })
+
+test('the example tag uses the monospace font', async ({ page }) => {
+  await page.goto('/#/runs/9103-1')
+  await expect(page.getByTestId('example-tag')).toHaveCSS('font-family', /ui-monospace/)
+})

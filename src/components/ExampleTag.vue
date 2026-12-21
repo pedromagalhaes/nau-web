@@ -15,7 +15,7 @@ const { t } = useLocale()
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
-  font-size: var(--text-xs);
+  font: var(--text-xs) var(--font-mono);
   vertical-align: middle;
 }
 </style>

@@ -189,8 +189,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(vue@3.5.48(typescript@6.0.3))
       '@pedromagalhaes/nau-lib-ui':
-        specifier: 0.1.0
-        version: 0.1.0(@pedromagalhaes/nau-lib-core@0.1.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        specifier: 0.2.0
+        version: 0.2.0(@pedromagalhaes/nau-lib-core@0.1.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       vue:
         specifier: ^3.5.47
         version: 3.5.48(typescript@6.0.3)
@@ -546,8 +546,8 @@ packages:
     peerDependencies:
       vue: ^3.5.47
 
-  '@pedromagalhaes/nau-lib-ui@0.1.0':
-    resolution: {integrity: sha512-ch3ZzXf/jIybGjn9KBQvk3xAsCZugX/drWlzvCQr7Ufh4eAtBkc8dqiPu1eV92QOkPr/6GpOihdyUAzunsRz2A==}
+  '@pedromagalhaes/nau-lib-ui@0.2.0':
+    resolution: {integrity: sha512-2dfwcmK/3Ks/vBLoSKdVoq6x4wqBifxSl9qDwhld40hSu0VEAINRjUQFpbyytiKdVkm4uLdACDvQgX4r2MsrXQ==}
     engines: {node: '>=24.12.0'}
     peerDependencies:
       '@pedromagalhaes/nau-lib-core': ^0.1.0
@@ -2123,7 +2123,7 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
 
-  '@pedromagalhaes/nau-lib-ui@0.1.0(@pedromagalhaes/nau-lib-core@0.1.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@pedromagalhaes/nau-lib-ui@0.2.0(@pedromagalhaes/nau-lib-core@0.1.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@pedromagalhaes/nau-lib-core': 0.1.0(vue@3.5.48(typescript@6.0.3))
       vue: 3.5.48(typescript@6.0.3)
