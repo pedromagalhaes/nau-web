@@ -164,7 +164,7 @@ const facts = computed(() => {
   margin: 0 0 var(--space-12);
   padding: 0 0 0 var(--space-8);
   list-style: none;
-  border-left: 2px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
 }
 
 .run__step {
@@ -177,11 +177,12 @@ const facts = computed(() => {
   content: '';
   position: absolute;
   top: 0.35rem;
-  left: calc(-1 * var(--space-8) - 7px);
-  width: 12px;
-  height: 12px;
+  left: calc(-1 * var(--space-8) - 5px);
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--color-text-muted);
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--color-bg);
 }
 
 .run__label {
@@ -190,7 +191,8 @@ const facts = computed(() => {
 }
 
 .run__value {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
+  font-weight: 600;
   color: var(--color-text);
   overflow-wrap: anywhere;
 }
@@ -198,15 +200,17 @@ const facts = computed(() => {
 .run__facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-4);
+  gap: 0;
   margin: 0 0 var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .run__fact {
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  box-shadow: inset 1px 1px 0 var(--color-border);
 }
 
 .run__fact dt {
@@ -226,27 +230,31 @@ const facts = computed(() => {
 
 .run__heading {
   margin: 0 0 var(--space-4);
-  font: 700 var(--text-lg) var(--font-display);
+  font: 600 var(--text-lg) var(--font-sans);
   color: var(--color-text);
 }
 
 .run__checks {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 .run__check {
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.run__check:first-child {
+  border-top: 0;
 }
 
 .run__pass {

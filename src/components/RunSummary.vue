@@ -31,11 +31,11 @@ const details = computed(
 .run-summary {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-6);
+  gap: var(--space-1);
+  padding: var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   color: var(--color-text);
   text-decoration: none;
   transition: background var(--transition);
@@ -46,12 +46,12 @@ const details = computed(
 }
 
 .run-summary__outcome {
-  color: var(--color-accent-strong);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
 .run-summary__title {
-  font: 700 var(--text-lg) var(--font-display);
+  font: 600 var(--text-lg) var(--font-sans);
 }
 
 .run-summary__details {

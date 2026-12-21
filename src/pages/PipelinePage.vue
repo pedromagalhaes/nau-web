@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RevealOnScroll } from '@pedromagalhaes/nau-lib-ui'
 import { RouterLink } from 'vue-router'
 import PageBand from '@/components/PageBand.vue'
 import PipelineDiagram from '@/components/PipelineDiagram.vue'
@@ -38,52 +37,46 @@ const evidence = computed(() =>
 
     <ol class="pipeline__steps">
       <li v-for="(step, index) in steps" :key="step.key">
-        <RevealOnScroll>
-          <article class="pipeline__step" data-testid="step">
-            <span class="pipeline__number" aria-hidden="true">{{ index + 1 }}</span>
-            <div>
-              <h2 class="pipeline__name">{{ step.name }}</h2>
-              <p class="pipeline__does">{{ step.does }}</p>
-              <dl class="pipeline__facts">
-                <div>
-                  <dt>{{ t.pipeline.labels.may }}</dt>
-                  <dd data-testid="may">{{ step.may }}</dd>
-                </div>
-                <div>
-                  <dt>{{ t.pipeline.labels.never }}</dt>
-                  <dd data-testid="never">{{ step.never }}</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </RevealOnScroll>
+        <article class="pipeline__step" data-testid="step">
+          <span class="pipeline__number" aria-hidden="true">{{ index + 1 }}</span>
+          <div>
+            <h2 class="pipeline__name">{{ step.name }}</h2>
+            <p class="pipeline__does">{{ step.does }}</p>
+            <dl class="pipeline__facts">
+              <div>
+                <dt>{{ t.pipeline.labels.may }}</dt>
+                <dd data-testid="may">{{ step.may }}</dd>
+              </div>
+              <div>
+                <dt>{{ t.pipeline.labels.never }}</dt>
+                <dd data-testid="never">{{ step.never }}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
       </li>
     </ol>
 
-    <RevealOnScroll>
-      <section class="pipeline__repos" data-testid="repos">
-        <h2 class="pipeline__heading">{{ t.pipeline.reposTitle }}</h2>
-        <p class="pipeline__muted">{{ t.pipeline.reposIntro }}</p>
-        <div class="pipeline__map">
-          <div class="pipeline__libs">
-            <div class="pipeline__node">
-              <b>nau-lib-ui</b><span>{{ t.pipeline.repos.ui }}</span>
-            </div>
-            <div class="pipeline__node">
-              <b>nau-lib-core</b><span>{{ t.pipeline.repos.core }}</span>
-            </div>
+    <section class="pipeline__repos" data-testid="repos">
+      <h2 class="pipeline__heading">{{ t.pipeline.reposTitle }}</h2>
+      <p class="pipeline__muted">{{ t.pipeline.reposIntro }}</p>
+      <div class="pipeline__map">
+        <div class="pipeline__libs">
+          <div class="pipeline__node">
+            <b>nau-lib-ui</b><span>{{ t.pipeline.repos.ui }}</span>
           </div>
-          <span class="pipeline__arrow" aria-hidden="true">→</span>
-          <div class="pipeline__node pipeline__node--site">
-            <b>nau-web</b><span>{{ t.pipeline.repos.web }}</span>
+          <div class="pipeline__node">
+            <b>nau-lib-core</b><span>{{ t.pipeline.repos.core }}</span>
           </div>
         </div>
-        <p class="pipeline__muted pipeline__note">{{ t.pipeline.reposNotYet }}</p>
-        <RouterLink to="/packages" class="pipeline__link"
-          >{{ t.pipeline.packagesLink }} →</RouterLink
-        >
-      </section>
-    </RevealOnScroll>
+        <span class="pipeline__arrow" aria-hidden="true">→</span>
+        <div class="pipeline__node pipeline__node--site">
+          <b>nau-web</b><span>{{ t.pipeline.repos.web }}</span>
+        </div>
+      </div>
+      <p class="pipeline__muted pipeline__note">{{ t.pipeline.reposNotYet }}</p>
+      <RouterLink to="/packages" class="pipeline__link">{{ t.pipeline.packagesLink }} →</RouterLink>
+    </section>
 
     <section class="pipeline__block" data-testid="risk">
       <h2 class="pipeline__heading">{{ t.pipeline.risk.title }}</h2>
@@ -137,43 +130,43 @@ const evidence = computed(() =>
 <style scoped>
 .pipeline__steps {
   display: grid;
-  gap: var(--space-6);
-  margin: 0 0 var(--space-16);
+  gap: 0;
+  margin: 0 0 var(--space-12);
   padding: 0;
   list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.pipeline__steps > li + li {
+  border-top: 1px solid var(--color-border);
 }
 
 .pipeline__step {
   display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: var(--space-6);
-  padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  grid-template-columns: 2rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
 }
 
 .pipeline__number {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: var(--color-accent-wash);
-  color: var(--color-accent);
-  font: 700 var(--text-xl) var(--font-display);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-sm);
+  line-height: 1.75rem;
+  color: var(--color-text-muted);
 }
 
 .pipeline__name,
 .pipeline__heading {
   margin: 0;
-  font: 700 var(--text-xl) var(--font-display);
+  font: 600 var(--text-lg) var(--font-sans);
   color: var(--color-text);
 }
 
 .pipeline__does {
-  margin: var(--space-2) 0 var(--space-4);
-  font-size: var(--text-lg);
+  margin: var(--space-1) 0 var(--space-3);
+  line-height: 1.6;
   color: var(--color-text);
 }
 
@@ -199,7 +192,7 @@ const evidence = computed(() =>
 }
 
 .pipeline__repos {
-  margin-bottom: var(--space-16);
+  margin-bottom: var(--space-12);
 }
 
 .pipeline__map {
@@ -218,30 +211,27 @@ const evidence = computed(() =>
   display: grid;
   gap: var(--space-1);
   padding: var(--space-4);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
 }
 
 .pipeline__node b {
-  font-family: ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
 }
 
 .pipeline__node span {
   color: var(--color-text-muted);
 }
 
-.pipeline__node--site {
-  border-color: var(--color-accent);
-}
-
 .pipeline__arrow {
-  font-size: var(--text-2xl);
-  color: var(--color-accent);
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
 }
 
 .pipeline__block {
-  margin-bottom: var(--space-16);
+  margin-bottom: var(--space-12);
 }
 
 .pipeline__note {
@@ -267,7 +257,7 @@ const evidence = computed(() =>
   padding: 0;
   list-style: none;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .pipeline__risk,

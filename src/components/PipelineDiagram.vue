@@ -12,18 +12,17 @@ defineProps<{ steps: string[]; label: string }>()
 .diagram {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: var(--space-8) 0 0;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .diagram__step {
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
+  padding: var(--space-1) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   color: var(--color-text);
-  font-weight: 600;
+  font-size: var(--text-sm);
 }
 </style>

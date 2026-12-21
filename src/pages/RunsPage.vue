@@ -111,7 +111,7 @@ function onSort(key: RunSortKey) {
 
 .runs__heading {
   margin: 0 0 var(--space-4);
-  font: 700 var(--text-xl) var(--font-display);
+  font: 600 var(--text-lg) var(--font-sans);
   color: var(--color-text);
 }
 

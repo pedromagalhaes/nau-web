@@ -13,41 +13,30 @@ defineProps<{ title: string; kicker?: string; intro?: string }>()
 
 <style scoped>
 .band {
-  position: relative;
   margin: 0 0 var(--space-12);
-  padding: var(--space-12) var(--space-8);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at 85% 0%, var(--color-glow-1), transparent 55%), var(--color-surface);
+  padding: 0 0 var(--space-8);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .band__kicker {
   margin: 0;
-  font: 700 var(--text-sm) var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
 }
 
 .band__title {
   margin: var(--space-2) 0 0;
-  font: 700 clamp(2rem, 5vw, 3.25rem) / 1.05 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 clamp(1.75rem, 3.5vw, 2.25rem) / 1.2 var(--font-sans);
+  letter-spacing: -0.01em;
   color: var(--color-text);
 }
 
 .band__intro {
   max-width: 40rem;
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-lg);
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-muted);
-}
-
-@media (max-width: 760px) {
-  .band {
-    padding: var(--space-8) var(--space-6);
-  }
 }
 </style>

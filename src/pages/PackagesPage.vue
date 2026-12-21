@@ -86,23 +86,27 @@ const cards = computed(() =>
 .packages__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: var(--space-6);
+  gap: var(--space-4);
 }
 
 .package {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-8);
+  gap: var(--space-3);
+  padding: var(--space-6);
   min-width: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .package__name {
   margin: 0;
-  font: 700 var(--text-xl) var(--font-display);
+  font:
+    600 var(--text-lg) ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   color: var(--color-text);
   overflow-wrap: anywhere;
 }

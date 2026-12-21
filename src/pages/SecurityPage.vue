@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RevealOnScroll } from '@pedromagalhaes/nau-lib-ui'
 import PageBand from '@/components/PageBand.vue'
 import { useLocale } from '@/composables/useLocale'
 import { formatDuration, formatUsd } from '@/data/format'
@@ -30,41 +29,35 @@ const spending = computed(() => Object.values(t.value.security.spending))
   <section class="page">
     <PageBand :title="t.security.title" :intro="t.security.intro" />
 
-    <RevealOnScroll>
-      <section class="security__section security__box">
-        <h2 class="security__heading">{{ t.security.boxTitle }}</h2>
-        <p class="security__muted">{{ t.security.boxIntro }}</p>
-        <ul class="security__limits">
-          <li v-for="limit in boxLimits" :key="limit.label" data-testid="box-limit">
-            <strong>{{ limit.value }}</strong>
-            <span>{{ limit.label }}</span>
-            <a :href="sandboxFile(limit.file)" rel="noopener" class="security__code">{{
-              t.security.codeLink
-            }}</a>
-          </li>
+    <section class="security__section">
+      <h2 class="security__heading">{{ t.security.boxTitle }}</h2>
+      <p class="security__muted">{{ t.security.boxIntro }}</p>
+      <ul class="security__limits">
+        <li v-for="limit in boxLimits" :key="limit.label" data-testid="box-limit">
+          <strong>{{ limit.value }}</strong>
+          <span>{{ limit.label }}</span>
+          <a :href="sandboxFile(limit.file)" rel="noopener" class="security__code">{{
+            t.security.codeLink
+          }}</a>
+        </li>
+      </ul>
+      <details class="security__details">
+        <summary>{{ t.security.spendingTitle }}</summary>
+        <ul>
+          <li v-for="line in spending" :key="line">{{ line }}</li>
         </ul>
-        <details class="security__details">
-          <summary>{{ t.security.spendingTitle }}</summary>
-          <ul>
-            <li v-for="line in spending" :key="line">{{ line }}</li>
-          </ul>
-        </details>
-      </section>
-    </RevealOnScroll>
+      </details>
+    </section>
 
     <div class="security__pair">
-      <RevealOnScroll>
-        <section class="security__card">
-          <h2 class="security__heading">{{ t.security.startTitle }}</h2>
-          <p>{{ t.security.ownerOnly }}</p>
-        </section>
-      </RevealOnScroll>
-      <RevealOnScroll>
-        <section class="security__card">
-          <h2 class="security__heading">{{ t.security.reviewTitle }}</h2>
-          <p>{{ t.security.review }}</p>
-        </section>
-      </RevealOnScroll>
+      <section class="security__card">
+        <h2 class="security__heading">{{ t.security.startTitle }}</h2>
+        <p>{{ t.security.ownerOnly }}</p>
+      </section>
+      <section class="security__card">
+        <h2 class="security__heading">{{ t.security.reviewTitle }}</h2>
+        <p>{{ t.security.review }}</p>
+      </section>
     </div>
 
     <section class="security__section">
@@ -80,78 +73,84 @@ const spending = computed(() => Object.values(t.value.security.spending))
 
 <style scoped>
 .security__section {
-  margin-bottom: var(--space-16);
+  margin-bottom: var(--space-12);
 }
 
 .security__heading {
-  margin: 0 0 var(--space-4);
-  font: 700 var(--text-xl) var(--font-display);
+  margin: 0 0 var(--space-3);
+  font: 600 var(--text-lg) var(--font-sans);
   color: var(--color-text);
 }
 
 .security__muted {
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-4);
   color: var(--color-text-muted);
-}
-
-.security__box {
-  padding: var(--space-8);
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at 15% 0%, var(--color-glow-2), transparent 60%), var(--color-surface);
-  border: 1px solid var(--color-border);
 }
 
 .security__limits {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
 }
 
 .security__limits li {
   display: grid;
+  align-content: start;
   gap: var(--space-1);
+  padding: var(--space-4);
+  border-left: 1px solid var(--color-border);
+}
+
+.security__limits li:first-child {
+  border-left: 0;
 }
 
 .security__limits strong {
-  font: 700 var(--text-hero) / 1 var(--font-display);
-  color: var(--color-accent);
+  font: 600 var(--text-2xl) / 1.2 var(--font-sans);
+  color: var(--color-text);
 }
 
 .security__limits span {
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 .security__details {
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .security__details summary {
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .security__pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: var(--space-6);
-  margin-bottom: var(--space-16);
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
 }
 
 .security__card {
-  height: 100%;
-  padding: var(--space-6);
+  padding: var(--space-4) var(--space-6);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
+}
+
+.security__card p {
+  margin: 0;
+  line-height: 1.6;
 }
 
 .security__known {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding-left: var(--space-6);
   color: var(--color-text-muted);
 }
@@ -159,5 +158,16 @@ const spending = computed(() => Object.values(t.value.security.spending))
 .security__code {
   font-size: var(--text-sm);
   color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .security__limits li {
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .security__limits li:first-child {
+    border-top: 0;
+  }
 }
 </style>

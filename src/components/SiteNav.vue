@@ -60,7 +60,7 @@ const links = computed(() => [
 }
 
 .nav__brand {
-  font: 700 var(--text-base) var(--font-display);
+  font: 600 var(--text-base) var(--font-sans);
   color: var(--color-text);
   text-decoration: none;
 }

@@ -79,15 +79,15 @@ const costs = computed(() => [
 }
 
 .team__card {
-  padding: var(--space-6);
+  padding: var(--space-4) var(--space-6);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
 }
 
 .team__heading {
   margin: 0 0 var(--space-3);
-  font: 600 var(--text-lg) var(--font-display);
+  font: 600 var(--text-lg) var(--font-sans);
   color: var(--color-text);
 }
 
@@ -116,7 +116,7 @@ const costs = computed(() => [
 
 .team__costs dd {
   margin: 0;
-  font: 600 var(--text-2xl) var(--font-display);
+  font: 600 var(--text-2xl) var(--font-sans);
   color: var(--color-text);
 }
 
@@ -151,7 +151,7 @@ const costs = computed(() => [
   display: inline-block;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-accent);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-weight: 600;
