@@ -18,14 +18,14 @@ describe('SiteNav', () => {
   it('links to the five pages with localized labels', async () => {
     const wrapper = await mountAt('/')
     const labels = wrapper.findAll('[data-testid="nav-link"]').map((a) => a.text())
-    expect(labels).toEqual(['Home', 'How it works', 'Runs', 'Packages', 'Security'])
+    expect(labels).toEqual(['Home', 'How it works', 'Runs', 'In your team', 'Security'])
     useLocale().setLocale('pt')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('[data-testid="nav-link"]').map((a) => a.text())).toEqual([
       'Início',
       'Como funciona',
       'Execuções',
-      'Pacotes',
+      'Na sua equipa',
       'Segurança',
     ])
   })

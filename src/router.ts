@@ -8,6 +8,11 @@ export const routes: RouteRecordRaw[] = [
   { path: '/packages', name: 'packages', component: () => import('@/pages/PackagesPage.vue') },
   { path: '/security', name: 'security', component: () => import('@/pages/SecurityPage.vue') },
   {
+    path: '/in-your-team',
+    name: 'team',
+    component: () => import('@/pages/InYourTeamPage.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/pages/NotFoundPage.vue'),

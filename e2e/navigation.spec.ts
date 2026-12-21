@@ -17,3 +17,13 @@ test('an unknown route shows the not-found page inside the layout', async ({ pag
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
+
+test('In your team is reachable from the nav, and packages still renders', async ({ page }) => {
+  await page.goto('/')
+  await page.getByTestId('nav-link').filter({ hasText: 'In your team' }).click()
+  await expect(page).toHaveURL(/#\/in-your-team$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'In your team' })).toBeVisible()
+  await page.goto('/#/packages')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByTestId('nav-link').filter({ hasText: 'Packages' })).toHaveCount(0)
+})

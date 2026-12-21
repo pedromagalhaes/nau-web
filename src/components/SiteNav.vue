@@ -10,7 +10,7 @@ const links = computed(() => [
   { name: 'home', label: t.value.nav.home, exact: true },
   { name: 'pipeline', label: t.value.nav.pipeline, exact: true },
   { name: 'runs', label: t.value.nav.runs, exact: false },
-  { name: 'packages', label: t.value.nav.packages, exact: true },
+  { name: 'team', label: t.value.nav.team, exact: true },
   { name: 'security', label: t.value.nav.security, exact: true },
 ])
 </script>

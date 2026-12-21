@@ -7,7 +7,7 @@
     "home": "Home",
     "pipeline": "How it works",
     "runs": "Runs",
-    "packages": "Packages",
+    "team": "In your team",
     "security": "Security"
   },
   "language": {
@@ -294,6 +294,43 @@
       "internet": "internet access, tokens or passwords"
     },
     "codeLink": "See the code"
+  },
+  "team": {
+    "title": "In your team",
+    "intro": "What it would take to use this concept in your team. It is a working demonstration with known limits, not a product to install.",
+    "needs": {
+      "title": "What you need",
+      "items": [
+        "Jira Cloud with a project and the five form fields.",
+        "GitHub repositories with tests and branch protection.",
+        "A GitHub App that opens pull requests.",
+        "A model API key, held only by the proxy."
+      ]
+    },
+    "member": {
+      "title": "What a team member does",
+      "text": "Fill in five fields: title, description, request type, acceptance criteria and repository. A person then moves the ticket to Ready for AI, and the owner starts the paid run by hand. Both steps are deliberate."
+    },
+    "human": {
+      "title": "What always stays with a person",
+      "items": [
+        "Approving the ticket and starting the run.",
+        "Reviewing the pull request.",
+        "Merging it."
+      ]
+    },
+    "cost": {
+      "title": "What it costs",
+      "average": "average model cost per real run",
+      "cap": "hard cap per run",
+      "runner": "GitHub Actions runner minutes are extra."
+    },
+    "notYet": {
+      "title": "What it does not do yet",
+      "text": "One agent and one model. No target discovery, Jira status updates, pull request previews or screenshots.",
+      "link": "See the known limits"
+    },
+    "contact": "Talk to me on LinkedIn"
   },
   "notFound": {
     "title": "Page not found",

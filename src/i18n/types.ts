@@ -119,6 +119,16 @@ export interface SecurityCopy extends PageTitle {
   limits: string[]
 }
 
+export interface TeamCopy extends PageTitle {
+  intro: string
+  needs: { title: string; items: string[] }
+  member: { title: string; text: string }
+  human: { title: string; items: string[] }
+  cost: { title: string; average: string; cap: string; runner: string }
+  notYet: { title: string; text: string; link: string }
+  contact: string
+}
+
 export interface ProofCopy {
   title: string
   text: string
@@ -162,7 +172,7 @@ export interface SiteCopy {
     home: string
     pipeline: string
     runs: string
-    packages: string
+    team: string
     security: string
   }
   language: { label: string; en: string; pt: string }
@@ -175,6 +185,7 @@ export interface SiteCopy {
   run: RunCopy
   packages: PackagesCopy
   security: SecurityCopy
+  team: TeamCopy
   notFound: { title: string; text: string; back: string }
   landing: LandingCopy
 }

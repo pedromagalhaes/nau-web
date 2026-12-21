@@ -7,7 +7,7 @@
     "home": "Início",
     "pipeline": "Como funciona",
     "runs": "Execuções",
-    "packages": "Pacotes",
+    "team": "Na sua equipa",
     "security": "Segurança"
   },
   "language": {
@@ -294,6 +294,39 @@
       "internet": "acesso à internet, tokens ou passwords"
     },
     "codeLink": "Ver o código"
+  },
+  "team": {
+    "title": "Na sua equipa",
+    "intro": "O que seria preciso para usar este conceito na sua equipa. É uma demonstração a funcionar, com limitações conhecidas, não um produto para instalar.",
+    "needs": {
+      "title": "O que precisa",
+      "items": [
+        "Jira Cloud com um projeto e os cinco campos do formulário.",
+        "Repositórios no GitHub com testes e proteção de ramos.",
+        "Uma GitHub App que abre pull requests.",
+        "Uma chave da API do modelo, guardada apenas pelo proxy."
+      ]
+    },
+    "member": {
+      "title": "O que faz uma pessoa da equipa",
+      "text": "Preenche cinco campos: título, descrição, tipo de pedido, critérios de aceitação e repositório. Depois, uma pessoa move o ticket para Ready for AI e o dono inicia à mão a execução paga. Os dois passos são deliberados."
+    },
+    "human": {
+      "title": "O que fica sempre com uma pessoa",
+      "items": ["Aprovar o ticket e iniciar a execução.", "Rever o pull request.", "Fazer o merge."]
+    },
+    "cost": {
+      "title": "Quanto custa",
+      "average": "custo médio do modelo por execução real",
+      "cap": "limite rígido por execução",
+      "runner": "Os minutos dos runners do GitHub Actions são à parte."
+    },
+    "notYet": {
+      "title": "O que ainda não faz",
+      "text": "Um agente e um modelo. Sem descoberta do alvo, atualização do estado no Jira, pré-visualização de pull requests ou capturas de ecrã.",
+      "link": "Ver as limitações conhecidas"
+    },
+    "contact": "Fale comigo no LinkedIn"
   },
   "notFound": {
     "title": "Página não encontrada",

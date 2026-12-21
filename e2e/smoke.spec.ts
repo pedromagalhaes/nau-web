@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/#/pipeline', '/#/runs', '/#/runs/9008-1', '/#/packages', '/#/security']
+const routes = [
+  '/',
+  '/#/pipeline',
+  '/#/runs',
+  '/#/runs/9008-1',
+  '/#/packages',
+  '/#/security',
+  '/#/in-your-team',
+]
 
 for (const route of routes) {
   test(`${route} renders inside the layout`, async ({ page }) => {
