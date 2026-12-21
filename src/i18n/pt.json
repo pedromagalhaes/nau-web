@@ -253,13 +253,6 @@
   "security": {
     "title": "Segurança",
     "intro": "O pipeline trata o agente como não fiável. O resultado é verificado por código e por uma pessoa antes de chegar ao ramo principal.",
-    "risksTitle": "Níveis de risco",
-    "risks": {
-      "R0": "Apenas texto ou tokens de design. Correm todas as verificações, e uma pessoa revê o pull request antes de ser integrado.",
-      "R1": "Uma alteração pequena em código permitido, como a correção de um erro com teste de regressão. Correm todas as verificações e um programador revê-a.",
-      "R2": "Uma alteração maior ou mais arriscada: mais de 5 ficheiros ou 150 linhas, ou testes removidos ou ignorados. Um programador faz a triagem antes da revisão.",
-      "R3": "Proibido: workflows, configuração, política, dependências, novos scripts externos ou chamadas de rede, ligações simbólicas. Bloqueado sem exceção, sem pull request."
-    },
     "spendingTitle": "Limites de custo e de tempo",
     "spending": {
       "cli": "USD 1 por execução no CLI do agente, que para sozinho ao atingir esse orçamento.",
@@ -280,11 +273,6 @@
       "Ainda por construir: descoberta do alvo para Not sure, atualização do estado no Jira, um link de pré-visualização por PR e capturas de antes e depois.",
       "Um agente e um modelo. Ainda não há comparação com outros agentes ou modelos."
     ],
-    "outcomes": {
-      "pr": "PR",
-      "draft": "PR em rascunho",
-      "blocked": "bloqueado"
-    },
     "boxTitle": "A caixa",
     "boxIntro": "Cada execução do agente tem limites de dinheiro, tempo e acesso.",
     "boxLimits": {
@@ -372,7 +360,7 @@
       },
       "real": {
         "title": "Real",
-        "text": "Cada execução fica registada com o custo, as verificações e o pull request.",
+        "text": "Cada execução em que o agente termina fica registada, com o custo, as verificações e o pull request, se houver.",
         "evidence": "O {key} custou {cost}.",
         "link": "Ver as execuções"
       }

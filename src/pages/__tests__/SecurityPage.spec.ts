@@ -15,16 +15,8 @@ describe('SecurityPage', () => {
     expect(mount(SecurityPage).find('.band h1').text()).toBe(en.security.title)
   })
 
-  it('shows the R0 to R3 scale with what happens at each level', () => {
-    const levels = mount(SecurityPage).findAll('[data-testid="risk-level"]')
-    expect(levels.map((level) => level.attributes('data-level'))).toEqual(['R0', 'R1', 'R2', 'R3'])
-    const o = en.security.outcomes
-    expect(levels.map((level) => level.find('[data-testid="risk-outcome"]').text())).toEqual([
-      o.pr,
-      o.pr,
-      o.draft,
-      o.blocked,
-    ])
+  it('leaves the risk scale to the how it works page', () => {
+    expect(mount(SecurityPage).find('[data-testid="risk-level"]').exists()).toBe(false)
   })
 
   it('shows the box limits as large values', () => {

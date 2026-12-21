@@ -102,9 +102,6 @@ export interface PackagesCopy extends PageTitle {
 
 export interface SecurityCopy extends PageTitle {
   intro: string
-  risksTitle: string
-  risks: Record<'R0' | 'R1' | 'R2' | 'R3', string>
-  outcomes: { pr: string; draft: string; blocked: string }
   boxTitle: string
   boxIntro: string
   boxLimits: { budget: string; cap: string; time: string; internet: string }

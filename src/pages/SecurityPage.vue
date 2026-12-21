@@ -4,22 +4,11 @@ import { RevealOnScroll } from '@pedromagalhaes/nau-lib-ui'
 import PageBand from '@/components/PageBand.vue'
 import { useLocale } from '@/composables/useLocale'
 import { formatDuration, formatUsd } from '@/data/format'
-import { RISK_LEVELS, sandboxFile } from '@/data/types'
+import { sandboxFile } from '@/data/types'
 import { EVIDENCE } from '@/config/evidence'
 import { AGENT_BUDGET_USD, AGENT_TIMEOUT_MS, PROXY_CAP_USD } from '@/config/limits'
 
 const { locale, t } = useLocale()
-
-const levels = computed(() => {
-  const s = t.value.security
-  const outcome = {
-    R0: s.outcomes.pr,
-    R1: s.outcomes.pr,
-    R2: s.outcomes.draft,
-    R3: s.outcomes.blocked,
-  }
-  return RISK_LEVELS.map((level) => ({ level, text: s.risks[level], outcome: outcome[level] }))
-})
 
 const boxLimits = computed(() => {
   const l = t.value.security.boxLimits
@@ -40,25 +29,6 @@ const spending = computed(() => Object.values(t.value.security.spending))
 <template>
   <section class="page">
     <PageBand :title="t.security.title" :intro="t.security.intro" />
-
-    <RevealOnScroll>
-      <section class="security__section">
-        <h2 class="security__heading">{{ t.security.risksTitle }}</h2>
-        <ol class="security__scale">
-          <li
-            v-for="item in levels"
-            :key="item.level"
-            class="security__level"
-            data-testid="risk-level"
-            :data-level="item.level"
-          >
-            <b class="security__badge">{{ item.level }}</b>
-            <span>{{ item.text }}</span>
-            <span class="security__outcome" data-testid="risk-outcome">{{ item.outcome }}</span>
-          </li>
-        </ol>
-      </section>
-    </RevealOnScroll>
 
     <RevealOnScroll>
       <section class="security__section security__box">
@@ -124,52 +94,6 @@ const spending = computed(() => Object.values(t.value.security.spending))
   color: var(--color-text-muted);
 }
 
-.security__scale {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.security__level {
-  display: grid;
-  grid-template-columns: 3rem 1fr auto;
-  gap: var(--space-4);
-  align-items: center;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-left-width: 4px;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.security__level[data-level='R3'] {
-  border-left-color: var(--color-error);
-}
-
-.security__level[data-level='R0'],
-.security__level[data-level='R1'] {
-  border-left-color: var(--color-success);
-}
-
-.security__level[data-level='R2'] {
-  border-left-color: var(--color-accent);
-}
-
-.security__badge {
-  font: 700 var(--text-xl) var(--font-display);
-}
-
-.security__outcome {
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-raised);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .security__box {
   padding: var(--space-8);
   border-radius: var(--radius-md);
@@ -232,16 +156,6 @@ const spending = computed(() => Object.values(t.value.security.spending))
   color: var(--color-text-muted);
 }
 
-@media (max-width: 760px) {
-  .security__level {
-    grid-template-columns: 2.5rem 1fr;
-  }
-
-  .security__outcome {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
 .security__code {
   font-size: var(--text-sm);
   color: var(--color-accent);

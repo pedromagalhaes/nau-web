@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import ProofsSection from '../ProofsSection.vue'
 import en from '@/i18n/en.json'
+import pt from '@/i18n/pt.json'
 import { formatUsd } from '@/data/format'
 import { mountSection, nau4 } from './sectionTestUtils'
 
@@ -24,6 +25,13 @@ describe('ProofsSection', () => {
     expect(sealed.text()).toContain('$1.00')
     expect(sealed.text()).toContain('proxy')
     expect(sealed.text()).not.toContain('$1.50')
+  })
+
+  it('claims only runs the pipeline actually records', () => {
+    const real = mountSection(ProofsSection).findAll('[data-testid="proof"]')[2]!
+    expect(real.text()).toContain(en.landing.proofs.real.text)
+    expect(en.landing.proofs.real.text).toContain('where the agent finishes')
+    expect(pt.landing.proofs.real.text).toContain('em que o agente termina')
   })
 
   it('backs the real card with the featured run cost', () => {

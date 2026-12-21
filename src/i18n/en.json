@@ -253,13 +253,6 @@
   "security": {
     "title": "Security",
     "intro": "The pipeline treats the agent as untrusted. Its output is checked by code and by a person before anything reaches the main branch.",
-    "risksTitle": "Risk levels",
-    "risks": {
-      "R0": "Copy or design tokens only. The full checks run, and a person reviews the pull request before it merges.",
-      "R1": "A small change in allowed code, such as a bug fix with a regression test. The full checks run, and a developer reviews it.",
-      "R2": "A larger or riskier change: more than 5 files or 150 lines, or tests removed or skipped. A developer triages it before review.",
-      "R3": "Forbidden: workflows, config, policy, dependencies, new external scripts or network calls, symlinks. Blocked outright, with no pull request."
-    },
     "spendingTitle": "Spending and time limits",
     "spending": {
       "cli": "USD 1 per run in the agent CLI, which stops itself at that budget.",
@@ -280,11 +273,6 @@
       "Not built yet: target discovery for Not sure, Jira status updates, a preview link for each PR and before/after screenshots.",
       "One agent and one model. There is no comparison with other agents or models yet."
     ],
-    "outcomes": {
-      "pr": "PR",
-      "draft": "draft PR",
-      "blocked": "blocked"
-    },
     "boxTitle": "The box",
     "boxIntro": "Every agent run is capped in money, time and access.",
     "boxLimits": {
@@ -376,7 +364,7 @@
       },
       "real": {
         "title": "Real",
-        "text": "Every run is recorded with its cost, checks and pull request.",
+        "text": "Each run where the agent finishes is recorded, with its cost, checks and pull request, if any.",
         "evidence": "{key} cost {cost}.",
         "link": "See the runs"
       }
