@@ -1,6 +1,7 @@
 import type { ThemeSwitcherLabels } from '@pedromagalhaes/nau-lib-ui'
 import type { LandingTone } from '@/components/landing/tones'
-import type { RunOutcome } from '@/data/types'
+import type { EvidenceKey } from '@/config/evidence'
+import type { RiskLevel, RunOutcome } from '@/data/types'
 
 export type Locale = 'en' | 'pt'
 
@@ -71,6 +72,14 @@ export interface PipelineCopy extends PageTitle {
   reposTitle: string
   reposIntro: string
   repos: { ui: string; core: string; web: string }
+  reposNotYet: string
+  packagesLink: string
+  risk: {
+    title: string
+    intro: string
+    levels: Record<RiskLevel, { what: string; outcome: string }>
+  }
+  evidence: { title: string; intro: string; items: Record<EvidenceKey, string> }
   jobsTitle: string
   jobsColumns: { job: string; runsCode: string; credentials: string; does: string }
   jobs: Record<

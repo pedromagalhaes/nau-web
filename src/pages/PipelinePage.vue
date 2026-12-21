@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RevealOnScroll } from '@pedromagalhaes/nau-lib-ui'
+import { RouterLink } from 'vue-router'
 import PageBand from '@/components/PageBand.vue'
 import PipelineDiagram from '@/components/PipelineDiagram.vue'
 import { useLocale } from '@/composables/useLocale'
+import { EVIDENCE, type EvidenceKey } from '@/config/evidence'
+import { RISK_LEVELS, sandboxFile } from '@/data/types'
 import type { PipelineJobKey, PipelineStepKey } from '@/i18n/types'
 
 const { t } = useLocale()
@@ -14,6 +17,17 @@ const JOB_KEYS: PipelineJobKey[] = ['access', 'agent', 'gate', 'checks', 'publis
 const steps = computed(() => STEP_KEYS.map((key) => ({ key, ...t.value.pipeline.steps[key] })))
 const names = computed(() => steps.value.map((step) => step.name))
 const jobs = computed(() => JOB_KEYS.map((key) => ({ key, ...t.value.pipeline.jobs[key] })))
+const risks = computed(() =>
+  RISK_LEVELS.map((level) => ({ level, ...t.value.pipeline.risk.levels[level] })),
+)
+const evidence = computed(() =>
+  (Object.keys(EVIDENCE) as EvidenceKey[]).map((key) => ({
+    key,
+    label: t.value.pipeline.evidence.items[key],
+    path: EVIDENCE[key],
+    href: sandboxFile(EVIDENCE[key]),
+  })),
+)
 </script>
 
 <template>
@@ -64,11 +78,27 @@ const jobs = computed(() => JOB_KEYS.map((key) => ({ key, ...t.value.pipeline.jo
             <b>nau-web</b><span>{{ t.pipeline.repos.web }}</span>
           </div>
         </div>
+        <p class="pipeline__muted pipeline__note">{{ t.pipeline.reposNotYet }}</p>
+        <RouterLink to="/packages" class="pipeline__link"
+          >{{ t.pipeline.packagesLink }} →</RouterLink
+        >
       </section>
     </RevealOnScroll>
 
-    <details class="pipeline__details" data-testid="jobs">
-      <summary>{{ t.pipeline.jobsTitle }}</summary>
+    <section class="pipeline__block" data-testid="risk">
+      <h2 class="pipeline__heading">{{ t.pipeline.risk.title }}</h2>
+      <p class="pipeline__muted">{{ t.pipeline.risk.intro }}</p>
+      <ul class="pipeline__risks">
+        <li v-for="risk in risks" :key="risk.level" class="pipeline__risk" data-testid="risk-level">
+          <b>{{ risk.level }}</b>
+          <span>{{ risk.what }}</span>
+          <span class="pipeline__outcome" data-testid="risk-outcome">{{ risk.outcome }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pipeline__block" data-testid="jobs">
+      <h2 class="pipeline__heading">{{ t.pipeline.jobsTitle }}</h2>
       <div class="pipeline__table">
         <table>
           <thead>
@@ -89,7 +119,18 @@ const jobs = computed(() => JOB_KEYS.map((key) => ({ key, ...t.value.pipeline.jo
           </tbody>
         </table>
       </div>
-    </details>
+    </section>
+
+    <section class="pipeline__block" data-testid="evidence">
+      <h2 class="pipeline__heading">{{ t.pipeline.evidence.title }}</h2>
+      <p class="pipeline__muted">{{ t.pipeline.evidence.intro }}</p>
+      <ul class="pipeline__evidence">
+        <li v-for="item in evidence" :key="item.key">
+          <a :href="item.href" rel="noopener">{{ item.label }}</a>
+          <code>{{ item.path }}</code>
+        </li>
+      </ul>
+    </section>
   </section>
 </template>
 
@@ -199,9 +240,67 @@ const jobs = computed(() => JOB_KEYS.map((key) => ({ key, ...t.value.pipeline.jo
   color: var(--color-accent);
 }
 
-.pipeline__details summary {
-  font: 700 var(--text-lg) var(--font-display);
-  cursor: pointer;
+.pipeline__block {
+  margin-bottom: var(--space-16);
+}
+
+.pipeline__note {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+
+.pipeline__link,
+.pipeline__evidence a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pipeline__link:hover,
+.pipeline__evidence a:hover {
+  text-decoration: underline;
+}
+
+.pipeline__risks,
+.pipeline__evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pipeline__risk,
+.pipeline__evidence li {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.pipeline__evidence li {
+  grid-template-columns: 1fr auto;
+}
+
+.pipeline__risk:first-child,
+.pipeline__evidence li:first-child {
+  border-top: 0;
+}
+
+.pipeline__outcome {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pipeline__evidence code {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .pipeline__table {
@@ -227,7 +326,8 @@ const jobs = computed(() => JOB_KEYS.map((key) => ({ key, ...t.value.pipeline.jo
     grid-template-columns: 1fr;
   }
 
-  .pipeline__map {
+  .pipeline__map,
+  .pipeline__evidence li {
     grid-template-columns: 1fr;
   }
 

@@ -53,7 +53,7 @@
       },
       "approval": {
         "name": "Approval",
-        "does": "A person moves the ticket to Ready for AI, and the owner authorises that exact transition for one run.",
+        "does": "A person moves the ticket to Ready for AI. The owner then starts that exact approved transition by hand, once, as a paid run. The manual start is a deliberate safeguard.",
         "may": "Start one paid run, once.",
         "never": "A second run from the same approval: it is claimed on first use."
       },
@@ -88,6 +88,41 @@
       "ui": "Components, theme tokens and shared CSS",
       "core": "Logic with no interface, and shared models",
       "web": "This site, built with both libraries"
+    },
+    "reposNotYet": "A library change reaching the site is not yet exercised by a real ticket.",
+    "packagesLink": "The shared libraries",
+    "risk": {
+      "title": "The risk scale",
+      "intro": "Plain code grades every patch before anything is published. The higher the risk, the less the pipeline does on its own.",
+      "levels": {
+        "R0": {
+          "what": "Text or colours only",
+          "outcome": "PR"
+        },
+        "R1": {
+          "what": "Code in an area the repository allows",
+          "outcome": "PR"
+        },
+        "R2": {
+          "what": "A large or unexpected change",
+          "outcome": "draft PR"
+        },
+        "R3": {
+          "what": "A forbidden path: config, dependencies, workflows",
+          "outcome": "blocked"
+        }
+      }
+    },
+    "evidence": {
+      "title": "Read the code",
+      "intro": "Each claim on this page comes from these files in the sandbox repository.",
+      "items": {
+        "workflow": "The delivery workflow and its jobs",
+        "policy": "Risk rules and forbidden paths",
+        "targets": "Allowed paths per repository",
+        "gate": "The gate that grades each patch",
+        "agent": "How the sealed agent is started"
+      }
     },
     "jobsTitle": "The delivery jobs, in detail",
     "jobsColumns": {

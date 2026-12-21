@@ -53,7 +53,7 @@
       },
       "approval": {
         "name": "Aprovação",
-        "does": "Uma pessoa move o ticket para Ready for AI e o dono autoriza essa transição exata para uma execução.",
+        "does": "Uma pessoa move o ticket para Ready for AI. Depois, o dono inicia à mão essa transição aprovada, uma única vez, como execução paga. O arranque manual é uma salvaguarda deliberada.",
         "may": "Iniciar uma execução paga, uma vez.",
         "never": "Uma segunda execução com a mesma aprovação: fica reclamada no primeiro uso."
       },
@@ -88,6 +88,41 @@
       "ui": "Componentes, tokens de tema e CSS partilhado",
       "core": "Lógica sem interface e modelos partilhados",
       "web": "Este site, construído com as duas bibliotecas"
+    },
+    "reposNotYet": "Uma alteração numa biblioteca a chegar ao site ainda não foi testada com um ticket real.",
+    "packagesLink": "As bibliotecas partilhadas",
+    "risk": {
+      "title": "A escala de risco",
+      "intro": "Código simples classifica cada patch antes de qualquer publicação. Quanto maior o risco, menos o pipeline faz sozinho.",
+      "levels": {
+        "R0": {
+          "what": "Apenas texto ou cores",
+          "outcome": "PR"
+        },
+        "R1": {
+          "what": "Código numa área que o repositório permite",
+          "outcome": "PR"
+        },
+        "R2": {
+          "what": "Uma alteração grande ou inesperada",
+          "outcome": "PR em rascunho"
+        },
+        "R3": {
+          "what": "Um caminho proibido: configuração, dependências, workflows",
+          "outcome": "bloqueado"
+        }
+      }
+    },
+    "evidence": {
+      "title": "Leia o código",
+      "intro": "Cada afirmação desta página vem destes ficheiros no repositório do sandbox.",
+      "items": {
+        "workflow": "O workflow de entrega e os seus jobs",
+        "policy": "Regras de risco e caminhos proibidos",
+        "targets": "Caminhos permitidos por repositório",
+        "gate": "O gate que classifica cada patch",
+        "agent": "Como o agente selado é iniciado"
+      }
     },
     "jobsTitle": "Os jobs de entrega, em detalhe",
     "jobsColumns": {
