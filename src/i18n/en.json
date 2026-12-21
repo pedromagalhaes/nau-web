@@ -104,11 +104,11 @@
           "outcome": "PR"
         },
         "R2": {
-          "what": "A large or unexpected change",
+          "what": "More than 5 files or 150 lines, or weakened tests",
           "outcome": "draft PR"
         },
         "R3": {
-          "what": "A forbidden path: config, dependencies, workflows",
+          "what": "A forbidden path, or any path outside the repository's allowed paths",
           "outcome": "blocked"
         }
       }
@@ -263,7 +263,7 @@
     "spendingTitle": "Spending and time limits",
     "spending": {
       "cli": "USD 1 per run in the agent CLI, which stops itself at that budget.",
-      "proxy": "USD 1.50 per run in the model proxy, counted from real token usage, request by request.",
+      "proxy": "USD 1 per run in the model proxy, counted from real token usage, request by request.",
       "timeout": "A timeout of 15 minutes for each agent run.",
       "monthly": "A monthly cap on the API account."
     },
@@ -322,7 +322,7 @@
     "cost": {
       "title": "What it costs",
       "average": "average model cost per real run",
-      "cap": "hard cap per run",
+      "cap": "budget per run",
       "runner": "GitHub Actions runner minutes are extra."
     },
     "notYet": {
@@ -366,7 +366,7 @@
       "title": "Three claims, each with its evidence",
       "sealed": {
         "title": "Sealed",
-        "text": "The agent runs in a container with no route to the internet and no credentials. Its budget is {budget}, and a proxy that holds the model key stops it at {cap}.",
+        "text": "The agent runs in a container with no route to the internet and no credentials. Its budget is {budget}, enforced twice: by the agent itself and by a proxy that holds the model key.",
         "link": "See the limits"
       },
       "verified": {

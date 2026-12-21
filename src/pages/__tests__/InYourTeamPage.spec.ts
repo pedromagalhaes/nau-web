@@ -41,6 +41,7 @@ describe('InYourTeamPage', () => {
     expect(values).toEqual([formatUsd(0.00963026, 'en'), formatUsd(1, 'en')])
     expect(values[0]).toBe('$0.01')
     expect(cost.text()).toContain(en.team.cost.runner)
+    expect(en.team.cost.cap).toBe('budget per run')
   })
 
   it('shows a dash for the cost without real runs', () => {

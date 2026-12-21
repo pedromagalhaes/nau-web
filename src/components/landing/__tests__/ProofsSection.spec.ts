@@ -19,10 +19,11 @@ describe('ProofsSection', () => {
     ])
   })
 
-  it('states the budget and the proxy cap in the sealed card', () => {
+  it('states the USD 1 budget, enforced by the agent and the proxy, in the sealed card', () => {
     const sealed = mountSection(ProofsSection).findAll('[data-testid="proof"]')[0]!
     expect(sealed.text()).toContain('$1.00')
-    expect(sealed.text()).toContain('$1.50')
+    expect(sealed.text()).toContain('proxy')
+    expect(sealed.text()).not.toContain('$1.50')
   })
 
   it('backs the real card with the featured run cost', () => {

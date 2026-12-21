@@ -25,7 +25,7 @@ const boxLimits = computed(() => {
   const l = t.value.security.boxLimits
   return [
     { value: formatUsd(AGENT_BUDGET_USD, locale.value), label: l.budget, file: EVIDENCE.workflow },
-    { value: formatUsd(PROXY_CAP_USD, locale.value), label: l.cap, file: EVIDENCE.agent },
+    { value: formatUsd(PROXY_CAP_USD, locale.value), label: l.cap, file: EVIDENCE.workflow },
     {
       value: formatDuration(AGENT_TIMEOUT_MS, locale.value),
       label: l.time,

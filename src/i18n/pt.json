@@ -104,11 +104,11 @@
           "outcome": "PR"
         },
         "R2": {
-          "what": "Uma alteração grande ou inesperada",
+          "what": "Mais de 5 ficheiros ou 150 linhas, ou testes enfraquecidos",
           "outcome": "PR em rascunho"
         },
         "R3": {
-          "what": "Um caminho proibido: configuração, dependências, workflows",
+          "what": "Um caminho proibido, ou qualquer caminho fora dos caminhos permitidos do repositório",
           "outcome": "bloqueado"
         }
       }
@@ -263,7 +263,7 @@
     "spendingTitle": "Limites de custo e de tempo",
     "spending": {
       "cli": "USD 1 por execução no CLI do agente, que para sozinho ao atingir esse orçamento.",
-      "proxy": "USD 1,50 por execução no proxy do modelo, contados a partir do uso real de tokens, pedido a pedido.",
+      "proxy": "USD 1 por execução no proxy do modelo, contados a partir do uso real de tokens, pedido a pedido.",
       "timeout": "Um limite de 15 minutos para cada execução do agente.",
       "monthly": "Um limite mensal na conta da API."
     },
@@ -318,7 +318,7 @@
     "cost": {
       "title": "Quanto custa",
       "average": "custo médio do modelo por execução real",
-      "cap": "limite rígido por execução",
+      "cap": "orçamento por execução",
       "runner": "Os minutos dos runners do GitHub Actions são à parte."
     },
     "notYet": {
@@ -362,7 +362,7 @@
       "title": "Três afirmações, cada uma com a sua prova",
       "sealed": {
         "title": "Selado",
-        "text": "O agente corre num contentor sem acesso à internet e sem credenciais. O orçamento é de {budget}, e um proxy que guarda a chave do modelo trava-o aos {cap}.",
+        "text": "O agente corre num contentor sem acesso à internet e sem credenciais. O orçamento é de {budget}, garantido duas vezes: pelo próprio agente e por um proxy que guarda a chave do modelo.",
         "link": "Ver os limites"
       },
       "verified": {

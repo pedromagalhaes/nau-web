@@ -33,7 +33,7 @@ describe('SecurityPage', () => {
       .map((node) => node.text())
     expect(values).toEqual([
       formatUsd(1, 'en'),
-      formatUsd(1.5, 'en'),
+      formatUsd(1, 'en'),
       formatDuration(15 * 60_000, 'en'),
       '0',
     ])
@@ -43,7 +43,7 @@ describe('SecurityPage', () => {
     const links = mount(SecurityPage).findAll('[data-testid="box-limit"] a')
     expect(links.map((a) => a.attributes('href'))).toEqual([
       sandboxFile(EVIDENCE.workflow),
-      sandboxFile(EVIDENCE.agent),
+      sandboxFile(EVIDENCE.workflow),
       sandboxFile(EVIDENCE.agent),
       sandboxFile(EVIDENCE.agent),
     ])
@@ -73,7 +73,8 @@ describe('SecurityPage', () => {
   it('states the current spending limits', () => {
     const text = mount(SecurityPage).text()
     expect(text).toContain('USD 1 per run')
-    expect(text).toContain('USD 1.50')
+    expect(en.security.spending.proxy).toContain('USD 1 per run')
+    expect(text).not.toContain('1.50')
     expect(text).toContain('monthly')
     expect(text).not.toContain('USD 3')
   })
@@ -99,7 +100,7 @@ describe('SecurityPage', () => {
     const text = wrapper.text()
     expect(text).toContain(pt.security.title)
     expect(text).toContain(pt.security.spending.proxy)
-    expect(text).toContain('USD 1,50')
+    expect(text).not.toContain('1,50')
     expect(text).not.toContain(en.security.ownerOnly)
   })
 })

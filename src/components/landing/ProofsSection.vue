@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ticketKey } from './runFacts'
 import { useLocale } from '@/composables/useLocale'
-import { AGENT_BUDGET_USD, PROXY_CAP_USD } from '@/config/limits'
+import { AGENT_BUDGET_USD } from '@/config/limits'
 import { formatUsd } from '@/data/format'
 import type { RunEntry } from '@/data/types'
 
@@ -22,9 +22,7 @@ const proofs = computed(() => {
     {
       key: 'sealed',
       title: p.sealed.title,
-      text: p.sealed.text
-        .replace('{budget}', formatUsd(AGENT_BUDGET_USD, locale.value))
-        .replace('{cap}', formatUsd(PROXY_CAP_USD, locale.value)),
+      text: p.sealed.text.replace('{budget}', formatUsd(AGENT_BUDGET_USD, locale.value)),
       evidence: null,
       link: p.sealed.link,
       to: '/security',

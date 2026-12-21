@@ -69,6 +69,13 @@ describe('PipelinePage', () => {
     expect(approval?.text()).toContain(en.pipeline.steps.approval.does)
   })
 
+  it('describes R2 and R3 as the gate grades them', () => {
+    const levels = en.pipeline.risk.levels
+    expect(levels.R2.what).toMatch(/5 files or 150 lines/)
+    expect(levels.R3.what).toMatch(/outside the repository's allowed paths/)
+    expect(pt.pipeline.risk.levels.R3.what).toMatch(/fora dos caminhos permitidos/)
+  })
+
   it('lists the risk scale with the outcome of each level', () => {
     const levels = mountPage().findAll('[data-testid="risk-level"]')
     expect(levels.map((level) => level.find('b').text())).toEqual(['R0', 'R1', 'R2', 'R3'])
