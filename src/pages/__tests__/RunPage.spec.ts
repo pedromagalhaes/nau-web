@@ -26,7 +26,7 @@ describe('RunPage', () => {
 
   it('shows the details of a run', async () => {
     const wrapper = await mountRun('9008-1')
-    const run = data.runs[0]
+    const run = data.runs.find((entry) => entry.id === '9008-1')
     if (!run || run.issue.source !== 'github-issue') throw new Error('fixture has no runs')
     expect(wrapper.find('h1').text()).toBe(run.issue.title)
 
@@ -62,6 +62,28 @@ describe('RunPage', () => {
     expect(wrapper.text()).toContain('nau-web')
     expect(wrapper.find('a[href$="/nau-web/pull/37"]').exists()).toBe(true)
     expect(wrapper.find('a[href*="issues/"],a[href*="atlassian"]').exists()).toBe(false)
+  })
+
+  it('tells the run as an ordered timeline', async () => {
+    const wrapper = await mountRun('50839273707-1')
+    const steps = wrapper.findAll('[data-testid="timeline-step"]')
+    expect(steps.map((step) => step.attributes('data-step'))).toEqual([
+      'ticket',
+      'risk',
+      'checks',
+      'pr',
+      'cost',
+      'model',
+    ])
+    expect(steps[1]?.text()).toContain('R1')
+    expect(steps[3]?.text()).toContain('#4')
+    expect(steps[5]?.text()).toContain('claude-haiku-5-5')
+  })
+
+  it('shows the no-PR step in the timeline without a PR', async () => {
+    const wrapper = await mountRun('9001-1')
+    const pr = wrapper.find('[data-testid="timeline-step"][data-step="pr"]')
+    expect(pr.text()).toContain(en.run.noPr)
   })
 
   it('shows the no-PR line and dashes for a run with nulls', async () => {

@@ -8,7 +8,7 @@ import type { RunEntry } from '@/data/types'
 const props = defineProps<{ run: RunEntry }>()
 const { locale, t } = useLocale()
 
-const outcome = computed(() => t.value.home.outcomes[props.run.outcome])
+const outcome = computed(() => t.value.runs.outcomes[props.run.outcome])
 const details = computed(
   () =>
     `${t.value.run.sources[props.run.issue.source]} · ${props.run.targetRepo} · ${props.run.model} · ${formatUsd(props.run.costUsd, locale.value)} · ${formatDate(props.run.createdAt, locale.value)}`,

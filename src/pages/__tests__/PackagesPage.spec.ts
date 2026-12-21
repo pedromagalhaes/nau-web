@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PackagesPage from '../PackagesPage.vue'
 import fixture from '@/data/fixture.json'
+import en from '@/i18n/en.json'
 import type { SiteData } from '@/data/types'
 import { useLocale } from '@/composables/useLocale'
 
@@ -64,5 +65,15 @@ describe('PackagesPage', () => {
   it('shows when the package data was captured', () => {
     const wrapper = mountPackages()
     expect(wrapper.find('[data-testid="captured-at"]').exists()).toBe(true)
+  })
+
+  it('opens with the page band', () => {
+    expect(mountPackages().find('.band h1').text()).toBe(en.packages.title)
+  })
+
+  it('previews a real BaseButton from nau-lib-ui in its card', () => {
+    const card = mountPackages().find('[data-package="@pedromagalhaes/nau-lib-ui"]')
+    const preview = card.find('[data-testid="ui-preview"]')
+    expect(preview.find('button, a').text()).toBe(en.packages.previewButton)
   })
 })

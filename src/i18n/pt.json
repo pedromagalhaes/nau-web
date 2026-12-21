@@ -5,7 +5,7 @@
   "nav": {
     "label": "Principal",
     "home": "Início",
-    "pipeline": "Pipeline",
+    "pipeline": "Como funciona",
     "runs": "Execuções",
     "packages": "Pacotes",
     "security": "Segurança"
@@ -31,72 +31,106 @@
   },
   "home": {
     "title": "AI Delivery Sandbox",
-    "pitch": "Entrega assistida por IA: entra um ticket, sai um pull request revisto",
-    "intro": "O valor não está em a IA escrever código. Está num controlo de risco determinístico, em tarefas isoladas e na revisão humana, que tornam as suas alterações seguras de aceitar.",
-    "seeRuns": "Ver as execuções",
-    "viewOnGitHub": "Ver no GitHub",
-    "stats": {
-      "tickets": "Tickets tratados",
-      "averageCost": "Custo médio por execução",
-      "merged": "Pull requests integrados"
-    },
-    "statsNote": "Contabilizado apenas no modelo de produção; as execuções de teste estão listadas na página de execuções.",
-    "noProductionRuns": "Ainda não há execuções registadas no modelo de produção.",
-    "latestRun": "Última execução",
-    "outcomes": {
-      "pr": "Pull request",
-      "pr_draft": "Pull request em rascunho",
-      "needs_info": "Precisa de informação",
-      "out_of_scope": "Fora do âmbito",
-      "blocked": "Bloqueado",
-      "failed": "Falhou"
-    }
+    "pitch": "Entrega assistida por IA: entra um ticket, sai um pull request revisto"
   },
   "pipeline": {
-    "title": "Pipeline",
-    "intro": "Cinco tarefas correm por ordem. O código do agente nunca corre numa tarefa que tenha credenciais, e cada decisão é tomada numa tarefa onde não correu código do agente. Só a tarefa de publicação tem o token da GitHub App.",
-    "diagramLabel": "As cinco tarefas do pipeline, por ordem",
+    "title": "Como funciona",
+    "kicker": "Passo a passo",
+    "intro": "A versão longa da página inicial: o que cada passo faz, o que pode fazer e o que nunca recebe.",
+    "diagramLabel": "Os seis passos, por ordem",
     "labels": {
       "does": "O que faz",
       "may": "O que pode fazer",
       "never": "O que nunca recebe"
     },
+    "steps": {
+      "jira": {
+        "name": "Ticket no Jira",
+        "does": "Alguém descreve uma alteração em palavras simples, num formulário de cinco campos, e escolhe um repositório.",
+        "may": "Usar o board que a equipa já tem.",
+        "never": "Acesso ao código, a tokens ou ao pipeline."
+      },
+      "approval": {
+        "name": "Aprovação",
+        "does": "Uma pessoa move o ticket para Ready for AI e o dono autoriza essa transição exata para uma execução.",
+        "may": "Iniciar uma execução paga, uma vez.",
+        "never": "Uma segunda execução com a mesma aprovação: fica reclamada no primeiro uso."
+      },
+      "box": {
+        "name": "A caixa",
+        "does": "O Claude Code faz a alteração num contentor selado e escreve um patch e um ficheiro de resultado.",
+        "may": "Editar a sua cópia do repositório alvo, dentro de USD 1 e 15 minutos.",
+        "never": "Um token do GitHub, a chave do modelo ou a internet. O contentor só chega a um proxy, e a chave do modelo fica nesse proxy."
+      },
+      "shield": {
+        "name": "O escudo",
+        "does": "Código simples, sem IA, classifica a alteração de R0 a R3. Depois correm as verificações do próprio repositório, num job à parte.",
+        "may": "Ler o patch e correr os testes do repositório sem credenciais.",
+        "never": "Acesso de escrita, tokens ou a chave do modelo."
+      },
+      "pr": {
+        "name": "Pull request",
+        "does": "Abre um PR no repositório alvo para R0 e R1, ou um rascunho para R2, e regista a execução.",
+        "may": "Criar um ramo novo e abrir um PR com a GitHub App.",
+        "never": "Código do agente, nem permissão para aprovar ou fazer merge."
+      },
+      "review": {
+        "name": "Revisão",
+        "does": "Uma pessoa lê, aprova e faz merge. O site é publicado e o produto muda.",
+        "may": "Alterar, rejeitar ou integrar o PR.",
+        "never": "Um atalho: a proteção do ramo exige verificações e uma revisão."
+      }
+    },
+    "reposTitle": "Três repositórios, um pipeline",
+    "reposIntro": "Cada pedido vai para um repositório, com as regras e os testes desse repositório. O site usa as duas bibliotecas.",
+    "repos": {
+      "ui": "Componentes, tokens de tema e CSS partilhado",
+      "core": "Lógica sem interface e modelos partilhados",
+      "web": "Este site, construído com as duas bibliotecas"
+    },
+    "jobsTitle": "Os jobs de entrega, em detalhe",
+    "jobsColumns": {
+      "job": "Job",
+      "runsCode": "Corre código do agente",
+      "credentials": "Credenciais",
+      "does": "O que faz"
+    },
     "jobs": {
-      "intake": {
-        "name": "Intake",
-        "does": "Congela o ticket tal como estava quando a etiqueta ai-pilot foi adicionada, com os seus comentários e capturas de ecrã.",
-        "may": "Ler o repositório e comentar a issue.",
-        "never": "A chave do modelo ou o token da GitHub App. Não corre código do agente aqui."
+      "access": {
+        "name": "Acesso",
+        "runsCode": "Não",
+        "credentials": "Token temporário da GitHub App",
+        "does": "Verifica a instalação da App, a revisão principal do alvo e a aprovação de uso único."
       },
       "agent": {
-        "name": "Agent",
-        "does": "Executa o Claude Code sobre o ticket congelado, num contentor, e escreve um patch e um ficheiro de resultado.",
-        "may": "Editar ficheiros na sua cópia do repositório, dentro do limite de 15 minutos e do orçamento de USD 3.",
-        "never": "Um token do GitHub: o checkout não guarda credenciais. O contentor só alcança o proxy do modelo, e a chave do modelo fica nesse proxy."
+        "name": "Agente",
+        "runsCode": "Sim",
+        "credentials": "Nenhuma",
+        "does": "Corre o Claude Code num contentor numa rede interna. Resultado: um patch e um ficheiro de resultado."
       },
       "gate": {
         "name": "Gate",
-        "does": "Aplica o patch a um checkout limpo e atribui um nível de risco, de R0 a R3, com código simples e um ficheiro de política. Não há IA envolvida.",
-        "may": "Ler o repositório e o patch. Aplica o patch, mas não executa nada dele.",
-        "never": "Acesso de escrita, qualquer token ou a chave do modelo."
+        "runsCode": "Não",
+        "credentials": "Só leitura",
+        "does": "Aplica o patch a uma cópia limpa e atribui o nível de risco com a política partilhada e o perfil do alvo."
       },
       "checks": {
-        "name": "Checks",
-        "does": "Executa lint, formatação, verificação de tipos, testes unitários, build e testes de ponta a ponta sobre a alteração, apenas para R0 a R2.",
-        "may": "Executar o código do agente num checkout sem credenciais.",
-        "never": "Qualquer segredo ou acesso de escrita."
+        "name": "Verificações",
+        "runsCode": "Sim",
+        "credentials": "Nenhuma",
+        "does": "Corre as verificações do próprio repositório sobre a alteração."
       },
       "publish": {
-        "name": "Publish",
-        "does": "Faz commit da alteração, abre ou atualiza o pull request, comenta e etiqueta a issue, e regista a execução.",
-        "may": "Escrever no repositório, nos pull requests e nas issues com o token da GitHub App. Só corre se o intake tiver terminado com sucesso.",
-        "never": "Código do agente: nunca corre aqui."
+        "name": "Publicação",
+        "runsCode": "Não",
+        "credentials": "GitHub App",
+        "does": "Volta a verificar a aprovação, cria um ramo novo, abre o PR e regista a execução."
       }
     }
   },
   "runs": {
     "title": "Execuções",
-    "intro": "Todas as execuções registadas, da mais recente para a mais antiga. Os números de destaque da página inicial contam apenas o modelo de produção.",
+    "intro": "Todas as execuções registadas, da mais recente para a mais antiga, com os números reais no topo.",
     "caption": "Execuções registadas",
     "empty": "Nenhuma execução corresponde a estes filtros.",
     "clearFilters": "Limpar filtros",
@@ -123,7 +157,15 @@
       "out_of_scope": "Fora do âmbito",
       "blocked": "Bloqueado",
       "failed": "Falhou"
-    }
+    },
+    "stats": {
+      "tickets": "Tickets tratados",
+      "averageCost": "Custo médio por execução",
+      "merged": "Pull requests integrados"
+    },
+    "statsNote": "Contabilizado apenas no modelo de produção; as execuções de teste aparecem na tabela abaixo.",
+    "noProductionRuns": "Ainda não há execuções registadas no modelo de produção.",
+    "latestRun": "Última execução"
   },
   "run": {
     "title": "Execução",
@@ -131,7 +173,10 @@
     "notFound": "Não há nenhuma execução com este identificador.",
     "issue": "Ticket",
     "target": "Repositório de destino",
-    "sources": { "jira": "Jira", "github-issue": "GitHub" },
+    "sources": {
+      "jira": "Jira",
+      "github-issue": "GitHub"
+    },
     "pullRequest": "Pull request",
     "noPr": "Esta execução não abriu nenhum pull request.",
     "prState": {
@@ -164,7 +209,9 @@
     "descriptions": {
       "core": "Modelos, serviços, utilitários e dados de exemplo partilhados.",
       "ui": "Componentes e temas do sistema de design."
-    }
+    },
+    "previewButton": "Um botão real",
+    "preview": "Pré-visualização"
   },
   "security": {
     "title": "Segurança",
@@ -178,28 +225,232 @@
     },
     "spendingTitle": "Limites de custo e de tempo",
     "spending": {
-      "cli": "USD 3 por execução no CLI do agente, que para sozinho ao atingir esse orçamento.",
-      "proxy": "USD 4,50 por execução no proxy do modelo, contados a partir do uso real de tokens, pedido a pedido.",
+      "cli": "USD 1 por execução no CLI do agente, que para sozinho ao atingir esse orçamento.",
+      "proxy": "USD 1,50 por execução no proxy do modelo, contados a partir do uso real de tokens, pedido a pedido.",
       "timeout": "Um limite de 15 minutos para cada execução do agente.",
       "monthly": "Um limite mensal na conta da API."
     },
     "reviewTitle": "Revisão humana",
     "review": "Cada pull request precisa de aprovação humana antes de ser integrado. O agente não pode aprovar nem integrar, e a proteção do ramo exige as verificações e uma revisão.",
     "startTitle": "Quem pode iniciar o agente",
-    "ownerOnly": "Só o proprietário do repositório pode iniciar o agente. Adicionar a etiqueta ai-pilot inicia uma execução, e só quem tem acesso de triagem pode adicionar etiquetas: hoje, apenas o proprietário. O próprio site nunca cria tickets.",
+    "ownerOnly": "Uma execução paga só começa quando uma pessoa autorizada move o ticket para Ready for AI e o proprietário aprova essa transição exata. Cada aprovação só serve uma vez. O próprio site nunca cria tickets.",
     "limitsTitle": "Limitações conhecidas",
     "limits": [
-      "Quatro tickets reais não são uma taxa de sucesso. O catálogo de 40 tickets ainda não foi executado na totalidade.",
-      "O alvo é um site estático pequeno. As bases de código reais têm mais contexto, testes mais lentos e alterações menos tolerantes.",
-      "A tarefa de verificações executa código do agente, que poderia alterar os passos seguintes dessa tarefa. As verificações a verde não são prova por si só.",
-      "A injeção de instruções (prompt injection) é contida, não resolvida. O contentor, o gate e a revisão humana travam um ticket malicioso, não o juízo do agente.",
-      "Um ticket fica congelado quando recebe a etiqueta, mas uma edição feita pouco antes de a etiqueta ser aplicada não é detetada.",
+      "Um ticket é pouco para estimar uma taxa de sucesso.",
+      "Os alvos são um site estático pequeno e duas bibliotecas pequenas. As bases de código reais têm mais contexto, testes mais lentos e alterações menos tolerantes.",
+      "A tarefa de verificações executa código do agente, que poderia alterar os passos seguintes dessa tarefa. O gate e as verificações obrigatórias do PR limitam o dano, mas as verificações a verde não são prova por si só.",
+      "O texto de um ticket pode conter instruções maliciosas. O isolamento, as regras e a revisão humana reduzem este risco; não o eliminam.",
+      "Ainda por construir: descoberta do alvo para Not sure, atualização do estado no Jira, um link de pré-visualização por PR e capturas de antes e depois.",
       "Um agente e um modelo. Ainda não há comparação com outros agentes ou modelos."
-    ]
+    ],
+    "outcomes": {
+      "pr": "PR",
+      "draft": "PR em rascunho",
+      "blocked": "bloqueado"
+    },
+    "boxTitle": "A caixa",
+    "boxIntro": "Cada execução do agente tem limites de dinheiro, tempo e acesso.",
+    "boxLimits": {
+      "budget": "orçamento do agente por execução",
+      "cap": "limite rígido por execução no proxy do modelo",
+      "time": "por execução do agente",
+      "internet": "acesso à internet, tokens ou passwords"
+    }
   },
   "notFound": {
     "title": "Página não encontrada",
     "text": "Não há nada neste endereço.",
     "back": "Voltar ao início"
+  },
+  "landing": {
+    "common": {
+      "example": "exemplo",
+      "planned": "planeado",
+      "real": "real",
+      "seeRealPr": "Ver o PR real"
+    },
+    "sections": {
+      "hero": "Início",
+      "input": "O que entra",
+      "box": "A caixa",
+      "shield": "O escudo",
+      "keys": "As chaves",
+      "output": "O que sai",
+      "repos": "Repositórios",
+      "results": "Resultados"
+    },
+    "hero": {
+      "kicker": "Um agente de IA contido para código real",
+      "title": "Um agente de IA que trabalha numa caixa selada",
+      "lead": "Recebe um ticket do Jira e altera código sem internet, sem chaves e com um orçamento fixo. Regras, testes e uma pessoa verificam o que sai.",
+      "howItWorks": "Ver como funciona",
+      "boxLabel": "Os limites de cada execução",
+      "agent": "Agente de IA",
+      "barriers": {
+        "internet": "sem internet",
+        "secrets": "sem tokens nem passwords",
+        "budget": "{usd} por execução",
+        "time": "{time} no máximo"
+      }
+    },
+    "story": {
+      "department": "Marketing",
+      "title": "Atualizar o título da página inicial",
+      "type": "Content update",
+      "criteria": "4 linhas",
+      "prTitle": "NAU-4 change for nau-web",
+      "branch": "ai/jira-NAU-4-10045",
+      "files": {
+        "en": "+1 −1  src/i18n/en.json",
+        "pt": "+1 −1  src/i18n/pt.json",
+        "test": "+8  src/pages/__tests__/HomePage.spec.ts"
+      },
+      "headlineBefore": "Entra um ticket, sai um pull request revisto"
+    },
+    "input": {
+      "kicker": "01 · O que entra",
+      "title": "Um ticket simples no Jira. Mais nada.",
+      "fields": "Cinco campos: título, descrição, tipo de pedido, critérios de aceitação e repositório.",
+      "notSure": "Not sure",
+      "tickets": {
+        "marketing": {
+          "department": "Marketing",
+          "request": "Mudar o título da página inicial"
+        },
+        "support": {
+          "department": "Suporte",
+          "request": "A contagem decrescente mostra -1 dias",
+          "type": "Bug"
+        },
+        "design": {
+          "department": "Design",
+          "request": "Mais contraste nos botões do tema escuro",
+          "type": "Style"
+        },
+        "product": {
+          "department": "Produto",
+          "request": "A newsletter aceita emails inválidos",
+          "type": "Bug"
+        }
+      }
+    },
+    "box": {
+      "kicker": "02 · A caixa, de perto",
+      "title": "Fechado por dentro, vigiado por fora.",
+      "layers": {
+        "container": {
+          "name": "Contentor selado",
+          "text": "Uma cópia do repositório alvo e mais nada do runner."
+        },
+        "network": {
+          "name": "Rede interna",
+          "text": "Sem caminho para a internet. A única porta dá para o proxy."
+        },
+        "proxy": {
+          "name": "Proxy do modelo",
+          "text": "Guarda a chave do modelo e para a execução no limite de custo."
+        },
+        "patch": {
+          "name": "Sai um patch",
+          "text": "O agente devolve um patch e um ficheiro de resultado. Nunca faz commit nem push."
+        }
+      },
+      "meter": "Custo do {key}",
+      "of": "de",
+      "shareBelow": "Menos de {share} do limite.",
+      "share": "{share} do limite."
+    },
+    "shield": {
+      "kicker": "03 · O escudo",
+      "title": "Nenhuma IA decide se passa.",
+      "lead": "Regras fixas classificam o risco. Depois correm os testes do próprio repositório, num job à parte.",
+      "levels": {
+        "R0": "Só textos ou cores",
+        "R1": "Código numa zona permitida",
+        "R2": "Uma alteração grande ou fora do previsto",
+        "R3": "Uma zona proibida: configuração, dependências, scripts externos"
+      },
+      "outcomes": {
+        "pr": "PR",
+        "draft": "PR em rascunho",
+        "blocked": "bloqueado"
+      },
+      "checksTitle": "As verificações do repositório"
+    },
+    "keys": {
+      "kicker": "04 · As chaves ficam fora",
+      "title": "Nenhum job corre código do agente e tem uma chave.",
+      "lead": "Uma pessoa move o ticket para Ready for AI, e cada aprovação só serve uma vez.",
+      "columns": {
+        "job": "Job",
+        "code": "Código do agente",
+        "key": "Credencial"
+      },
+      "yes": "corre",
+      "no": "nunca",
+      "jobs": {
+        "access": {
+          "name": "Acesso",
+          "credential": "token temporário da App"
+        },
+        "agent": {
+          "name": "Agente",
+          "credential": "nenhuma"
+        },
+        "gate": {
+          "name": "Gate",
+          "credential": "só leitura"
+        },
+        "checks": {
+          "name": "Verificações",
+          "credential": "nenhuma"
+        },
+        "publish": {
+          "name": "Publicação",
+          "credential": "GitHub App"
+        }
+      }
+    },
+    "output": {
+      "kicker": "05 · O que sai",
+      "title": "Um pull request para uma pessoa. Nunca um merge.",
+      "openedBy": "aberto pelo agente",
+      "checks": "verificações",
+      "states": {
+        "open": "Aberto",
+        "merged": "Integrado",
+        "closed": "Fechado"
+      },
+      "changed": "O que alterou",
+      "note": "Este era o título deste site, alterado pelo {key}."
+    },
+    "repos": {
+      "kicker": "06 · Três repositórios",
+      "title": "Cada pedido vai ao código certo.",
+      "notYet": "bibliotecas ainda sem ticket real",
+      "nodes": {
+        "ui": "Componentes e design",
+        "core": "Lógica partilhada",
+        "web": "O site, construído com as duas"
+      },
+      "hops": {
+        "pr": "PR na biblioteca",
+        "release": "nova versão",
+        "site": "o site atualiza"
+      }
+    },
+    "results": {
+      "kicker": "Resultados reais",
+      "title": "Um pedido, cerca de um cêntimo, dentro de todos os limites.",
+      "labels": {
+        "cost": "custo do modelo",
+        "duration": "tempo do agente",
+        "checks": "verificações aprovadas",
+        "turns": "turnos do agente"
+      },
+      "allRuns": "Todas as execuções",
+      "code": "Código no GitHub",
+      "honesty": "Os pedidos são fictícios. O código, os testes, os PRs e os custos são reais."
+    }
   }
 }

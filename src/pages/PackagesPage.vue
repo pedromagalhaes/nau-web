@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import PageTitle from '@/components/PageTitle.vue'
+import { BaseButton } from '@pedromagalhaes/nau-lib-ui'
+import PageBand from '@/components/PageBand.vue'
 import CapturedAt from '@/components/CapturedAt.vue'
 import { useLocale } from '@/composables/useLocale'
 import { useSiteData } from '@/composables/useSiteData'
@@ -39,8 +40,7 @@ const cards = computed(() =>
 
 <template>
   <section class="page">
-    <PageTitle :title="t.packages.title" />
-    <p class="packages__intro">{{ t.packages.intro }}</p>
+    <PageBand :title="t.packages.title" :intro="t.packages.intro" />
 
     <div class="packages__grid">
       <article
@@ -56,6 +56,11 @@ const cards = computed(() =>
 
         <div class="package__install">
           <code>pnpm add {{ card.pkg.name }}</code>
+        </div>
+
+        <div v-if="card.components.length" class="package__preview" data-testid="ui-preview">
+          <span class="package__preview-label">{{ t.packages.preview }}</span>
+          <BaseButton>{{ t.packages.previewButton }}</BaseButton>
         </div>
 
         <ul v-if="card.components.length" class="package__components">
@@ -78,23 +83,17 @@ const cards = computed(() =>
 </template>
 
 <style scoped>
-.packages__intro {
-  max-width: 65ch;
-  margin: var(--space-3) 0 var(--space-6);
-  color: var(--color-text-muted);
-}
-
 .packages__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-6);
 }
 
 .package {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-6);
+  gap: var(--space-4);
+  padding: var(--space-8);
   min-width: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -103,7 +102,7 @@ const cards = computed(() =>
 
 .package__name {
   margin: 0;
-  font: 700 var(--text-lg) var(--font-display);
+  font: 700 var(--text-xl) var(--font-display);
   color: var(--color-text);
   overflow-wrap: anywhere;
 }
@@ -111,6 +110,21 @@ const cards = computed(() =>
 .package__version,
 .package__description {
   margin: 0;
+  color: var(--color-text-muted);
+}
+
+.package__preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.package__preview-label {
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 

@@ -71,10 +71,11 @@ describe('fixture', () => {
 
   it('normalizes historical snapshots and rejects mismatched repositories', () => {
     const input = clone()
-    const first = input.runs[0]!
+    const index = fixture.runs.findIndex((run) => run.issue.source === 'github-issue')
+    const first = input.runs[index]!
     delete first.targetRepo
     delete (first.issue as Record<string, unknown>).source
-    expect(validateSiteData(input).runs[0]).toEqual(fixture.runs[0])
+    expect(validateSiteData(input).runs[index]).toEqual(fixture.runs[index])
     const mismatch = clone()
     mismatch.runs[0]!.targetRepo = 'nau-lib-ui'
     expect(() => validateSiteData(mismatch)).toThrow('.pr.url')

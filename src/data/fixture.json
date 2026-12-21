@@ -3,6 +3,56 @@
   "productionModel": "claude-sonnet-5-5",
   "runs": [
     {
+      "id": "50839273707-1",
+      "createdAt": "2026-12-21T15:57:13.026Z",
+      "issue": {
+        "source": "jira",
+        "key": "NAU-4",
+        "title": "NAU-4",
+        "url": null
+      },
+      "pr": {
+        "number": 4,
+        "url": "https://github.com/pedromagalhaes/nau-web/pull/4",
+        "state": "merged"
+      },
+      "outcome": "pr",
+      "reason": "",
+      "risk": "R1",
+      "model": "claude-haiku-5-5",
+      "turns": 15,
+      "costUsd": 0.00963026,
+      "durationMs": 39571,
+      "checks": [
+        {
+          "name": "lint",
+          "passed": true
+        },
+        {
+          "name": "format:check",
+          "passed": true
+        },
+        {
+          "name": "type-check",
+          "passed": true
+        },
+        {
+          "name": "test",
+          "passed": true
+        },
+        {
+          "name": "build-only",
+          "passed": true
+        },
+        {
+          "name": "test:e2e",
+          "passed": true
+        }
+      ],
+      "runUrl": "https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/50839273707",
+      "targetRepo": "nau-web"
+    },
+    {
       "id": "9008-1",
       "createdAt": "2026-11-28T10:15:00Z",
       "issue": {

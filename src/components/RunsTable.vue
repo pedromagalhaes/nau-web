@@ -71,8 +71,8 @@ const rows = computed(() =>
       </thead>
       <tbody>
         <tr v-for="row in rows" :key="row.run.id">
-          <td>{{ row.date }}</td>
-          <td>
+          <td :data-label="t.runs.columns.date">{{ row.date }}</td>
+          <td :data-label="t.runs.columns.issue">
             <RouterLink :to="{ name: 'run', params: { id: row.run.id } }">
               {{ row.run.issue.title }}
             </RouterLink>
@@ -84,11 +84,11 @@ const rows = computed(() =>
               · {{ row.run.targetRepo }}</span
             >
           </td>
-          <td>{{ row.outcome }}</td>
-          <td>{{ row.risk }}</td>
-          <td>{{ row.run.model }}</td>
-          <td data-testid="cost">{{ row.cost }}</td>
-          <td data-testid="duration">{{ row.duration }}</td>
+          <td :data-label="t.runs.columns.outcome">{{ row.outcome }}</td>
+          <td :data-label="t.runs.columns.risk">{{ row.risk }}</td>
+          <td :data-label="t.runs.columns.model">{{ row.run.model }}</td>
+          <td :data-label="t.runs.columns.cost" data-testid="cost">{{ row.cost }}</td>
+          <td :data-label="t.runs.columns.duration" data-testid="duration">{{ row.duration }}</td>
         </tr>
       </tbody>
     </table>
@@ -156,5 +156,54 @@ td a {
 .runs-table__arrow {
   display: inline-block;
   min-width: 1ch;
+}
+
+/* Narrow screens: each row becomes a card, labelled from data-label. */
+@media (max-width: 760px) {
+  .runs-table {
+    border: none;
+  }
+
+  .runs-table__table {
+    min-width: 0;
+  }
+
+  .runs-table__table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  th {
+    border: none;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  tbody tr {
+    margin-top: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  td {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--space-3);
+    border-top: none;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  td::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+  }
 }
 </style>

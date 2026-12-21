@@ -13,7 +13,7 @@ defineProps<{ steps: string[]; label: string }>()
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin: 0 0 var(--space-12);
+  margin: var(--space-8) 0 0;
   padding: 0;
   list-style: none;
 }

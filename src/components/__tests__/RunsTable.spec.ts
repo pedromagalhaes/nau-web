@@ -71,4 +71,13 @@ describe('RunsTable', () => {
     expect(costHeader?.attributes('aria-sort')).toBe('none')
     expect(dateHeader?.find('button').exists()).toBe(true)
   })
+
+  it('labels each cell with its column for the narrow layout', async () => {
+    const wrapper = await mountTable()
+    const labels = wrapper
+      .findAll('tbody tr')[0]
+      ?.findAll('td')
+      .map((td) => td.attributes('data-label'))
+    expect(labels).toEqual(Object.values(en.runs.columns))
+  })
 })

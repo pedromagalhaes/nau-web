@@ -3,34 +3,60 @@ import { mount } from '@vue/test-utils'
 import SecurityPage from '../SecurityPage.vue'
 import en from '@/i18n/en.json'
 import pt from '@/i18n/pt.json'
+import { formatDuration, formatUsd } from '@/data/format'
 import { useLocale } from '@/composables/useLocale'
 
 describe('SecurityPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
-  it('describes risk levels R0 to R3 in order', () => {
-    const wrapper = mount(SecurityPage)
-    const levels = wrapper.findAll('[data-testid="risk-level"]').map((item) => item.text())
-    expect(levels).toEqual(['R0', 'R1', 'R2', 'R3'])
+  it('opens with the page band', () => {
+    expect(mount(SecurityPage).find('.band h1').text()).toBe(en.security.title)
   })
 
-  it('states the spending limits and the timeout', () => {
+  it('shows the R0 to R3 scale with what happens at each level', () => {
+    const levels = mount(SecurityPage).findAll('[data-testid="risk-level"]')
+    expect(levels.map((level) => level.attributes('data-level'))).toEqual(['R0', 'R1', 'R2', 'R3'])
+    const o = en.security.outcomes
+    expect(levels.map((level) => level.find('[data-testid="risk-outcome"]').text())).toEqual([
+      o.pr,
+      o.pr,
+      o.draft,
+      o.blocked,
+    ])
+  })
+
+  it('shows the box limits as large values', () => {
+    const values = mount(SecurityPage)
+      .findAll('[data-testid="box-limit"] strong')
+      .map((node) => node.text())
+    expect(values).toEqual([
+      formatUsd(1, 'en'),
+      formatUsd(1.5, 'en'),
+      formatDuration(15 * 60_000, 'en'),
+      '0',
+    ])
+  })
+
+  it('states the current spending limits', () => {
     const text = mount(SecurityPage).text()
-    expect(text).toContain('USD 3')
-    expect(text).toContain('4.50')
-    expect(text).toContain('15 minute')
+    expect(text).toContain('USD 1 per run')
+    expect(text).toContain('USD 1.50')
     expect(text).toContain('monthly')
+    expect(text).not.toContain('USD 3')
   })
 
   it('lists at least four known limits', () => {
-    const limits = mount(SecurityPage).findAll('[data-testid="known-limit"]')
-    expect(limits.length).toBeGreaterThanOrEqual(4)
+    expect(
+      mount(SecurityPage).findAll('[data-testid="known-limit"]').length,
+    ).toBeGreaterThanOrEqual(4)
   })
 
-  it('states that only the repository owner can start the agent', () => {
+  it('says a paid run needs a person to approve that exact ticket once', () => {
     const text = mount(SecurityPage).text()
     expect(text).toContain(en.security.ownerOnly)
-    expect(en.security.ownerOnly).toMatch(/only the repository owner can start the agent/i)
+    expect(en.security.ownerOnly).toMatch(/Ready for AI/)
+    expect(en.security.ownerOnly).toMatch(/once/)
+    expect(en.security.ownerOnly).not.toMatch(/ai-pilot/)
   })
 
   it('renders Portuguese copy in pt', async () => {
@@ -40,7 +66,7 @@ describe('SecurityPage', () => {
     const text = wrapper.text()
     expect(text).toContain(pt.security.title)
     expect(text).toContain(pt.security.spending.proxy)
-    expect(text).toContain('USD 4,50')
+    expect(text).toContain('USD 1,50')
     expect(text).not.toContain(en.security.ownerOnly)
   })
 })

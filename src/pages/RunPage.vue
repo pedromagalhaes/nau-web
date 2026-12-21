@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import CapturedAt from '@/components/CapturedAt.vue'
+import PageBand from '@/components/PageBand.vue'
 import { useLocale } from '@/composables/useLocale'
 import { useSiteData } from '@/composables/useSiteData'
 import { formatDate, formatDuration, formatUsd } from '@/data/format'
@@ -11,6 +12,38 @@ const data = useSiteData()
 const { locale, t } = useLocale()
 
 const run = computed(() => data.runs.find((entry) => entry.id === props.id))
+
+const timeline = computed(() => {
+  const entry = run.value
+  if (!entry) return []
+  const r = t.value.run
+  const passed = entry.checks.filter((check) => check.passed).length
+  const ticket = entry.issue.source === 'jira' ? entry.issue.key : `#${entry.issue.number}`
+  return [
+    {
+      step: 'ticket',
+      label: r.issue,
+      value: `${r.sources[entry.issue.source]} ${ticket} → ${entry.targetRepo}`,
+    },
+    { step: 'risk', label: r.risk, value: entry.risk ?? '-' },
+    {
+      step: 'checks',
+      label: r.checks,
+      value: entry.checks.length ? `${passed}/${entry.checks.length} ${r.passed}` : r.noChecks,
+    },
+    {
+      step: 'pr',
+      label: r.pullRequest,
+      value: entry.pr ? `#${entry.pr.number} · ${r.prState[entry.pr.state]}` : r.noPr,
+    },
+    {
+      step: 'cost',
+      label: r.cost,
+      value: `${formatUsd(entry.costUsd, locale.value)} · ${formatDuration(entry.durationMs, locale.value)}`,
+    },
+    { step: 'model', label: r.model, value: entry.model },
+  ]
+})
 
 const facts = computed(() => {
   const entry = run.value
@@ -33,7 +66,20 @@ const facts = computed(() => {
     <RouterLink :to="{ name: 'runs' }" class="run__back">{{ t.run.backToRuns }}</RouterLink>
 
     <template v-if="run">
-      <h1 class="run__title">{{ run.issue.title }}</h1>
+      <PageBand :title="run.issue.title" :kicker="t.run.title" />
+
+      <ol class="run__timeline">
+        <li
+          v-for="item in timeline"
+          :key="item.step"
+          class="run__step"
+          data-testid="timeline-step"
+          :data-step="item.step"
+        >
+          <span class="run__label">{{ item.label }}</span>
+          <strong class="run__value">{{ item.value }}</strong>
+        </li>
+      </ol>
 
       <dl class="run__facts">
         <div class="run__fact">
@@ -85,8 +131,7 @@ const facts = computed(() => {
     </template>
 
     <template v-else>
-      <h1 class="run__title">{{ t.run.title }}</h1>
-      <p>{{ t.run.notFound }}</p>
+      <PageBand :title="t.run.title" :intro="t.run.notFound" />
     </template>
   </section>
 </template>
@@ -97,10 +142,46 @@ const facts = computed(() => {
   font-size: var(--text-sm);
 }
 
-.run__title {
-  margin: var(--space-4) 0 var(--space-6);
-  font: 700 var(--text-2xl) var(--font-display);
+.run__back + * {
+  margin-top: var(--space-4);
+}
+
+.run__timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-12);
+  padding: 0 0 0 var(--space-8);
+  list-style: none;
+  border-left: 2px solid var(--color-border);
+}
+
+.run__step {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.run__step::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: calc(-1 * var(--space-8) - 7px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.run__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.run__value {
+  font-size: var(--text-lg);
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
 .run__facts {

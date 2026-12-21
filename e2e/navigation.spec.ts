@@ -14,6 +14,6 @@ test('the language switch changes the nav and survives reload', async ({ page })
 
 test('an unknown route shows the not-found page inside the layout', async ({ page }) => {
   await page.goto('/#/does-not-exist')
-  await expect(page.getByRole('navigation')).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
