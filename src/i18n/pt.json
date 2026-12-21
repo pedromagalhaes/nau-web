@@ -31,7 +31,7 @@
   },
   "home": {
     "title": "AI Delivery Sandbox",
-    "pitch": "Entra um ticket, sai um pull request revisto",
+    "pitch": "Entrega assistida por IA: entra um ticket, sai um pull request revisto",
     "intro": "O valor não está em a IA escrever código. Está num controlo de risco determinístico, em tarefas isoladas e na revisão humana, que tornam as suas alterações seguras de aceitar.",
     "seeRuns": "Ver as execuções",
     "viewOnGitHub": "Ver no GitHub",

@@ -68,4 +68,12 @@ describe('HomePage', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('h1').text()).toBe(pt.home.pitch)
   })
+
+  it('keeps the headline short enough to read on a phone in both languages', () => {
+    for (const pitch of [en.home.pitch, pt.home.pitch]) {
+      expect(pitch.length).toBeLessThanOrEqual(80)
+    }
+    expect(en.home.pitch).toContain('AI')
+    expect(pt.home.pitch).toContain('IA')
+  })
 })
