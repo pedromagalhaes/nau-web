@@ -6,7 +6,6 @@ import { resolveRun } from './snapshot-lib.ts'
 
 const REPO = 'pedromagalhaes/ai-delivery-sandbox'
 const PACKAGES = ['@pedromagalhaes/nau-lib-core', '@pedromagalhaes/nau-lib-ui']
-const PRODUCTION_MODEL = 'claude-sonnet-5-5'
 const OUT = 'src/data/data.json'
 
 const headers: Record<string, string> = {
@@ -66,7 +65,6 @@ async function packages(): Promise<PackageEntry[]> {
 
 const data: SiteData = {
   capturedAt: new Date().toISOString(),
-  productionModel: PRODUCTION_MODEL,
   runs: await runs(),
   packages: await packages(),
 }

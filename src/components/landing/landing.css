@@ -1,0 +1,111 @@
+.landing-section {
+  position: relative;
+  padding: var(--space-16) var(--space-6);
+  border-top: 1px solid var(--section-line);
+  background: var(--section-bg);
+  color: var(--section-fg);
+}
+
+.landing-section:first-child {
+  border-top: 0;
+}
+
+.landing-section__inner {
+  width: min(var(--content-width), 100%);
+  margin: 0 auto;
+}
+
+.landing-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.landing-kicker {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-xs);
+  color: var(--section-muted);
+}
+
+.landing-title {
+  margin: var(--space-2) 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.landing-lead {
+  max-width: 40rem;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--section-muted);
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .landing-section {
+    padding: var(--space-12) var(--space-4);
+  }
+
+  .landing-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.landing-card {
+  padding: var(--space-4);
+  border: 1px solid var(--section-line);
+  border-radius: var(--radius-sm);
+  background: var(--section-card);
+}
+
+.landing-tag {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--section-line);
+  border-radius: var(--radius-pill);
+  color: var(--section-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.landing-tag--real {
+  border-color: currentColor;
+  color: var(--section-ok);
+}
+
+.landing-tag--planned {
+  border-color: currentColor;
+  color: var(--section-accent);
+}
+
+.landing-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Steps keep their state class for colour cues; content is never dimmed. */
+.landing-step {
+  transition: color var(--transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-section * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

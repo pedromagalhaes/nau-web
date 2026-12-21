@@ -3,34 +3,86 @@ import { mount } from '@vue/test-utils'
 import SecurityPage from '../SecurityPage.vue'
 import en from '@/i18n/en.json'
 import pt from '@/i18n/pt.json'
+import { formatDuration, formatUsd } from '@/data/format'
 import { useLocale } from '@/composables/useLocale'
+import { EVIDENCE } from '@/config/evidence'
+import { sandboxFile } from '@/data/types'
 
 describe('SecurityPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
-  it('describes risk levels R0 to R3 in order', () => {
-    const wrapper = mount(SecurityPage)
-    const levels = wrapper.findAll('[data-testid="risk-level"]').map((item) => item.text())
-    expect(levels).toEqual(['R0', 'R1', 'R2', 'R3'])
+  it('opens with the page band', () => {
+    expect(mount(SecurityPage).find('.band h1').text()).toBe(en.security.title)
   })
 
-  it('states the spending limits and the timeout', () => {
+  it('leaves the risk scale to the how it works page', () => {
+    expect(mount(SecurityPage).find('[data-testid="risk-level"]').exists()).toBe(false)
+  })
+
+  it('shows the box limits as large values', () => {
+    const values = mount(SecurityPage)
+      .findAll('[data-testid="box-limit"] strong')
+      .map((node) => node.text())
+    expect(values).toEqual([
+      formatUsd(1, 'en'),
+      formatUsd(1, 'en'),
+      formatDuration(15 * 60_000, 'en'),
+      '0',
+    ])
+  })
+
+  it('links each box limit to the file that enforces it', () => {
+    const links = mount(SecurityPage).findAll('[data-testid="box-limit"] a')
+    expect(links.map((a) => a.attributes('href'))).toEqual([
+      sandboxFile(EVIDENCE.workflow),
+      sandboxFile(EVIDENCE.workflow),
+      sandboxFile(EVIDENCE.agent),
+      sandboxFile(EVIDENCE.agent),
+    ])
+    for (const link of links) expect(link.attributes('rel')).toBe('noopener')
+  })
+
+  it('says the owner starts each paid run by hand', () => {
+    expect(en.security.ownerOnly).toContain('by hand')
+    expect(pt.security.ownerOnly).toContain('à mão')
+  })
+
+  it('lists the known limits from the sandbox README', () => {
+    const limits = mount(SecurityPage)
+      .findAll('[data-testid="known-limit"]')
+      .map((node) => node.text())
+    for (const part of [
+      'success rate',
+      'checks job runs agent code',
+      'malicious instructions',
+      'Not built yet',
+      'One agent and one model',
+    ]) {
+      expect(limits.some((limit) => limit.includes(part))).toBe(true)
+    }
+  })
+
+  it('states the current spending limits', () => {
     const text = mount(SecurityPage).text()
-    expect(text).toContain('USD 3')
-    expect(text).toContain('4.50')
-    expect(text).toContain('15 minute')
+    expect(text).toContain('USD 1 per run')
+    expect(en.security.spending.proxy).toContain('USD 1 per run')
+    expect(text).not.toContain('1.50')
     expect(text).toContain('monthly')
+    expect(text).not.toContain('USD 3')
   })
 
   it('lists at least four known limits', () => {
-    const limits = mount(SecurityPage).findAll('[data-testid="known-limit"]')
-    expect(limits.length).toBeGreaterThanOrEqual(4)
+    expect(
+      mount(SecurityPage).findAll('[data-testid="known-limit"]').length,
+    ).toBeGreaterThanOrEqual(4)
   })
 
-  it('states that only the repository owner can start the agent', () => {
+  it('says a paid run needs a person to approve that exact ticket once', () => {
     const text = mount(SecurityPage).text()
     expect(text).toContain(en.security.ownerOnly)
-    expect(en.security.ownerOnly).toMatch(/only the repository owner can start the agent/i)
+    expect(en.security.ownerOnly).toMatch(/Ready for AI/)
+    expect(en.security.ownerOnly).toMatch(/once/)
+    expect(en.security.ownerOnly).not.toMatch(/ai-pilot/)
   })
 
   it('renders Portuguese copy in pt', async () => {
@@ -40,7 +92,7 @@ describe('SecurityPage', () => {
     const text = wrapper.text()
     expect(text).toContain(pt.security.title)
     expect(text).toContain(pt.security.spending.proxy)
-    expect(text).toContain('USD 4,50')
+    expect(text).not.toContain('1,50')
     expect(text).not.toContain(en.security.ownerOnly)
   })
 })

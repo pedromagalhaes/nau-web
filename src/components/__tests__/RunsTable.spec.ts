@@ -30,6 +30,17 @@ describe('RunsTable', () => {
     expect(wrapper.findAll('tbody tr')).toHaveLength(data.runs.length)
   })
 
+  it('tags demo rows as examples and leaves real rows untagged', async () => {
+    const wrapper = await mountTable()
+    const rows = wrapper.findAll('tbody tr')
+    const tags = rows.map((row) => row.find('[data-testid="example-tag"]'))
+    expect(tags.map((tag) => tag.exists())).toEqual(data.runs.map((run) => Boolean(run.demo)))
+    expect(tags.filter((tag) => tag.exists()).map((tag) => tag.text())).toEqual(
+      data.runs.filter((run) => run.demo).map(() => en.common.example),
+    )
+    expect(wrapper.findAll('a').every((a) => !a.attributes('href')?.startsWith('http'))).toBe(true)
+  })
+
   it('formats each row with its values', async () => {
     const wrapper = await mountTable()
     const first = wrapper.findAll('tbody tr')[0]
@@ -70,5 +81,14 @@ describe('RunsTable', () => {
     expect(dateHeader?.attributes('aria-sort')).toBe('descending')
     expect(costHeader?.attributes('aria-sort')).toBe('none')
     expect(dateHeader?.find('button').exists()).toBe(true)
+  })
+
+  it('labels each cell with its column for the narrow layout', async () => {
+    const wrapper = await mountTable()
+    const labels = wrapper
+      .findAll('tbody tr')[0]
+      ?.findAll('td')
+      .map((td) => td.attributes('data-label'))
+    expect(labels).toEqual(Object.values(en.runs.columns))
   })
 })

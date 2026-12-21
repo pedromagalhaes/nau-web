@@ -5,9 +5,9 @@
   "nav": {
     "label": "Principal",
     "home": "Início",
-    "pipeline": "Pipeline",
+    "pipeline": "Como funciona",
     "runs": "Execuções",
-    "packages": "Pacotes",
+    "team": "Na sua equipa",
     "security": "Segurança"
   },
   "language": {
@@ -27,76 +27,146 @@
   },
   "common": {
     "notRecorded": "-",
+    "example": "exemplo",
     "capturedAt": "Dados recolhidos a {date}"
   },
   "home": {
     "title": "AI Delivery Sandbox",
-    "pitch": "Entrega assistida por IA: entra um ticket, sai um pull request revisto",
-    "intro": "O valor não está em a IA escrever código. Está num controlo de risco determinístico, em tarefas isoladas e na revisão humana, que tornam as suas alterações seguras de aceitar.",
-    "seeRuns": "Ver as execuções",
-    "viewOnGitHub": "Ver no GitHub",
-    "stats": {
-      "tickets": "Tickets tratados",
-      "averageCost": "Custo médio por execução",
-      "merged": "Pull requests integrados"
-    },
-    "statsNote": "Contabilizado apenas no modelo de produção; as execuções de teste estão listadas na página de execuções.",
-    "noProductionRuns": "Ainda não há execuções registadas no modelo de produção.",
-    "latestRun": "Última execução",
-    "outcomes": {
-      "pr": "Pull request",
-      "pr_draft": "Pull request em rascunho",
-      "needs_info": "Precisa de informação",
-      "out_of_scope": "Fora do âmbito",
-      "blocked": "Bloqueado",
-      "failed": "Falhou"
-    }
+    "pitch": "Entrega assistida por IA: entra um ticket, sai um pull request revisto"
   },
   "pipeline": {
-    "title": "Pipeline",
-    "intro": "Cinco tarefas correm por ordem. O código do agente nunca corre numa tarefa que tenha credenciais, e cada decisão é tomada numa tarefa onde não correu código do agente. Só a tarefa de publicação tem o token da GitHub App.",
-    "diagramLabel": "As cinco tarefas do pipeline, por ordem",
+    "title": "Como funciona",
+    "kicker": "Passo a passo",
+    "intro": "A versão longa da página inicial: o que cada passo faz, o que pode fazer e o que nunca recebe.",
+    "diagramLabel": "Os seis passos, por ordem",
     "labels": {
       "does": "O que faz",
       "may": "O que pode fazer",
       "never": "O que nunca recebe"
     },
+    "steps": {
+      "jira": {
+        "name": "Ticket no Jira",
+        "does": "Alguém descreve uma alteração em palavras simples, num formulário de cinco campos, e escolhe um repositório.",
+        "may": "Usar o board que a equipa já tem.",
+        "never": "Acesso ao código, a tokens ou ao pipeline."
+      },
+      "approval": {
+        "name": "Aprovação",
+        "does": "Uma pessoa move o ticket para Ready for AI. Depois, o dono inicia à mão essa transição aprovada, uma única vez, como execução paga. O arranque manual é uma salvaguarda deliberada.",
+        "may": "Iniciar uma execução paga, uma vez.",
+        "never": "Uma segunda execução com a mesma aprovação: fica reclamada no primeiro uso."
+      },
+      "box": {
+        "name": "A caixa",
+        "does": "O Claude Code faz a alteração num contentor selado e escreve um patch e um ficheiro de resultado.",
+        "may": "Editar a sua cópia do repositório alvo, dentro de USD 1 e 15 minutos.",
+        "never": "Um token do GitHub, a chave do modelo ou a internet. O contentor só chega a um proxy, e a chave do modelo fica nesse proxy."
+      },
+      "shield": {
+        "name": "O escudo",
+        "does": "Código simples, sem IA, classifica a alteração de R0 a R3. Depois correm as verificações do próprio repositório, num job à parte.",
+        "may": "Ler o patch e correr os testes do repositório sem credenciais.",
+        "never": "Acesso de escrita, tokens ou a chave do modelo."
+      },
+      "pr": {
+        "name": "Pull request",
+        "does": "Abre um PR no repositório alvo para R0 e R1, ou um rascunho para R2, e regista a execução.",
+        "may": "Criar um ramo novo e abrir um PR com a GitHub App.",
+        "never": "Código do agente, nem permissão para aprovar ou fazer merge."
+      },
+      "review": {
+        "name": "Revisão",
+        "does": "Uma pessoa lê, aprova e faz merge. O site é publicado e o produto muda.",
+        "may": "Alterar, rejeitar ou integrar o PR.",
+        "never": "Um atalho: a proteção do ramo exige verificações e uma revisão."
+      }
+    },
+    "reposTitle": "Três repositórios, um pipeline",
+    "reposIntro": "Cada pedido vai para um repositório, com as regras e os testes desse repositório. O site usa as duas bibliotecas.",
+    "repos": {
+      "ui": "Componentes, tokens de tema e CSS partilhado",
+      "core": "Lógica sem interface e modelos partilhados",
+      "web": "Este site, construído com as duas bibliotecas"
+    },
+    "reposNotYet": "Uma alteração numa biblioteca a chegar ao site ainda não foi testada com um ticket real.",
+    "packagesLink": "As bibliotecas partilhadas",
+    "risk": {
+      "title": "A escala de risco",
+      "intro": "Código simples classifica cada patch antes de qualquer publicação. Quanto maior o risco, menos o pipeline faz sozinho.",
+      "levels": {
+        "R0": {
+          "what": "Apenas texto ou cores",
+          "outcome": "PR"
+        },
+        "R1": {
+          "what": "Código numa área que o repositório permite",
+          "outcome": "PR"
+        },
+        "R2": {
+          "what": "Mais de 5 ficheiros ou 150 linhas, ou testes enfraquecidos",
+          "outcome": "PR em rascunho"
+        },
+        "R3": {
+          "what": "Um caminho proibido, ou qualquer caminho fora dos caminhos permitidos do repositório",
+          "outcome": "bloqueado"
+        }
+      }
+    },
+    "evidence": {
+      "title": "Leia o código",
+      "intro": "Cada afirmação desta página vem destes ficheiros no repositório do sandbox.",
+      "items": {
+        "workflow": "O workflow de entrega e os seus jobs",
+        "policy": "Regras de risco e caminhos proibidos",
+        "targets": "Caminhos permitidos por repositório",
+        "gate": "O gate que classifica cada patch",
+        "agent": "Como o agente selado é iniciado"
+      }
+    },
+    "jobsTitle": "Os jobs de entrega, em detalhe",
+    "jobsColumns": {
+      "job": "Job",
+      "runsCode": "Corre código do agente",
+      "credentials": "Credenciais",
+      "does": "O que faz"
+    },
     "jobs": {
-      "intake": {
-        "name": "Intake",
-        "does": "Congela o ticket tal como estava quando a etiqueta ai-pilot foi adicionada, com os seus comentários e capturas de ecrã.",
-        "may": "Ler o repositório e comentar a issue.",
-        "never": "A chave do modelo ou o token da GitHub App. Não corre código do agente aqui."
+      "access": {
+        "name": "Acesso",
+        "runsCode": "Não",
+        "credentials": "Token temporário da GitHub App",
+        "does": "Verifica a instalação da App, a revisão principal do alvo e a aprovação de uso único."
       },
       "agent": {
-        "name": "Agent",
-        "does": "Executa o Claude Code sobre o ticket congelado, num contentor, e escreve um patch e um ficheiro de resultado.",
-        "may": "Editar ficheiros na sua cópia do repositório, dentro do limite de 15 minutos e do orçamento de USD 3.",
-        "never": "Um token do GitHub: o checkout não guarda credenciais. O contentor só alcança o proxy do modelo, e a chave do modelo fica nesse proxy."
+        "name": "Agente",
+        "runsCode": "Sim",
+        "credentials": "Nenhuma",
+        "does": "Corre o Claude Code num contentor numa rede interna. Resultado: um patch e um ficheiro de resultado."
       },
       "gate": {
         "name": "Gate",
-        "does": "Aplica o patch a um checkout limpo e atribui um nível de risco, de R0 a R3, com código simples e um ficheiro de política. Não há IA envolvida.",
-        "may": "Ler o repositório e o patch. Aplica o patch, mas não executa nada dele.",
-        "never": "Acesso de escrita, qualquer token ou a chave do modelo."
+        "runsCode": "Não",
+        "credentials": "Só leitura",
+        "does": "Aplica o patch a uma cópia limpa e atribui o nível de risco com a política partilhada e o perfil do alvo."
       },
       "checks": {
-        "name": "Checks",
-        "does": "Executa lint, formatação, verificação de tipos, testes unitários, build e testes de ponta a ponta sobre a alteração, apenas para R0 a R2.",
-        "may": "Executar o código do agente num checkout sem credenciais.",
-        "never": "Qualquer segredo ou acesso de escrita."
+        "name": "Verificações",
+        "runsCode": "Sim",
+        "credentials": "Nenhuma",
+        "does": "Corre as verificações do próprio repositório sobre a alteração."
       },
       "publish": {
-        "name": "Publish",
-        "does": "Faz commit da alteração, abre ou atualiza o pull request, comenta e etiqueta a issue, e regista a execução.",
-        "may": "Escrever no repositório, nos pull requests e nas issues com o token da GitHub App. Só corre se o intake tiver terminado com sucesso.",
-        "never": "Código do agente: nunca corre aqui."
+        "name": "Publicação",
+        "runsCode": "Não",
+        "credentials": "GitHub App",
+        "does": "Volta a verificar a aprovação, cria um ramo novo, abre o PR e regista a execução."
       }
     }
   },
   "runs": {
     "title": "Execuções",
-    "intro": "Todas as execuções registadas, da mais recente para a mais antiga. Os números de destaque da página inicial contam apenas o modelo de produção.",
+    "intro": "Todas as execuções registadas, da mais recente para a mais antiga, com os números reais no topo.",
     "caption": "Execuções registadas",
     "empty": "Nenhuma execução corresponde a estes filtros.",
     "clearFilters": "Limpar filtros",
@@ -123,7 +193,16 @@
       "out_of_scope": "Fora do âmbito",
       "blocked": "Bloqueado",
       "failed": "Falhou"
-    }
+    },
+    "stats": {
+      "tickets": "Tickets tratados",
+      "averageCost": "Custo médio por execução",
+      "merged": "Pull requests integrados"
+    },
+    "statsNote": "Contabilizado apenas nas execuções reais; os exemplos estão assinalados na tabela abaixo.",
+    "noRealRuns": "Ainda não há execuções reais registadas.",
+    "models": "Modelo: {models}",
+    "latestRun": "Última execução"
   },
   "run": {
     "title": "Execução",
@@ -131,7 +210,10 @@
     "notFound": "Não há nenhuma execução com este identificador.",
     "issue": "Ticket",
     "target": "Repositório de destino",
-    "sources": { "jira": "Jira", "github-issue": "GitHub" },
+    "sources": {
+      "jira": "Jira",
+      "github-issue": "GitHub"
+    },
     "pullRequest": "Pull request",
     "noPr": "Esta execução não abriu nenhum pull request.",
     "prState": {
@@ -164,42 +246,148 @@
     "descriptions": {
       "core": "Modelos, serviços, utilitários e dados de exemplo partilhados.",
       "ui": "Componentes e temas do sistema de design."
-    }
+    },
+    "previewButton": "Um botão real",
+    "preview": "Pré-visualização"
   },
   "security": {
     "title": "Segurança",
     "intro": "O pipeline trata o agente como não fiável. O resultado é verificado por código e por uma pessoa antes de chegar ao ramo principal.",
-    "risksTitle": "Níveis de risco",
-    "risks": {
-      "R0": "Apenas texto ou tokens de design. Correm todas as verificações, e uma pessoa revê o pull request antes de ser integrado.",
-      "R1": "Uma alteração pequena em código permitido, como a correção de um erro com teste de regressão. Correm todas as verificações e um programador revê-a.",
-      "R2": "Uma alteração maior ou mais arriscada: mais de 5 ficheiros ou 150 linhas, ou testes removidos ou ignorados. Um programador faz a triagem antes da revisão.",
-      "R3": "Proibido: workflows, configuração, política, dependências, novos scripts externos ou chamadas de rede, ligações simbólicas. Bloqueado sem exceção, sem pull request."
-    },
     "spendingTitle": "Limites de custo e de tempo",
     "spending": {
-      "cli": "USD 3 por execução no CLI do agente, que para sozinho ao atingir esse orçamento.",
-      "proxy": "USD 4,50 por execução no proxy do modelo, contados a partir do uso real de tokens, pedido a pedido.",
+      "cli": "USD 1 por execução no CLI do agente, que para sozinho ao atingir esse orçamento.",
+      "proxy": "USD 1 por execução no proxy do modelo, contados a partir do uso real de tokens, pedido a pedido.",
       "timeout": "Um limite de 15 minutos para cada execução do agente.",
       "monthly": "Um limite mensal na conta da API."
     },
     "reviewTitle": "Revisão humana",
     "review": "Cada pull request precisa de aprovação humana antes de ser integrado. O agente não pode aprovar nem integrar, e a proteção do ramo exige as verificações e uma revisão.",
     "startTitle": "Quem pode iniciar o agente",
-    "ownerOnly": "Só o proprietário do repositório pode iniciar o agente. Adicionar a etiqueta ai-pilot inicia uma execução, e só quem tem acesso de triagem pode adicionar etiquetas: hoje, apenas o proprietário. O próprio site nunca cria tickets.",
+    "ownerOnly": "Uma execução paga só começa quando uma pessoa autorizada move o ticket para Ready for AI e o proprietário inicia depois à mão essa transição aprovada. Cada aprovação só serve uma vez. O próprio site nunca cria tickets.",
     "limitsTitle": "Limitações conhecidas",
     "limits": [
-      "Quatro tickets reais não são uma taxa de sucesso. O catálogo de 40 tickets ainda não foi executado na totalidade.",
-      "O alvo é um site estático pequeno. As bases de código reais têm mais contexto, testes mais lentos e alterações menos tolerantes.",
-      "A tarefa de verificações executa código do agente, que poderia alterar os passos seguintes dessa tarefa. As verificações a verde não são prova por si só.",
-      "A injeção de instruções (prompt injection) é contida, não resolvida. O contentor, o gate e a revisão humana travam um ticket malicioso, não o juízo do agente.",
-      "Um ticket fica congelado quando recebe a etiqueta, mas uma edição feita pouco antes de a etiqueta ser aplicada não é detetada.",
+      "Um ticket é pouco para estimar uma taxa de sucesso.",
+      "Os alvos são um site estático pequeno e duas bibliotecas pequenas. As bases de código reais têm mais contexto, testes mais lentos e alterações menos tolerantes.",
+      "A tarefa de verificações executa código do agente, que poderia alterar os passos seguintes dessa tarefa. O gate e as verificações obrigatórias do PR limitam o dano, mas as verificações a verde não são prova por si só.",
+      "O texto de um ticket pode conter instruções maliciosas. O isolamento, as regras e a revisão humana reduzem este risco; não o eliminam.",
+      "Ainda por construir: descoberta do alvo para Not sure, atualização do estado no Jira, um link de pré-visualização por PR e capturas de antes e depois.",
       "Um agente e um modelo. Ainda não há comparação com outros agentes ou modelos."
-    ]
+    ],
+    "boxTitle": "A caixa",
+    "boxIntro": "Cada execução do agente tem limites de dinheiro, tempo e acesso.",
+    "boxLimits": {
+      "budget": "orçamento do agente por execução",
+      "cap": "limite rígido por execução no proxy do modelo",
+      "time": "por execução do agente",
+      "internet": "acesso à internet, tokens ou passwords"
+    },
+    "codeLink": "Ver o código"
+  },
+  "team": {
+    "title": "Na sua equipa",
+    "intro": "O que seria preciso para usar este conceito na sua equipa. É uma demonstração a funcionar, com limitações conhecidas, não um produto para instalar.",
+    "needs": {
+      "title": "O que precisa",
+      "items": [
+        "Jira Cloud com um projeto e os cinco campos do formulário.",
+        "Repositórios no GitHub com testes e proteção de ramos.",
+        "Uma GitHub App que abre pull requests.",
+        "Uma chave da API do modelo, guardada apenas pelo proxy."
+      ]
+    },
+    "member": {
+      "title": "O que faz uma pessoa da equipa",
+      "text": "Preenche cinco campos: título, descrição, tipo de pedido, critérios de aceitação e repositório. Depois, uma pessoa move o ticket para Ready for AI e o dono inicia à mão a execução paga. Os dois passos são deliberados."
+    },
+    "human": {
+      "title": "O que fica sempre com uma pessoa",
+      "items": ["Aprovar o ticket e iniciar a execução.", "Rever o pull request.", "Fazer o merge."]
+    },
+    "cost": {
+      "title": "Quanto custa",
+      "average": "custo médio do modelo por execução real",
+      "cap": "orçamento por execução",
+      "runner": "Os minutos dos runners do GitHub Actions são à parte."
+    },
+    "notYet": {
+      "title": "O que ainda não faz",
+      "text": "Um agente e um modelo. Sem descoberta do alvo, atualização do estado no Jira, pré-visualização de pull requests ou capturas de ecrã.",
+      "link": "Ver as limitações conhecidas"
+    },
+    "contact": "Fale comigo no LinkedIn"
   },
   "notFound": {
     "title": "Página não encontrada",
     "text": "Não há nada neste endereço.",
     "back": "Voltar ao início"
+  },
+  "landing": {
+    "common": {
+      "seeRealPr": "Ver o PR real"
+    },
+    "sections": {
+      "hero": "Início",
+      "proofs": "Provas",
+      "example": "Exemplo",
+      "team": "Na sua equipa",
+      "closing": "Veja por si"
+    },
+    "hero": {
+      "kicker": "Um agente de IA contido para código real",
+      "title": "Um agente de IA que altera código real dentro de uma caixa selada",
+      "lead": "Qualquer pessoa da equipa abre um ticket no Jira. Depois de uma pessoa o aprovar, o agente trabalha sem internet, sem chaves e com um orçamento fixo. Regras fixas, os testes do repositório e uma pessoa decidem o que segue.",
+      "howItWorks": "Como funciona",
+      "boxLabel": "Os limites de cada execução",
+      "agent": "Agente de IA",
+      "barriers": {
+        "internet": "sem internet",
+        "secrets": "sem tokens nem passwords",
+        "budget": "{usd} por execução",
+        "time": "{time} no máximo"
+      }
+    },
+    "proofs": {
+      "title": "Três afirmações, cada uma com a sua prova",
+      "sealed": {
+        "title": "Selado",
+        "text": "O agente corre num contentor sem acesso à internet e sem credenciais. O orçamento é de {budget}, garantido duas vezes: pelo próprio agente e por um proxy que guarda a chave do modelo.",
+        "link": "Ver os limites"
+      },
+      "verified": {
+        "title": "Verificado",
+        "text": "Nenhuma IA decide se uma alteração passa. Regras fixas classificam o risco de R0 a R3, as verificações do próprio repositório correm num job separado e uma pessoa revê cada pull request.",
+        "link": "Ver como funciona"
+      },
+      "real": {
+        "title": "Real",
+        "text": "Cada execução em que o agente termina fica registada, com o custo, as verificações e o pull request, se houver.",
+        "evidence": "O {key} custou {cost}.",
+        "link": "Ver as execuções"
+      }
+    },
+    "example": {
+      "title": "Um pedido, do início ao fim",
+      "steps": {
+        "ticket": "Ticket",
+        "approval": "Aprovação",
+        "sealed": "Execução selada",
+        "risk": "Risco",
+        "checks": "Verificações",
+        "pr": "Pull request"
+      },
+      "approved": "por uma pessoa",
+      "link": "Ver esta execução"
+    },
+    "team": {
+      "title": "Na sua equipa",
+      "text": "Precisa de Jira, GitHub, um repositório com testes e uma pessoa para rever. Um pedido típico custa cêntimos.",
+      "link": "O que seria preciso"
+    },
+    "closing": {
+      "title": "Veja por si",
+      "code": "Ver o código",
+      "linkedin": "Fale comigo no LinkedIn",
+      "honesty": "Os pedidos são fictícios. O código, os testes, os PRs e os custos são reais."
+    }
   }
 }

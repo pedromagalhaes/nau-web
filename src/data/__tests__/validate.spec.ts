@@ -3,41 +3,67 @@ import fixture from '../fixture.json'
 import { validateSiteData } from '../validate'
 import { RUN_OUTCOMES } from '../types'
 
+// The fixture holds labelled demo runs, which only the preview build allows.
+const validate = (value: unknown) => validateSiteData(value, { allowDemo: true })
+
 const clone = () =>
   structuredClone(fixture) as Record<string, unknown> & { runs: Record<string, unknown>[] }
 
 describe('validateSiteData', () => {
   it('accepts the fixture', () => {
-    expect(validateSiteData(fixture)).toEqual(fixture)
+    expect(validate(fixture)).toEqual(fixture)
   })
 
   it('names the missing field', () => {
     const data = clone()
     delete data.runs[0]!.model
-    expect(() => validateSiteData(data)).toThrow('runs[0].model')
+    expect(() => validate(data)).toThrow('runs[0].model')
   })
 
   it('rejects a cost that is not a number', () => {
     const data = clone()
     data.runs[1]!.costUsd = '0.18'
-    expect(() => validateSiteData(data)).toThrow('runs[1].costUsd')
+    expect(() => validate(data)).toThrow('runs[1].costUsd')
   })
 
   it('accepts a missing cost recorded as null', () => {
     const data = clone()
     data.runs[1]!.costUsd = null
-    expect(() => validateSiteData(data)).not.toThrow()
+    expect(() => validate(data)).not.toThrow()
+  })
+
+  it('rejects demo runs unless allowed', () => {
+    expect(() => validateSiteData(clone())).toThrow(/demo/)
+    const data = validateSiteData(clone(), { allowDemo: true })
+    expect(data.runs.some((r) => r.demo)).toBe(true)
+  })
+
+  it('allows null links only on demo runs', () => {
+    const real = clone()
+    real.runs.find((r) => !r.demo)!.runUrl = null
+    expect(() => validateSiteData(real, { allowDemo: true })).toThrow(/runUrl/)
+    const demo = clone()
+    const run = demo.runs.find((r) => r.demo && r.pr) as { runUrl: unknown; pr: { url: unknown } }
+    run.runUrl = null
+    run.pr.url = null
+    expect(() => validateSiteData(demo, { allowDemo: true })).not.toThrow()
+  })
+
+  it('rejects a demo flag that is not true', () => {
+    const data = clone()
+    data.runs[0]!.demo = false
+    expect(() => validateSiteData(data, { allowDemo: true })).toThrow('runs[0].demo')
   })
 
   it('rejects an unknown outcome', () => {
     const data = clone()
     data.runs[0]!.outcome = 'merged'
-    expect(() => validateSiteData(data)).toThrow('runs[0].outcome')
+    expect(() => validate(data)).toThrow('runs[0].outcome')
   })
 })
 
 describe('fixture', () => {
-  const data = validateSiteData(fixture)
+  const data = validate(fixture)
 
   it('covers every outcome and both models', () => {
     expect(new Set(data.runs.map((r) => r.outcome))).toEqual(new Set(RUN_OUTCOMES))
@@ -71,36 +97,37 @@ describe('fixture', () => {
 
   it('normalizes historical snapshots and rejects mismatched repositories', () => {
     const input = clone()
-    const first = input.runs[0]!
+    const index = fixture.runs.findIndex((run) => run.issue.source === 'github-issue')
+    const first = input.runs[index]!
     delete first.targetRepo
     delete (first.issue as Record<string, unknown>).source
-    expect(validateSiteData(input).runs[0]).toEqual(fixture.runs[0])
+    expect(validate(input).runs[index]).toEqual(fixture.runs[index])
     const mismatch = clone()
     mismatch.runs[0]!.targetRepo = 'nau-lib-ui'
-    expect(() => validateSiteData(mismatch)).toThrow('.pr.url')
+    expect(() => validate(mismatch)).toThrow('.pr.url')
     const invalid = clone()
     invalid.runs[0]!.runUrl = 'https://github.com/pedromagalhaes/nau-web/actions/runs/123'
-    expect(() => validateSiteData(invalid)).toThrow('.runUrl')
+    expect(() => validate(invalid)).toThrow('.runUrl')
   })
 
   it('rejects a date that does not parse', () => {
     const data = clone()
     data.runs[2]!.createdAt = '2026-13-45'
-    expect(() => validateSiteData(data)).toThrow('runs[2].createdAt')
+    expect(() => validate(data)).toThrow('runs[2].createdAt')
   })
 
   it('rejects a capture time that does not parse', () => {
     const data = clone()
     data.capturedAt = ''
-    expect(() => validateSiteData(data)).toThrow('root.capturedAt')
+    expect(() => validate(data)).toThrow('root.capturedAt')
   })
 
   it('rejects links outside the sandbox repo', () => {
     const data = clone()
     data.runs[0]!.runUrl = 'https://other.example/actions/runs/1'
-    expect(() => validateSiteData(data)).toThrow('runs[0].runUrl')
+    expect(() => validate(data)).toThrow('runs[0].runUrl')
     const pr = clone()
     ;(pr.runs.find((r) => r.pr) as { pr: { url: string } }).pr.url = 'javascript:x//pull/1'
-    expect(() => validateSiteData(pr)).toThrow('.pr.url')
+    expect(() => validate(pr)).toThrow('.pr.url')
   })
 })

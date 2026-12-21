@@ -1,11 +1,19 @@
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/#/pipeline', '/#/runs', '/#/runs/9008-1', '/#/packages', '/#/security']
+const routes = [
+  '/',
+  '/#/pipeline',
+  '/#/runs',
+  '/#/runs/9008-1',
+  '/#/packages',
+  '/#/security',
+  '/#/in-your-team',
+]
 
 for (const route of routes) {
   test(`${route} renders inside the layout`, async ({ page }) => {
     await page.goto(route)
-    await expect(page.getByRole('navigation')).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
     await expect(page.getByTestId('nav-link')).toHaveCount(5)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })

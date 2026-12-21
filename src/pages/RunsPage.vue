@@ -1,15 +1,43 @@
 <script setup lang="ts">
 import { computed, toRef } from 'vue'
-import PageTitle from '@/components/PageTitle.vue'
+import PageBand from '@/components/PageBand.vue'
 import CapturedAt from '@/components/CapturedAt.vue'
+import RunSummary from '@/components/RunSummary.vue'
+import StatCard from '@/components/StatCard.vue'
 import RunFilters from '@/components/RunFilters.vue'
 import RunsTable from '@/components/RunsTable.vue'
 import { useLocale } from '@/composables/useLocale'
 import { useRunFilters, type RunSortKey } from '@/composables/useRunFilters'
 import { useSiteData } from '@/composables/useSiteData'
+import { formatShare, formatUsd } from '@/data/format'
+import { headlineStats, realModels, realRuns } from '@/data/stats'
 
 const data = useSiteData()
-const { t } = useLocale()
+const { locale, t } = useLocale()
+
+const headline = computed(() => headlineStats(data.runs))
+const real = computed(() => realRuns(data.runs))
+const hasRealRuns = computed(() => real.value.length > 0)
+const modelsLine = computed(() =>
+  t.value.runs.models.replace('{models}', realModels(data.runs).join(', ')),
+)
+const latestRun = computed(() =>
+  real.value.reduce<(typeof data.runs)[number] | undefined>(
+    (latest, run) => (!latest || run.createdAt > latest.createdAt ? run : latest),
+    undefined,
+  ),
+)
+const stats = computed(() => [
+  { label: t.value.runs.stats.tickets, value: String(headline.value.tickets ?? '-') },
+  {
+    label: t.value.runs.stats.averageCost,
+    value: formatUsd(headline.value.averageCostUsd, locale.value),
+  },
+  {
+    label: t.value.runs.stats.merged,
+    value: formatShare(headline.value.mergedShare, locale.value),
+  },
+])
 
 const { outcome, risk, model, sort, direction, visible, models, reset } = useRunFilters(
   toRef(data, 'runs'),
@@ -31,8 +59,21 @@ function onSort(key: RunSortKey) {
 
 <template>
   <section class="page">
-    <PageTitle :title="t.runs.title" />
-    <p class="runs__intro">{{ t.runs.intro }}</p>
+    <PageBand :title="t.runs.title" :intro="t.runs.intro">
+      <div class="runs__stats">
+        <StatCard v-for="stat in stats" :key="stat.label" :label="stat.label" :value="stat.value" />
+      </div>
+      <template v-if="hasRealRuns">
+        <p class="runs__note" data-testid="models">{{ modelsLine }}</p>
+        <p class="runs__note">{{ t.runs.statsNote }}</p>
+      </template>
+      <p v-else class="runs__note" data-testid="no-real-runs">{{ t.runs.noRealRuns }}</p>
+    </PageBand>
+
+    <section v-if="latestRun" class="runs__latest" data-testid="latest-run">
+      <h2 class="runs__heading">{{ t.runs.latestRun }}</h2>
+      <RunSummary :run="latestRun" />
+    </section>
 
     <RunFilters
       v-model:outcome="outcome"
@@ -51,10 +92,27 @@ function onSort(key: RunSortKey) {
 </template>
 
 <style scoped>
-.runs__intro {
-  max-width: 60ch;
-  margin: var(--space-3) 0 var(--space-6);
+.runs__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.runs__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+
+.runs__latest {
+  margin-bottom: var(--space-12);
+}
+
+.runs__heading {
+  margin: 0 0 var(--space-4);
+  font: 600 var(--text-lg) var(--font-sans);
+  color: var(--color-text);
 }
 
 .runs__empty {

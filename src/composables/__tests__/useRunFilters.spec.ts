@@ -15,7 +15,7 @@ describe('useRunFilters', () => {
     expect(direction.value).toBe('desc')
     expect([outcome.value, risk.value, model.value]).toEqual(['all', 'all', 'all'])
     expect(visible.value.map((run) => run.id)).toEqual(data.runs.map((run) => run.id))
-    expect(visible.value[0]?.id).toBe('9008-1')
+    expect(visible.value[0]?.id).toBe('50839273707-1')
   })
 
   it('keeps only failed runs for the failed outcome', () => {
@@ -39,7 +39,7 @@ describe('useRunFilters', () => {
   it('filters by model', () => {
     const { model, visible } = load()
     model.value = 'claude-haiku-5-5'
-    expect(visible.value.map((run) => run.id)).toEqual(['9006-1'])
+    expect(visible.value.map((run) => run.id)).toEqual(['50839273707-1', '9006-1'])
   })
 
   it('sorts by cost ascending with null costs last', () => {
@@ -47,7 +47,7 @@ describe('useRunFilters', () => {
     sort.value = 'cost'
     direction.value = 'asc'
     const ids = visible.value.map((run) => run.id)
-    expect(ids[0]).toBe('9006-1')
+    expect(ids[0]).toBe('50839273707-1')
     expect(ids.slice(-2).sort()).toEqual(['9001-1', '9005-2'])
   })
 

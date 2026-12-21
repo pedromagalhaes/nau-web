@@ -25,6 +25,7 @@ export function formatDuration(ms: number | null, locale: Locale): string {
   if (totalSeconds < 60) return unit(totalSeconds, 'second')
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = totalSeconds % 60
+  if (seconds === 0) return unit(minutes, 'minute')
   return `${unit(minutes, 'minute')} ${unit(seconds, 'second')}`
 }
 

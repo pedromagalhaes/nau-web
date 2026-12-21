@@ -51,10 +51,10 @@ function object(value: unknown, path: string): Record<string, unknown> {
 }
 
 // Checks the snapshot at build time, so a bad capture fails the deploy instead of the page.
-export function validateSiteData(value: unknown): SiteData {
+// Demo runs are allowed only in the preview build; a snapshot must hold real runs only.
+export function validateSiteData(value: unknown, options: { allowDemo?: boolean } = {}): SiteData {
   const data = object(value, 'root')
   field(data, 'capturedAt', isDate, 'root')
-  field(data, 'productionModel', isString, 'root')
 
   const runs = list(data.runs, 'runs').map((item, i) => {
     const path = `runs[${i}]`
@@ -66,6 +66,13 @@ export function validateSiteData(value: unknown): SiteData {
       : raw
     field(run, 'targetRepo', oneOf(TARGETS), path)
     field(run, 'id', isString, path)
+    const demo = 'demo' in run
+    if (demo) {
+      if (!options.allowDemo)
+        throw new Error(`Invalid site data at ${path}.demo: demo runs are not allowed`)
+      field(run, 'demo', (v) => v === true, path)
+    }
+    const link = (check: Check): Check => (demo ? orNull(check) : check)
     field(run, 'createdAt', isDate, path)
     const issue = object(run.issue, `${path}.issue`)
     field(issue, 'source', oneOf(['jira', 'github-issue']), `${path}.issue`)
@@ -86,7 +93,7 @@ export function validateSiteData(value: unknown): SiteData {
       field(
         pr,
         'url',
-        (v) => v === `${github(run.targetRepo as Target)}/pull/${pr.number}`,
+        link((v) => v === `${github(run.targetRepo as Target)}/pull/${pr.number}`),
         `${path}.pr`,
       )
       field(pr, 'state', oneOf(['open', 'merged', 'closed']), `${path}.pr`)
@@ -98,7 +105,7 @@ export function validateSiteData(value: unknown): SiteData {
     field(run, 'turns', orNull(isNumber), path)
     field(run, 'costUsd', orNull(isNumber), path)
     field(run, 'durationMs', orNull(isNumber), path)
-    field(run, 'runUrl', isRunUrl, path)
+    field(run, 'runUrl', link(isRunUrl), path)
     list(run.checks, `${path}.checks`).forEach((c, j) => {
       const check = object(c, `${path}.checks[${j}]`)
       field(check, 'name', isString, `${path}.checks[${j}]`)

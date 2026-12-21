@@ -24,6 +24,11 @@ describe('formatDuration', () => {
     expect(text).toContain('18')
   })
 
+  it('drops zero seconds on whole minutes', () => {
+    expect(formatDuration(15 * 60_000, 'en')).toBe('15 mins')
+    expect(formatDuration(15 * 60_000, 'pt')).toBe('15 min')
+  })
+
   it('shows seconds only under 60 s', () => {
     const text = formatDuration(46000, 'en')
     expect(text).toContain('46')

@@ -5,9 +5,9 @@
   "nav": {
     "label": "Main",
     "home": "Home",
-    "pipeline": "Pipeline",
+    "pipeline": "How it works",
     "runs": "Runs",
-    "packages": "Packages",
+    "team": "In your team",
     "security": "Security"
   },
   "language": {
@@ -27,76 +27,146 @@
   },
   "common": {
     "notRecorded": "-",
+    "example": "example",
     "capturedAt": "Data captured {date}"
   },
   "home": {
     "title": "AI Delivery Sandbox",
-    "pitch": "AI-assisted delivery: a ticket goes in, a reviewed pull request comes out",
-    "intro": "The value is not that AI writes code. It is that a deterministic risk gate, isolated jobs and human review make its changes safe to accept.",
-    "seeRuns": "See the runs",
-    "viewOnGitHub": "View on GitHub",
-    "stats": {
-      "tickets": "Tickets handled",
-      "averageCost": "Average cost per run",
-      "merged": "Pull requests merged"
-    },
-    "statsNote": "Counted on the production model only; dry runs are listed on the runs page.",
-    "noProductionRuns": "No runs on the production model are recorded yet.",
-    "latestRun": "Latest run",
-    "outcomes": {
-      "pr": "Pull request",
-      "pr_draft": "Draft pull request",
-      "needs_info": "Needs information",
-      "out_of_scope": "Out of scope",
-      "blocked": "Blocked",
-      "failed": "Failed"
-    }
+    "pitch": "AI-assisted delivery: a ticket goes in, a reviewed pull request comes out"
   },
   "pipeline": {
-    "title": "Pipeline",
-    "intro": "Five jobs run in order. Agent code never runs in a job that holds a credential, and every decision is made in a job where no agent code ran. Only the publish job holds the GitHub App token.",
-    "diagramLabel": "The five pipeline jobs, in order",
+    "title": "How it works",
+    "kicker": "Step by step",
+    "intro": "The long version of the landing: what each step does, what it may do and what it never gets.",
+    "diagramLabel": "The six steps, in order",
     "labels": {
       "does": "What it does",
       "may": "What it may do",
       "never": "What it never gets"
     },
+    "steps": {
+      "jira": {
+        "name": "Jira ticket",
+        "does": "Someone describes a change in plain words in a five-field form and picks a repository.",
+        "may": "Use the board the team already has.",
+        "never": "Access to code, tokens or the pipeline."
+      },
+      "approval": {
+        "name": "Approval",
+        "does": "A person moves the ticket to Ready for AI. The owner then starts that exact approved transition by hand, once, as a paid run. The manual start is a deliberate safeguard.",
+        "may": "Start one paid run, once.",
+        "never": "A second run from the same approval: it is claimed on first use."
+      },
+      "box": {
+        "name": "The box",
+        "does": "Claude Code makes the change in a sealed container and writes a patch and a result file.",
+        "may": "Edit its own copy of the target repository, within USD 1 and 15 minutes.",
+        "never": "A GitHub token, the model key or the internet. The container reaches only a proxy, and the model key stays in that proxy."
+      },
+      "shield": {
+        "name": "The shield",
+        "does": "Plain code, with no AI, grades the change from R0 to R3. Then the target's own checks run in a separate job.",
+        "may": "Read the patch and run the target's tests without credentials.",
+        "never": "Write access, any token or the model key."
+      },
+      "pr": {
+        "name": "Pull request",
+        "does": "Opens a PR in the target repository for R0 and R1, or a draft for R2, and records the run.",
+        "may": "Push a new branch and open a PR with the GitHub App.",
+        "never": "Agent code, approval or merge rights."
+      },
+      "review": {
+        "name": "Review",
+        "does": "A developer reads, approves and merges. The site then deploys and the product changes.",
+        "may": "Change, reject or merge the PR.",
+        "never": "A shortcut: branch protection requires checks and a review."
+      }
+    },
+    "reposTitle": "Three repositories, one pipeline",
+    "reposIntro": "Each request goes to one repository, with that repository's rules and tests. The site uses both libraries.",
+    "repos": {
+      "ui": "Components, theme tokens and shared CSS",
+      "core": "Logic with no interface, and shared models",
+      "web": "This site, built with both libraries"
+    },
+    "reposNotYet": "A library change reaching the site is not yet exercised by a real ticket.",
+    "packagesLink": "The shared libraries",
+    "risk": {
+      "title": "The risk scale",
+      "intro": "Plain code grades every patch before anything is published. The higher the risk, the less the pipeline does on its own.",
+      "levels": {
+        "R0": {
+          "what": "Text or colours only",
+          "outcome": "PR"
+        },
+        "R1": {
+          "what": "Code in an area the repository allows",
+          "outcome": "PR"
+        },
+        "R2": {
+          "what": "More than 5 files or 150 lines, or weakened tests",
+          "outcome": "draft PR"
+        },
+        "R3": {
+          "what": "A forbidden path, or any path outside the repository's allowed paths",
+          "outcome": "blocked"
+        }
+      }
+    },
+    "evidence": {
+      "title": "Read the code",
+      "intro": "Each claim on this page comes from these files in the sandbox repository.",
+      "items": {
+        "workflow": "The delivery workflow and its jobs",
+        "policy": "Risk rules and forbidden paths",
+        "targets": "Allowed paths per repository",
+        "gate": "The gate that grades each patch",
+        "agent": "How the sealed agent is started"
+      }
+    },
+    "jobsTitle": "The delivery jobs, in detail",
+    "jobsColumns": {
+      "job": "Job",
+      "runsCode": "Runs agent code",
+      "credentials": "Credentials",
+      "does": "What it does"
+    },
     "jobs": {
-      "intake": {
-        "name": "Intake",
-        "does": "Freezes the ticket as it was when the ai-pilot label was added, with its comments and screenshots.",
-        "may": "Read the repository and comment on the issue.",
-        "never": "The model key or the GitHub App token. No agent code runs here."
+      "access": {
+        "name": "Access",
+        "runsCode": "No",
+        "credentials": "Short-lived GitHub App token",
+        "does": "Checks the App installation, the target's main revision and the single-use approval."
       },
       "agent": {
         "name": "Agent",
-        "does": "Runs Claude Code on the frozen ticket in a container, and writes out a patch and a result file.",
-        "may": "Edit files in its own copy of the repository, within the 15 minute timeout and the USD 3 budget.",
-        "never": "A GitHub token: the checkout keeps no credentials. The container reaches only the model proxy, and the model key stays in that proxy."
+        "runsCode": "Yes",
+        "credentials": "None",
+        "does": "Runs Claude Code in a container on an internal network. Output: a patch and a result file."
       },
       "gate": {
         "name": "Gate",
-        "does": "Applies the patch to a clean checkout and assigns a risk level, R0 to R3, with plain code and a policy file. No AI is involved.",
-        "may": "Read the repository and the patch. It applies the patch but runs nothing from it.",
-        "never": "Write access, any token or the model key."
+        "runsCode": "No",
+        "credentials": "Read only",
+        "does": "Applies the patch to a clean checkout and assigns the risk level with the shared policy and the target profile."
       },
       "checks": {
         "name": "Checks",
-        "does": "Runs lint, format, type-check, unit tests, build and end-to-end tests on the change, for R0 to R2 only.",
-        "may": "Run the agent's code on a checkout with no credentials.",
-        "never": "Any secret or write access."
+        "runsCode": "Yes",
+        "credentials": "None",
+        "does": "Runs the target's own checks on the change."
       },
       "publish": {
         "name": "Publish",
-        "does": "Commits the change, opens or updates the pull request, comments and labels the issue, and records the run.",
-        "may": "Write to the repository, pull requests and issues with the GitHub App token. It runs only if intake succeeded.",
-        "never": "Agent code: it never runs here."
+        "runsCode": "No",
+        "credentials": "GitHub App",
+        "does": "Rechecks the approval, pushes a new branch, opens the PR and records the run."
       }
     }
   },
   "runs": {
     "title": "Runs",
-    "intro": "Every recorded run, newest first. The headline numbers on the home page count only the production model.",
+    "intro": "Every recorded run, newest first, with the real numbers at the top.",
     "caption": "Recorded runs",
     "empty": "No runs match these filters.",
     "clearFilters": "Clear filters",
@@ -123,7 +193,16 @@
       "out_of_scope": "Out of scope",
       "blocked": "Blocked",
       "failed": "Failed"
-    }
+    },
+    "stats": {
+      "tickets": "Tickets handled",
+      "averageCost": "Average cost per run",
+      "merged": "Pull requests merged"
+    },
+    "statsNote": "Counted on real runs only; examples are marked in the table below.",
+    "noRealRuns": "No real runs are recorded yet.",
+    "models": "Model: {models}",
+    "latestRun": "Latest run"
   },
   "run": {
     "title": "Run",
@@ -131,7 +210,10 @@
     "notFound": "There is no run with this id.",
     "issue": "Ticket",
     "target": "Target repository",
-    "sources": { "jira": "Jira", "github-issue": "GitHub" },
+    "sources": {
+      "jira": "Jira",
+      "github-issue": "GitHub"
+    },
     "pullRequest": "Pull request",
     "noPr": "No pull request was opened for this run.",
     "prState": {
@@ -164,42 +246,152 @@
     "descriptions": {
       "core": "Shared models, services, utilities and fixtures.",
       "ui": "Design system components and themes."
-    }
+    },
+    "previewButton": "A real button",
+    "preview": "Live preview"
   },
   "security": {
     "title": "Security",
     "intro": "The pipeline treats the agent as untrusted. Its output is checked by code and by a person before anything reaches the main branch.",
-    "risksTitle": "Risk levels",
-    "risks": {
-      "R0": "Copy or design tokens only. The full checks run, and a person reviews the pull request before it merges.",
-      "R1": "A small change in allowed code, such as a bug fix with a regression test. The full checks run, and a developer reviews it.",
-      "R2": "A larger or riskier change: more than 5 files or 150 lines, or tests removed or skipped. A developer triages it before review.",
-      "R3": "Forbidden: workflows, config, policy, dependencies, new external scripts or network calls, symlinks. Blocked outright, with no pull request."
-    },
     "spendingTitle": "Spending and time limits",
     "spending": {
-      "cli": "USD 3 per run in the agent CLI, which stops itself at that budget.",
-      "proxy": "USD 4.50 per run in the model proxy, counted from real token usage, request by request.",
+      "cli": "USD 1 per run in the agent CLI, which stops itself at that budget.",
+      "proxy": "USD 1 per run in the model proxy, counted from real token usage, request by request.",
       "timeout": "A timeout of 15 minutes for each agent run.",
       "monthly": "A monthly cap on the API account."
     },
     "reviewTitle": "Human review",
     "review": "Every pull request needs a human approval before it merges. The agent cannot approve or merge, and branch protection requires the checks and a review.",
     "startTitle": "Who can start the agent",
-    "ownerOnly": "Only the repository owner can start the agent. Adding the ai-pilot label starts a run, and only people with triage access can add labels: today that is the owner alone. The site itself never creates tickets.",
+    "ownerOnly": "A paid run starts only when an authorised person moves the ticket to Ready for AI and the owner then starts that exact approved transition by hand. Each approval works once. The site itself never creates tickets.",
     "limitsTitle": "Known limits",
     "limits": [
-      "Four real tickets are not a success rate. The 40-ticket catalogue has not been run as a whole yet.",
-      "The target is a small static site. Real codebases have more context, slower tests and less forgiving changes.",
-      "The checks job runs agent code, which could tamper with later steps of that job. Green checks are not proof on their own.",
-      "Prompt injection is contained, not solved. The container, the gate and human review stop a malicious ticket, not the agent's judgement.",
-      "A ticket is frozen when it is labelled, but an edit made just before the label goes on is not caught.",
+      "One ticket is too few to estimate a success rate.",
+      "The targets are a small static site and two small libraries. Real codebases have more context, slower tests and less forgiving changes.",
+      "The checks job runs agent code, which could tamper with later steps of that job. The gate and the separate required PR checks limit the damage, but green checks are not proof on their own.",
+      "Ticket text can contain malicious instructions. Isolation, policy checks and human review reduce this risk; they do not remove it.",
+      "Not built yet: target discovery for Not sure, Jira status updates, a preview link for each PR and before/after screenshots.",
       "One agent and one model. There is no comparison with other agents or models yet."
-    ]
+    ],
+    "boxTitle": "The box",
+    "boxIntro": "Every agent run is capped in money, time and access.",
+    "boxLimits": {
+      "budget": "agent budget per run",
+      "cap": "hard cap per run in the model proxy",
+      "time": "per agent run",
+      "internet": "internet access, tokens or passwords"
+    },
+    "codeLink": "See the code"
+  },
+  "team": {
+    "title": "In your team",
+    "intro": "What it would take to use this concept in your team. It is a working demonstration with known limits, not a product to install.",
+    "needs": {
+      "title": "What you need",
+      "items": [
+        "Jira Cloud with a project and the five form fields.",
+        "GitHub repositories with tests and branch protection.",
+        "A GitHub App that opens pull requests.",
+        "A model API key, held only by the proxy."
+      ]
+    },
+    "member": {
+      "title": "What a team member does",
+      "text": "Fill in five fields: title, description, request type, acceptance criteria and repository. A person then moves the ticket to Ready for AI, and the owner starts the paid run by hand. Both steps are deliberate."
+    },
+    "human": {
+      "title": "What always stays with a person",
+      "items": [
+        "Approving the ticket and starting the run.",
+        "Reviewing the pull request.",
+        "Merging it."
+      ]
+    },
+    "cost": {
+      "title": "What it costs",
+      "average": "average model cost per real run",
+      "cap": "budget per run",
+      "runner": "GitHub Actions runner minutes are extra."
+    },
+    "notYet": {
+      "title": "What it does not do yet",
+      "text": "One agent and one model. No target discovery, Jira status updates, pull request previews or screenshots.",
+      "link": "See the known limits"
+    },
+    "contact": "Talk to me on LinkedIn"
   },
   "notFound": {
     "title": "Page not found",
     "text": "There is nothing at this address.",
     "back": "Back to the home page"
+  },
+  "landing": {
+    "common": {
+      "seeRealPr": "See the real PR"
+    },
+    "sections": {
+      "hero": "Start",
+      "proofs": "Proofs",
+      "example": "Example",
+      "team": "In your team",
+      "closing": "See it for yourself"
+    },
+    "hero": {
+      "kicker": "A contained AI agent for real code",
+      "title": "An AI agent that changes real code inside a sealed box",
+      "lead": "Anyone on the team files a Jira ticket. After a person approves it, the agent works with no internet, no keys and a fixed budget. Fixed rules, the repository's tests and a person decide what ships.",
+      "howItWorks": "How it works",
+      "boxLabel": "The limits on every run",
+      "agent": "AI agent",
+      "barriers": {
+        "internet": "no internet",
+        "secrets": "no tokens or passwords",
+        "budget": "{usd} per run",
+        "time": "{time} at most"
+      }
+    },
+    "proofs": {
+      "title": "Three claims, each with its evidence",
+      "sealed": {
+        "title": "Sealed",
+        "text": "The agent runs in a container with no route to the internet and no credentials. Its budget is {budget}, enforced twice: by the agent itself and by a proxy that holds the model key.",
+        "link": "See the limits"
+      },
+      "verified": {
+        "title": "Verified",
+        "text": "No AI decides whether a change passes. Fixed rules grade the risk from R0 to R3, the repository's own checks run in a separate job, and a person reviews every pull request.",
+        "link": "See how it works"
+      },
+      "real": {
+        "title": "Real",
+        "text": "Each run where the agent finishes is recorded, with its cost, checks and pull request, if any.",
+        "evidence": "{key} cost {cost}.",
+        "link": "See the runs"
+      }
+    },
+    "example": {
+      "title": "One request, end to end",
+      "steps": {
+        "ticket": "Ticket",
+        "approval": "Approval",
+        "sealed": "Sealed run",
+        "risk": "Risk",
+        "checks": "Checks",
+        "pr": "Pull request"
+      },
+      "approved": "by a person",
+      "link": "See this run"
+    },
+    "team": {
+      "title": "In your team",
+      "text": "You need Jira, GitHub, a repository with tests and a person to review. A typical request costs cents.",
+      "link": "What it would take"
+    },
+    "closing": {
+      "title": "See it for yourself",
+      "code": "View the code",
+      "linkedin": "Talk to me on LinkedIn",
+      "honesty": "The requests are fictional. The code, tests, PRs and costs are real."
+    }
   }
 }

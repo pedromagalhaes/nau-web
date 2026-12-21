@@ -10,7 +10,7 @@ const links = computed(() => [
   { name: 'home', label: t.value.nav.home, exact: true },
   { name: 'pipeline', label: t.value.nav.pipeline, exact: true },
   { name: 'runs', label: t.value.nav.runs, exact: false },
-  { name: 'packages', label: t.value.nav.packages, exact: true },
+  { name: 'team', label: t.value.nav.team, exact: true },
   { name: 'security', label: t.value.nav.security, exact: true },
 ])
 </script>
@@ -60,7 +60,7 @@ const links = computed(() => [
 }
 
 .nav__brand {
-  font: 700 var(--text-base) var(--font-display);
+  font: 600 var(--text-base) var(--font-sans);
   color: var(--color-text);
   text-decoration: none;
 }
@@ -93,5 +93,24 @@ const links = computed(() => [
 .nav__tools {
   display: flex;
   gap: var(--space-2);
+}
+
+/* Narrow screens: brand and tools on the first row, links wrap on their own row below. */
+@media (max-width: 760px) {
+  .nav {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .nav__brand {
+    flex: 1;
+  }
+
+  .nav__links {
+    order: 1;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    overflow-x: visible;
+  }
 }
 </style>

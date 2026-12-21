@@ -13,11 +13,11 @@ defineProps<{ label: string; value: string }>()
 .stat-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-6);
+  gap: var(--space-1);
+  padding: var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .stat-card__label {
@@ -27,7 +27,7 @@ defineProps<{ label: string; value: string }>()
 }
 
 .stat-card__value {
-  font: 700 var(--text-xl) var(--font-display);
+  font: 600 var(--text-xl) var(--font-sans);
   color: var(--color-text);
 }
 </style>
