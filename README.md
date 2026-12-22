@@ -3,19 +3,31 @@
 [Explore the site](https://pedromagalhaes.github.io/nau-web/) · [Delivery architecture](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md)
 
 This bilingual Vue 3 site explains the NAU delivery demo in English and
-European Portuguese. Visitors can explore the pipeline, filter recorded runs,
-inspect an individual outcome and see the published packages and security
-limits. The requests are fictional. Deployment snapshots show actual runs.
+European Portuguese. The landing page explains the pipeline and security
+limits. On Runs, visitors can filter the history and open real executions
+in GitHub Actions. The requests are fictional. Deployment snapshots show actual runs.
+
+## Explore the site
+
+- [Home](https://pedromagalhaes.github.io/nau-web/#/) walks through the five stages from Jira approval to human review. Open each stage for a visual example.
+- [Run history](https://pedromagalhaes.github.io/nau-web/#/runs) lets you filter and sort records. Links on real runs open the original GitHub Actions execution.
 
 ## Where changes belong
 
-- This repository owns page layout, routing, [translations](src/i18n), formatting
+- This repository owns page layout, routing, [translations](src/i18n), locale selection
   and the [data model](src/data/types.ts).
 - [nau-lib-ui](https://github.com/pedromagalhaes/nau-lib-ui) supplies components, design tokens and shared CSS.
 - [nau-lib-core](https://github.com/pedromagalhaes/nau-lib-core) supplies shared logic and utilities.
 
-The site uses published versions pinned in [package.json](package.json).
-A library change needs a release and a separate dependency update here.
+## Shared packages
+
+The site pins Core 0.2.0 and UI 0.4.0 in [package.json](package.json).
+Both packages install from npm with the site's lockfile. UI supplies shared
+controls and timelines. Core handles motion, sorting and formatting. The
+site owns delivery diagrams, routing, translations and run filters.
+
+After a library release, update the pinned version and lockfile together
+and test the site in an isolated checkout.
 
 ## How data reaches the site
 
@@ -59,11 +71,6 @@ The fixture exercises both record formats. Ticket counts use the source
 and identifier. Pull request counts use the target repository and PR number.
 
 ## Planned work
-
-The site migration brings shared controls, timelines, motion and formatting
-into versioned packages. The site keeps the delivery diagrams, routing,
-translations and run filters. Verify both releases on npm and test the
-pinned versions together in an isolated checkout before deployment.
 
 The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
 covers target discovery and Jira status updates. Each delivery currently

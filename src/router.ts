@@ -1,29 +1,43 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
 
+const landing = () => import('@/pages/HomePage.vue')
+
 export const routes: RouteRecordRaw[] = [
-  { path: '/', name: 'home', component: () => import('@/pages/HomePage.vue') },
-  { path: '/pipeline', name: 'pipeline', component: () => import('@/pages/PipelinePage.vue') },
+  { path: '/', name: 'home', component: landing, meta: { section: 'hero' } },
   { path: '/runs', name: 'runs', component: () => import('@/pages/RunsPage.vue') },
-  { path: '/runs/:id', name: 'run', component: () => import('@/pages/RunPage.vue'), props: true },
-  { path: '/packages', name: 'packages', component: () => import('@/pages/PackagesPage.vue') },
-  { path: '/security', name: 'security', component: () => import('@/pages/SecurityPage.vue') },
-  {
-    path: '/in-your-team',
-    name: 'team',
-    component: () => import('@/pages/InYourTeamPage.vue'),
-  },
-  {
-    path: '/:pathMatch(.*)*',
-    name: 'not-found',
-    component: () => import('@/pages/NotFoundPage.vue'),
-  },
+  { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
 ]
 
 // Hash history: GitHub Pages has no fallback for deep links.
 export function createAppRouter() {
-  return createRouter({
+  const router = createRouter({
     history: createWebHashHistory(),
     routes,
-    scrollBehavior: () => ({ top: 0 }),
+    scrollBehavior(to, from, saved) {
+      const id = to.hash.slice(1)
+      const target = id === 'isolation' ? 's-pipeline' : id
+      if (to.name !== 'home' || !['s-pipeline', 's-security', 's-roadmap'].includes(target))
+        return saved ?? { top: 0 }
+      const el = document.getElementById(target)
+      if (!el) return saved ?? { top: 0 }
+      if (target === 's-security') {
+        const panel = document.querySelector<HTMLDetailsElement>('details[data-topic="security"]')
+        if (panel) panel.open = true
+      }
+      if (saved) return saved
+      el.focus({ preventScroll: true })
+      return {
+        el,
+        top: parseFloat(getComputedStyle(el).scrollMarginTop),
+        behavior:
+          from.meta.section && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'smooth'
+            : 'instant',
+      }
+    },
   })
+  router.beforeEach((to) => {
+    if (to.name === 'runs' && to.hash) return { name: 'runs', query: to.query, replace: true }
+  })
+  return router
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useSectionStage } from '@/composables/useSectionStage'
+import { useSectionStage } from '@pedromagalhaes/nau-lib-core'
 import type { LandingTone } from './tones'
 import './landing-colors.css'
 import './landing.css'
@@ -15,12 +15,13 @@ const { active, later } = useSectionStage(el)
   <section
     :id="id"
     ref="el"
+    tabindex="-1"
     class="landing-section"
     :class="{ 'is-active': active }"
     :data-tone="tone"
     :aria-label="label"
   >
-    <div class="landing-section__inner">
+    <div class="landing-section__inner site-container">
       <slot :active="active" :later="later" />
     </div>
   </section>

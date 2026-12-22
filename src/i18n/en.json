@@ -7,8 +7,8 @@
     "home": "Home",
     "pipeline": "How it works",
     "runs": "Runs",
-    "team": "In your team",
-    "security": "Security"
+    "security": "Security",
+    "github": "GitHub"
   },
   "language": {
     "label": "Language",
@@ -22,9 +22,13 @@
     "dark": "Dark theme"
   },
   "footer": {
-    "text": "This site will be changed by the pipeline it describes.",
-    "repo": "Source on GitHub",
-    "trademarks": "GitHub, Jira and npm logos belong to their owners. npm is a registered trademark of npm, Inc."
+    "text": "From ticket to pull request, see how an agent proposes changes to this site and the team decides what to merge.",
+    "repo": "Pipeline on GitHub",
+    "explore": "Explore",
+    "resources": "Resources",
+    "site": "Site on GitHub",
+    "linkedin": "LinkedIn",
+    "top": "Back to top"
   },
   "common": {
     "notRecorded": "-",
@@ -37,64 +41,60 @@
   },
   "pipeline": {
     "title": "How it works",
-    "kicker": "Step by step",
-    "intro": "The long version of the landing: what each step does, what it may do and what it never gets.",
-    "diagramLabel": "The six steps, in order",
-    "labels": {
-      "does": "What it does",
-      "may": "What it may do",
-      "never": "What it never gets"
-    },
+    "kicker": "Delivery process",
+    "intro": "Open each step to follow the ticket through delivery.",
+    "diagramLabel": "The five steps, in order",
     "steps": {
       "jira": {
-        "name": "Jira ticket",
-        "does": "Someone describes a change in plain words in a five-field form and picks a repository.",
-        "may": "Use the board the team already has.",
-        "never": "Access to code, tokens or the pipeline."
-      },
-      "approval": {
-        "name": "Approval",
-        "does": "A person moves the ticket to Ready for AI. The owner then starts that exact approved transition by hand, once, as a paid run. The manual start is a deliberate safeguard.",
-        "may": "Start one paid run, once.",
-        "never": "A second run from the same approval: it is claimed on first use."
+        "name": "Jira ticket and approval",
+        "does": "The Product Owner describes what should change and how the team will verify the result.",
+        "owner": "Product Owner",
+        "example": "The request was to make AI assistance explicit in both the English and Portuguese homepage copy.",
+        "summary": "The team defines the request. Ready for AI starts validation."
       },
       "box": {
-        "name": "The box",
-        "does": "Claude Code makes the change in a sealed container and writes a patch and a result file.",
-        "may": "Edit its own copy of the target repository, within USD 1 and 15 minutes.",
-        "never": "A GitHub token, the model key or the internet. The container reaches only a proxy, and the model key stays in that proxy."
+        "name": "Isolated agent",
+        "does": "No Git history, GitHub token or model key.",
+        "owner": "Claude Code",
+        "example": "The agent updated both translations and added a test for the mention of AI and the length of the headline.",
+        "summary": "AI works in an isolated copy without direct internet access."
       },
       "shield": {
-        "name": "The shield",
-        "does": "Plain code, with no AI, grades the change from R0 to R3. Then the target's own checks run in a separate job.",
-        "may": "Read the patch and run the target's tests without credentials.",
-        "never": "Write access, any token or the model key."
+        "name": "Risk and tests",
+        "does": "A failed check prevents the PR from opening.",
+        "owner": "Checks",
+        "example": "Lint, formatting, type checks, unit tests, the build and end-to-end tests all passed.",
+        "summary": "The system grades the change and runs tests."
       },
       "pr": {
         "name": "Pull request",
-        "does": "Opens a PR in the target repository for R0 and R1, or a draft for R2, and records the run.",
-        "may": "Push a new branch and open a PR with the GitHub App.",
-        "never": "Agent code, approval or merge rights."
+        "does": "The GitHub App opens the PR. The team decides whether to merge it.",
+        "owner": "GitHub App",
+        "example": "The pull request grouped the two translation files and the homepage test into one proposal.",
+        "summary": "The GitHub App pushes a new branch and opens the PR."
       },
       "review": {
-        "name": "Review",
-        "does": "A developer reads, approves and merges. The site then deploys and the product changes.",
-        "may": "Change, reject or merge the PR.",
-        "never": "A shortcut: branch protection requires checks and a review."
+        "name": "Human review",
+        "does": "The team decides. The agent cannot approve or merge the PR.",
+        "owner": "Reviewer and Product Owner",
+        "example": "Pilot exception",
+        "summary": "A person decides whether to merge the change."
       }
     },
-    "reposTitle": "Three repositories, one pipeline",
-    "reposIntro": "Each request goes to one repository, with that repository's rules and tests. The site uses both libraries.",
+    "reposTitle": "Three repositories, one target per run",
+    "reposIntro": "The same process accepts requests for the site and two libraries. The diagram shows package dependencies. Automation writes to only one repository at a time.",
     "repos": {
       "ui": "Components, theme tokens and shared CSS",
       "core": "Logic with no interface, and shared models",
       "web": "This site, built with both libraries"
     },
-    "reposNotYet": "A library change reaching the site is not yet exercised by a real ticket.",
-    "packagesLink": "The shared libraries",
+    "reposNotYet": "A real ticket has yet to validate a library change all the way through to the site.",
     "risk": {
       "title": "The risk scale",
-      "intro": "Plain code grades every patch before anything is published. The higher the risk, the less the pipeline does on its own.",
+      "testing": "Checks run in isolation. A failed check prevents the PR from opening.",
+      "passed": "All {count} checks passed.",
+      "opened": "The GitHub App opened PR #{number}.",
+      "blocked": "R3 · The change was blocked before tests could run.",
       "levels": {
         "R0": {
           "what": "Text or colours only",
@@ -112,62 +112,103 @@
           "what": "A forbidden path, or any path outside the repository's allowed paths",
           "outcome": "blocked"
         }
+      },
+      "labels": {
+        "lint": "Lint",
+        "format:check": "Formatting",
+        "type-check": "Types",
+        "test": "Unit tests",
+        "build-only": "Build",
+        "test:e2e": "End-to-end tests"
       }
     },
-    "evidence": {
-      "title": "Read the code",
-      "intro": "Each claim on this page comes from these files in the sandbox repository.",
-      "items": {
-        "workflow": "The delivery workflow and its jobs",
-        "policy": "Risk rules and forbidden paths",
-        "targets": "Allowed paths per repository",
-        "gate": "The gate that grades each patch",
-        "agent": "How the sealed agent is started"
+    "crossTitle": "What if a request affects both the library and the site?",
+    "crossIntro": "A manual coordination example for adding a loading state to a shared button.",
+    "cross": [
+      {
+        "title": "Parent request",
+        "text": "The Product Owner defines the behaviour and links separate library and site tasks."
+      },
+      {
+        "title": "First, nau-lib-ui",
+        "text": "The team approves the library task, reviews the PR and manually publishes a package version."
+      },
+      {
+        "title": "Then, nau-web",
+        "text": "A developer updates the dependency manually. Using the button on the site can follow in a separate request with its own approval and tests."
       }
+    ],
+    "future": "Future orchestration would have to order PRs, validate versions and stop on failure. Planned discovery selects one target. It does not coordinate multiple PRs.",
+    "multiple": "One ticket, multiple repositories?",
+    "ticket": {
+      "title": "Update the homepage headline",
+      "description": "Update the homepage headline to better communicate the purpose of the platform and its AI-assisted software delivery capabilities.",
+      "target": "Target repository",
+      "acceptance": "Acceptance criteria",
+      "criteria": [
+        "Update the English and Portuguese translations.",
+        "Preserve the existing layout and typography.",
+        "Ensure the headline is readable on desktop and mobile.",
+        "Do not change any other page content."
+      ]
     },
-    "jobsTitle": "The delivery jobs, in detail",
-    "jobsColumns": {
-      "job": "Job",
-      "runsCode": "Runs agent code",
-      "credentials": "Credentials",
-      "does": "What it does"
+    "approval": {
+      "move": "An authorised approver moves the ticket to Ready for AI.",
+      "todo": "To Do",
+      "ready": "Ready for AI",
+      "actions": "GitHub Actions",
+      "automatic": "Automatic validation",
+      "checks": ["Confirm approval", "Validate ticket", "Test existing code"],
+      "window": "Approval valid for {window}",
+      "owner": "Authorised approver",
+      "does": "Only the sandbox owner starts the paid run by hand."
     },
-    "jobs": {
-      "access": {
-        "name": "Access",
-        "runsCode": "No",
-        "credentials": "Short-lived GitHub App token",
-        "does": "Checks the App installation, the target's main revision and the single-use approval."
-      },
-      "agent": {
-        "name": "Agent",
-        "runsCode": "Yes",
-        "credentials": "None",
-        "does": "Runs Claude Code in a container on an internal network. Output: a patch and a result file."
-      },
-      "gate": {
-        "name": "Gate",
-        "runsCode": "No",
-        "credentials": "Read only",
-        "does": "Applies the patch to a clean checkout and assigns the risk level with the shared policy and the target profile."
-      },
-      "checks": {
-        "name": "Checks",
-        "runsCode": "Yes",
-        "credentials": "None",
-        "does": "Runs the target's own checks on the change."
-      },
-      "publish": {
-        "name": "Publish",
-        "runsCode": "No",
-        "credentials": "GitHub App",
-        "does": "Rechecks the approval, pushes a new branch, opens the PR and records the run."
+    "isolation": {
+      "title": "The agent reaches the model only through the proxy.",
+      "proxy": "The proxy holds the key and checks the request before sending it to the Anthropic API.",
+      "model": "Claude receives instructions and code excerpts and sends its reply to the proxy.",
+      "reply": "The proxy records token usage and returns the reply to the agent.",
+      "blocked": "No direct internet access",
+      "modelName": "Claude Haiku 5.5",
+      "filter": "Checks requests",
+      "ubuntu": "Ubuntu",
+      "docker": "Docker",
+      "api": "Anthropic API",
+      "limits": "Agent limits",
+      "cpu": "{count} CPUs",
+      "memory": "{count} GiB RAM"
+    },
+    "publication": {
+      "branch": "New branch",
+      "base": "main",
+      "additions": "{count} lines added",
+      "deletions": "{count} lines removed",
+      "checks": "{checks} checks",
+      "title": "{ticket} change for {repo}"
+    },
+    "review": {
+      "code": "Code changes",
+      "tests": "Tests and results",
+      "title": "Possible decisions",
+      "choices": {
+        "changes": {
+          "title": "Request changes",
+          "text": "The PR stays open for corrections and another review."
+        },
+        "reject": {
+          "title": "Reject",
+          "text": "The team closes the PR without changing the main branch."
+        },
+        "merge": {
+          "title": "Merge",
+          "text": "After review and checks, the team merges the change into the main branch."
+        }
       }
     }
   },
   "runs": {
     "title": "Runs",
-    "intro": "Every recorded run, newest first, with the real numbers at the top.",
+    "intro": "Explore delivery outcomes, costs and checks. Filter the history or open a run to inspect its details.",
     "caption": "Recorded runs",
     "empty": "No runs match these filters.",
     "clearFilters": "Clear filters",
@@ -200,10 +241,19 @@
       "averageCost": "Average cost per run",
       "merged": "Pull requests merged"
     },
-    "statsNote": "Counted on real runs only; examples are marked in the table below.",
+    "statsNote": "Examples are excluded from these figures.",
     "noRealRuns": "No real runs are recorded yet.",
     "models": "Model: {models}",
-    "latestRun": "Latest run"
+    "latestRun": "Latest real run",
+    "search": "Ticket or repository",
+    "checksPassed": "Checks passed",
+    "overview": "Real runs",
+    "history": "Run history",
+    "scope": "Record type",
+    "real": "Real",
+    "examples": "Examples",
+    "count": "{shown} of {total}",
+    "open": "View details"
   },
   "run": {
     "title": "Run",
@@ -234,26 +284,71 @@
     "cost": "Cost",
     "duration": "Duration",
     "date": "Date",
-    "actions": "View the run on GitHub Actions"
+    "actions": "View the run on GitHub Actions",
+    "explore": "Explore the run",
+    "agent": "Agent activity",
+    "origin": "The {source} request {ticket} targets the {repo} repository.",
+    "summary": "{passed} of {total} checks passed.",
+    "modelInfo": "The model {model} took {turns} turns during this run.",
+    "noTurns": "The turn count was not recorded.",
+    "costInfo": "The recorded cost covers the model only. GitHub Actions minutes are billed separately.",
+    "missingCost": "The model cost was not recorded.",
+    "prInfo": {
+      "open": "The pull request is still open and awaiting a decision.",
+      "merged": "The changes from this pull request were merged into the target repository.",
+      "closed": "The pull request was closed without merging the changes."
+    },
+    "checkInfo": {
+      "dist": "Checks the generated package files.",
+      "lint": "Looks for coding errors and violations of project rules.",
+      "format": "Checks that files follow the project formatting rules.",
+      "types": "Checks that the types used in the code are compatible.",
+      "test": "Runs the automated project tests.",
+      "build": "Checks that the production build can be generated.",
+      "e2e": "Tests complete user journeys in the browser."
+    }
   },
   "packages": {
     "title": "Packages",
-    "intro": "The two packages this site is built on. Versions and links are read from npm when the site data is captured.",
+    "intro": "Try the logic and components behind this site. Versions and links reflect npm at the time of capture.",
     "version": "Version",
     "install": "Install",
     "npm": "View on npm",
     "repo": "View the repository",
     "components": "Components",
     "descriptions": {
-      "core": "Shared models, services, utilities and fixtures.",
-      "ui": "Design system components and themes."
+      "core": "Shared models, services and functions for data validation, themes and timers.",
+      "ui": "Vue components and themes built on the Core library."
     },
-    "previewButton": "A real button",
-    "preview": "Live preview"
+    "previewButton": "Switch style",
+    "preview": "Live preview",
+    "copy": "Copy command",
+    "copied": "Copied",
+    "failed": "Select and copy the command manually.",
+    "validation": "Email validation",
+    "sample": "Choose an example to check its format.",
+    "valid": "Valid format",
+    "invalid": "Invalid format",
+    "heading": "Your project",
+    "replay": "Replay animation",
+    "countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Min",
+      "seconds": "Sec",
+      "started": "Time is up"
+    },
+    "hints": {
+      "BaseButton": "Toggle between the primary and ghost styles.",
+      "CountdownTimer": "Watch a one-minute countdown.",
+      "RevealOnScroll": "Content appears as it comes into view.",
+      "SectionHeading": "See how a section title looks.",
+      "ThemeSwitcher": "Change the theme across the site."
+    }
   },
   "security": {
     "title": "Security",
-    "intro": "The pipeline treats the agent as untrusted. Its output is checked by code and by a person before anything reaches the main branch.",
+    "intro": "The system limits agent access and checks each proposal. Malicious instructions, incomplete tests and review errors remain possible.",
     "spendingTitle": "Spending and time limits",
     "spending": {
       "cli": "USD 1 per run in the agent CLI, which stops itself at that budget.",
@@ -262,9 +357,9 @@
       "monthly": "A monthly cap on the API account."
     },
     "reviewTitle": "Human review",
-    "review": "Every pull request needs a human approval before it merges. The agent cannot approve or merge, and branch protection requires the checks and a review.",
+    "review": "The rule requires checks and human review before merging. The agent cannot approve or merge. The NAU-4 pilot had a one-off exception to formal review.",
     "startTitle": "Who can start the agent",
-    "ownerOnly": "A paid run starts only when an authorised person moves the ticket to Ready for AI and the owner then starts that exact approved transition by hand. Each approval works once. The site itself never creates tickets.",
+    "ownerOnly": "An authorised person moves a ticket to Ready for AI. The owner then starts that paid run by hand. Each approval works once. This site cannot create tickets.",
     "limitsTitle": "Known limits",
     "limits": [
       "One ticket is too few to estimate a success rate.",
@@ -274,35 +369,113 @@
       "Not built yet: target discovery for Not sure, Jira status updates, a preview link for each PR and before/after screenshots.",
       "One agent and one model. There is no comparison with other agents or models yet."
     ],
-    "boxTitle": "The box",
-    "boxIntro": "Every agent run is capped in money, time and access.",
+    "boxTitle": "How the agent stays isolated",
+    "boxIntro": "Explore the only route from the agent to the model.",
     "boxDiagram": "The agent reaches the model only through the proxy",
     "boxLimits": {
       "budget": "agent budget per run",
       "cap": "hard cap per run in the model proxy",
-      "time": "per agent run",
-      "internet": "internet access, tokens or passwords"
+      "time": "maximum duration",
+      "internet": "direct internet access or credentials"
     },
-    "codeLink": "See the code"
+    "codeLink": "See the code",
+    "controls": "Limits per run",
+    "budgetNote": "The agent and proxy enforce the same budget.",
+    "people": "Where people decide",
+    "nodes": {
+      "agent": {
+        "title": "Agent",
+        "text": "The agent edits a copy of the repository inside a sealed container. It has no direct internet access, GitHub token or model key."
+      },
+      "proxy": {
+        "title": "Proxy",
+        "text": "The NAU proxy holds the Anthropic API key. It checks each request, counts token usage and enforces the spending limit independently of the agent."
+      },
+      "model": {
+        "title": "Model",
+        "text": "The model receives requests through the proxy and returns its responses along the same route. The agent never needs the model key."
+      }
+    },
+    "limitTitles": [
+      "Sample size",
+      "Project scope",
+      "Reliability of checks",
+      "Instructions in tickets",
+      "Missing features",
+      "Model comparison"
+    ],
+    "assurance": "Proposed response for production",
+    "gap": "The pilot does not yet guarantee continuous monitoring, automatic fixes or resolution times.",
+    "response": [
+      {
+        "title": "Detect and assign",
+        "text": "Scan code and dependencies on each PR and on a schedule. Route alerts to an owner and set severity-based deadlines."
+      },
+      {
+        "title": "Contain and fix",
+        "text": "For a critical flaw, pause affected deliveries, reduce exposure and prioritise a fix with independent review."
+      },
+      {
+        "title": "Verify and prevent recurrence",
+        "text": "Reproduce the flaw with a test, verify the fix after release and record the cause. Regularly review permissions, policies and response times."
+      }
+    ],
+    "teaser": "Claude Code can only reach the Anthropic API through the NAU proxy.",
+    "guardrails": {
+      "title": "AI Agent Guardrails",
+      "pause": "Pause animation",
+      "resume": "Resume animation",
+      "guide": "OWASP AI Agent Security Cheat Sheet",
+      "reference": "Reference",
+      "items": [
+        {
+          "title": "Execution isolation",
+          "text": "Claude Code edits a working copy in Docker, without Git history or access to the original repository."
+        },
+        {
+          "title": "Network restrictions",
+          "text": "The agent has no direct internet access. Only the NAU proxy can forward requests to the Anthropic API."
+        },
+        {
+          "title": "Credentials",
+          "text": "The agent receives no Jira credentials, GitHub token or model API key."
+        },
+        {
+          "title": "Cost control",
+          "text": "The proxy blocks new requests once the run reaches its budget. A request already in progress can exceed it."
+        },
+        {
+          "title": "Code validation",
+          "text": "A separate job checks the patch. Blocked changes or failed tests prevent a pull request."
+        },
+        {
+          "title": "Human review",
+          "text": "The agent cannot merge its changes. A maintainer decides after reviewing the proposal and test results."
+        }
+      ]
+    }
   },
   "team": {
     "title": "In your team",
-    "intro": "What it would take to use this concept in your team. It is a working demonstration with known limits, not a product to install.",
+    "intro": "Start with a small, reversible change that is easy to test. Before expanding the pilot, measure review time and cost per accepted change.",
     "needs": {
-      "title": "What you need",
+      "title": "What does your team already have?",
       "items": [
         "Jira Cloud with a project and the five form fields.",
         "GitHub repositories with tests and branch protection.",
         "A GitHub App that opens pull requests.",
         "A model API key, held only by the proxy."
-      ]
+      ],
+      "hint": "Tick the requirements you already meet.",
+      "progress": "{count} of {total} checked",
+      "reset": "Reset"
     },
     "member": {
-      "title": "What a team member does",
-      "text": "Fill in five fields: title, description, request type, acceptance criteria and repository. A person then moves the ticket to Ready for AI, and the owner starts the paid run by hand. Both steps are deliberate."
+      "title": "The Jira request",
+      "text": "The requester fills in the title, description, request type, acceptance criteria and repository. A person moves the ticket to Ready for AI. The owner starts the paid run by hand."
     },
     "human": {
-      "title": "What always stays with a person",
+      "title": "Decisions your team makes",
       "items": [
         "Approving the ticket and starting the run.",
         "Reviewing the pull request.",
@@ -310,17 +483,47 @@
       ]
     },
     "cost": {
-      "title": "What it costs",
+      "title": "What does the pilot cost to run?",
       "average": "average model cost per real run",
       "cap": "budget per run",
-      "runner": "GitHub Actions runner minutes are extra."
+      "runner": "GitHub Actions runner minutes are extra.",
+      "volume": "Runs per month",
+      "estimate": "Model estimate",
+      "budget": "Model budget",
+      "note": "The average uses recorded model costs from real runs only. The sample is small and may exclude failed attempts.",
+      "monthly": "Include people and infrastructure in the monthly estimate",
+      "explain": "Add your team’s incremental costs to the model estimate. Include request reviews, test maintenance, security and support. Enter zero for items with no additional cost. Initial setup is excluded.",
+      "fixed": "Monthly licences, infrastructure and runners (USD)",
+      "hours": "Team hours per month",
+      "rate": "Hourly rate (USD)",
+      "total": "Monthly estimate",
+      "pending": "Enter three non-negative amounts.",
+      "noData": "No recorded average for estimating the model cost."
     },
     "notYet": {
       "title": "What it does not do yet",
-      "text": "One agent and one model. No target discovery, Jira status updates, pull request previews or screenshots.",
-      "link": "See the known limits"
+      "text": "One agent and one model. Repository selection, Jira status updates and visual validation still rely on the team."
     },
-    "contact": "Talk to me on LinkedIn"
+    "contact": "Talk to me on LinkedIn",
+    "fit": [
+      {
+        "title": "Good first request",
+        "text": "Fix a translation, adjust a component or test a calculation. Define the expected result and a test that would catch a regression."
+      },
+      {
+        "title": "Keep with specialists",
+        "text": "Authentication, sensitive data, irreversible migrations and critical incidents need specialist assessment. Policy blocks changes to workflows and dependencies."
+      },
+      {
+        "title": "Current stack",
+        "text": "Jira Cloud, GitHub Actions, a GitHub App, Docker and Claude Code using Haiku through a proxy. Automation uses Node.js, TypeScript and pnpm. The site uses Vue."
+      },
+      {
+        "title": "Another stack",
+        "text": "Java or .NET would require adapting the isolated environment, dependency installation, build and test commands and allowed paths. Validate in a test repository first. Compatibility has not been demonstrated."
+      }
+    ],
+    "teaser": "Check requirements, assess fit and estimate monthly costs."
   },
   "notFound": {
     "title": "Page not found",
@@ -334,67 +537,91 @@
     "sections": {
       "hero": "Start",
       "proofs": "Proofs",
-      "example": "Example",
       "team": "In your team",
-      "closing": "See it for yourself"
+      "closing": "See it for yourself",
+      "pipeline": "How it works",
+      "security": "Security",
+      "roadmap": "Status and next steps"
     },
     "hero": {
-      "kicker": "A contained AI agent for real code",
-      "title": "An AI agent that changes real code inside a sealed box",
-      "lead": "Anyone on the team files a Jira ticket. After a person approves it, the agent works with no internet, no keys and a fixed budget. Fixed rules, the repository's tests and a person decide what ships.",
-      "howItWorks": "How it works",
+      "kicker": "AI Delivery Sandbox · Proof of concept",
+      "title": "From ticket to pull request",
+      "lead": "Your team approves a Jira ticket. AI proposes code in isolation. Independent checks test the change. Your team decides what to merge.",
+      "howItWorks": "Explore step by step",
       "worksWith": "Works with",
-      "boxLabel": "The limits on every run",
+      "replay": "Replay animation",
+      "boxLabel": "Limits per run",
       "agent": "AI agent",
       "barriers": {
         "internet": "no internet",
-        "secrets": "no tokens or passwords",
-        "budget": "{usd} per run",
-        "time": "{time} at most"
+        "secrets": "no tokens or passwords"
+      },
+      "topics": {
+        "repos": "Multiple repositories",
+        "response": "Security response",
+        "cost": "Monthly cost",
+        "plan": "Roadmap"
       }
     },
     "proofs": {
-      "title": "Three claims, each with its evidence",
+      "title": "What keeps each change in check?",
       "sealed": {
         "title": "Sealed",
-        "text": "The agent runs in a container with no route to the internet and no credentials. Its budget is {budget}, enforced twice: by the agent itself and by a proxy that holds the model key.",
+        "text": "No internet or credentials. The agent and proxy both enforce a {budget} cap.",
         "link": "See the limits"
       },
       "verified": {
         "title": "Verified",
-        "text": "No AI decides whether a change passes. Fixed rules grade the risk from R0 to R3, the repository's own checks run in a separate job, and a person reviews every pull request.",
+        "text": "Rules assess risk. Tests run separately and only a person can merge changes.",
         "link": "See how it works"
       },
       "real": {
         "title": "Real",
-        "text": "Each run where the agent finishes is recorded, with its cost, checks and pull request, if any.",
+        "text": "Every run where the agent finishes shows the cost, checks and any resulting PR.",
         "evidence": "{key} cost {cost}.",
         "link": "See the runs"
       }
     },
     "example": {
-      "title": "One request, end to end",
       "steps": {
         "ticket": "Ticket",
-        "approval": "Approval",
-        "sealed": "Sealed run",
-        "risk": "Risk",
-        "checks": "Checks",
         "pr": "Pull request"
       },
-      "approved": "by a person",
-      "link": "See this run"
+      "link": "See this run",
+      "facts": {
+        "jira": "Homepage copy · {repo}",
+        "box": "{duration} · {cost} AI cost",
+        "shield": "{risk} · {checks} checks passed",
+        "pr": "{repo} · PR #{pr}",
+        "review": "PR {state} without formal review"
+      }
     },
     "team": {
-      "title": "In your team",
-      "text": "You need Jira, GitHub, a repository with tests and a person to review. A typical request costs cents.",
-      "link": "What it would take"
+      "title": "Where we are and what comes next",
+      "text": "One delivery in nau-web. It’s too early to estimate time savings.",
+      "plans": [
+        {
+          "phase": "Demonstrated",
+          "title": "From Jira to PR",
+          "text": "NAU-4 passed all six checks in nau-web. The owner merged PR #4 without formal review as a one-off pilot exception."
+        },
+        {
+          "phase": "Next step",
+          "title": "Repository selection",
+          "text": "Test automatic selection of a single repository with a spending limit. Ask for clarification when the target is ambiguous."
+        },
+        {
+          "phase": "Planned, no dates yet",
+          "title": "Jira and libraries",
+          "text": "Update Jira status and validate deliveries in both libraries. Compare cost, time and rework with manual delivery."
+        }
+      ]
     },
     "closing": {
       "title": "See it for yourself",
       "code": "View the code",
       "linkedin": "Talk to me on LinkedIn",
-      "honesty": "The requests are fictional. The code, tests, PRs and costs are real."
+      "honesty": "Requests are fictional. Runs marked as examples are simulations. The other runs have real records."
     }
   }
 }

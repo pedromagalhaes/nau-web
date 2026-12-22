@@ -118,3 +118,29 @@ describe('SecurityPage', () => {
     expect(wrapper.find('[data-testid="box-diagram"] title').text()).toBe(pt.security.boxDiagram)
   })
 })
+
+it('explores the isolated route and keeps the selected node when switching language', async () => {
+  const wrapper = mount(SecurityPage)
+  const buttons = wrapper.get('[role="group"]').findAll('button')
+  expect(buttons).toHaveLength(3)
+  expect(wrapper.get('#node-info').text()).toBe(en.security.nodes.proxy.text)
+  for (const [index, key] of (['agent', 'proxy', 'model'] as const).entries()) {
+    await buttons[index]!.trigger('click')
+    expect(wrapper.findAll('[aria-pressed=true]')).toHaveLength(1)
+    expect(buttons[index]!.attributes('aria-pressed')).toBe('true')
+    expect(wrapper.get('[data-testid="box-diagram"]').attributes('data-selected')).toBe(key)
+    expect(wrapper.get('#node-info').text()).toBe(en.security.nodes[key].text)
+  }
+  useLocale().setLocale('pt')
+  await wrapper.vm.$nextTick()
+  expect(wrapper.get('#node-info').text()).toBe(pt.security.nodes.model.text)
+  useLocale().setLocale('en')
+})
+
+it('provides a matching summary for each known limitation in both languages', () => {
+  for (const copy of [en, pt])
+    expect(copy.security.limitTitles).toHaveLength(copy.security.limits.length)
+  const rows = mount(SecurityPage).findAll('[data-testid="known-limit"]')
+  expect(rows.map((row) => row.get('summary').text())).toEqual(en.security.limitTitles)
+  expect(rows.map((row) => row.get('p').text())).toEqual(en.security.limits)
+})

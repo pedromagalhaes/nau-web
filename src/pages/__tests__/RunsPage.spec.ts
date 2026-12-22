@@ -7,7 +7,7 @@ import { siteData as preview } from '@/data'
 import en from '@/i18n/en.json'
 import type { SiteData } from '@/data/types'
 import { routes } from '@/router'
-import { formatShare, formatUsd } from '@/data/format'
+import { formatUsd } from '@/data/format'
 import { useLocale } from '@/composables/useLocale'
 
 const data = fixture as SiteData
@@ -22,56 +22,37 @@ async function mountRuns(siteData: SiteData = data) {
 const rowCount = (wrapper: Awaited<ReturnType<typeof mountRuns>>) =>
   wrapper.findAll('tbody tr').length
 
-const statValues = (wrapper: Awaited<ReturnType<typeof mountRuns>>) =>
-  wrapper.findAll('[data-testid="stat-card"] .stat-card__value').map((value) => value.text())
-
 describe('RunsPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
-  it('mentions examples only when the table has some', async () => {
-    const withExamples = await mountRuns()
-    expect(withExamples.find('[data-testid="stats-note"]').text()).toBe(en.runs.statsNote)
-    const realOnly = await mountRuns({ ...data, runs: data.runs.filter((run) => !run.demo) })
-    expect(realOnly.find('[data-testid="stats-note"]').exists()).toBe(false)
-  })
-
-  it('colours the merged share and the latest outcome', async () => {
+  it('starts directly with the run history and filters', async () => {
     const wrapper = await mountRuns()
-    const merged = wrapper.findAll('[data-testid="stat-card"]')[2]!
-    expect(merged.attributes('data-tone')).toBe('success')
-    const latest = wrapper.find('[data-testid="latest-run"] [data-testid="status-label"]')
-    expect([latest.text(), latest.attributes('data-tone')]).toEqual([
-      en.runs.outcomes.pr,
-      'success',
-    ])
+    expect(wrapper.get('h1').text()).toBe(en.runs.history)
+    expect(
+      wrapper
+        .find('.band, .overview, [data-testid="latest-run"], [data-testid="stat-card"]')
+        .exists(),
+    ).toBe(false)
+    expect(wrapper.get('[role="status"]').text()).toBe(data.runs.length + ' of ' + data.runs.length)
+    expect(rowCount(wrapper)).toBe(data.runs.length)
   })
 
-  it('opens with a band of real-run numbers', async () => {
-    const wrapper = await mountRuns()
-    expect(wrapper.find('.band h1').text()).toBe(en.runs.title)
-    expect(statValues(wrapper)).toEqual(['1', formatUsd(0.00963026, 'en'), formatShare(1, 'en')])
-    expect(wrapper.find('[data-testid="no-real-runs"]').exists()).toBe(false)
+  it.each([true, false])('hides the scope selector with only demo=%s rows', async (demo) => {
+    const runs = data.runs.filter((run) => run.demo === demo)
+    const wrapper = await mountRuns({ ...data, runs })
+    expect(wrapper.find('.scope').exists()).toBe(false)
+    expect(rowCount(wrapper)).toBe(runs.length)
   })
 
-  it('shows dashes and a note when no real runs exist', async () => {
-    const demoOnly = data.runs.filter((run) => run.demo)
-    const wrapper = await mountRuns({ ...data, runs: demoOnly })
-    expect(statValues(wrapper)).toEqual(['-', '-', '-'])
-    expect(wrapper.find('[data-testid="no-real-runs"]').text()).toBe(en.runs.noRealRuns)
-    expect(wrapper.find('[data-testid="latest-run"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="models"]').exists()).toBe(false)
-  })
-
-  it('names the models behind the real runs', async () => {
+  it('keeps the real ticket accessible within mixed history', async () => {
     const wrapper = await mountRuns(preview)
-    expect(wrapper.find('[data-testid="models"]').text()).toBe('Model: claude-haiku-5-5')
-  })
-
-  it('highlights the newest real run, not a newer demo run', async () => {
-    expect(preview.runs[0]?.demo).toBe(true)
-    const wrapper = await mountRuns(preview)
-    const latest = wrapper.find('[data-testid="latest-run"] [data-testid="run-summary"]')
-    expect(latest.attributes('href')).toContain('/runs/50839273707-1')
+    expect(
+      wrapper
+        .find(
+          'tbody a[href="https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/50839273707"]',
+        )
+        .exists(),
+    ).toBe(true)
   })
 
   it('shows the empty message and restores every row with clear filters', async () => {
@@ -97,4 +78,27 @@ describe('RunsPage', () => {
     expect(cost).toBe(formatUsd(0.00963026, 'pt'))
     expect(cost).toMatch(/^0,\d+/)
   })
+})
+
+it('combines record type, ticket search and reset and updates the result count', async () => {
+  const wrapper = await mountRuns()
+  const scopes = wrapper.findAll('.scope button')
+  await scopes[2]!.trigger('click')
+  expect(rowCount(wrapper)).toBe(data.runs.filter((run) => run.demo).length)
+  await scopes[1]!.trigger('click')
+  await wrapper.get('[type="search"]').setValue(' nau-4 ')
+  expect(rowCount(wrapper)).toBe(1)
+  expect(wrapper.get('[role="status"]').text()).toBe('1 of ' + data.runs.length)
+  await wrapper.get('.run-filters__clear').trigger('click')
+  expect(rowCount(wrapper)).toBe(data.runs.length)
+  expect(scopes[0]!.attributes('aria-pressed')).toBe('true')
+  await wrapper.get('[type="search"]').setValue('NAU-WEB')
+  expect(rowCount(wrapper)).toBe(data.runs.filter((run) => run.targetRepo === 'nau-web').length)
+})
+
+it('keeps records without a run URL readable without a link or details', async () => {
+  const run = { ...data.runs[0]!, runUrl: null }
+  const wrapper = await mountRuns({ ...data, runs: [run] })
+  expect(wrapper.get('tbody').text()).toContain(run.issue.title)
+  expect(wrapper.find('tbody a, [data-testid="run-details"]').exists()).toBe(false)
 })

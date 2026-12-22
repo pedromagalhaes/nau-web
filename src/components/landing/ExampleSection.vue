@@ -1,113 +1,93 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
 import { passedChecks, ticketKey } from './runFacts'
 import { useLocale } from '@/composables/useLocale'
-import { formatDuration } from '@/data/format'
+import { formatCount, formatDuration, formatUsd } from '@/data/format'
 import type { RunEntry } from '@/data/types'
-import type { ExampleStep } from '@/i18n/types'
+import type { PipelineStepKey } from '@/i18n/types'
 
-const props = defineProps<{ run: RunEntry | null }>()
+const props = defineProps<{ run: RunEntry; stage: PipelineStepKey }>()
 const { t, locale } = useLocale()
-
-const steps = computed(() => {
-  const run = props.run
-  const e = t.value.landing.example
-  const checks = passedChecks(run)
-  const values: Record<ExampleStep, string> = {
-    ticket: ticketKey(run),
-    approval: run ? e.approved : '-',
-    sealed: run ? formatDuration(run.durationMs, locale.value) : '-',
-    risk: run?.risk ?? '-',
-    checks: checks ? `${checks.passed}/${checks.total}` : '-',
-    pr: run?.pr ? `#${run.pr.number} · ${t.value.run.prState[run.pr.state]}` : '-',
+const fact = computed(() => {
+  const { run, stage } = props
+  const label = t.value.landing.example.facts[stage]
+  const lang = locale.value
+  const missing = t.value.common.notRecorded
+  switch (stage) {
+    case 'jira':
+      return label.replace('{repo}', run.targetRepo)
+    case 'box':
+      return label
+        .replace('{duration}', formatDuration(run.durationMs, lang))
+        .replace('{cost}', formatUsd(run.costUsd, lang))
+    case 'shield': {
+      const checks = passedChecks(run)
+      if (!checks) return run.risk ?? missing
+      const result = [checks.passed, checks.total].map((n) => formatCount(n, lang)).join('/')
+      return label.replace('{risk}', run.risk ?? missing).replace('{checks}', result)
+    }
+    case 'pr':
+      return run.pr
+        ? label.replace('{repo}', run.targetRepo).replace('{pr}', formatCount(run.pr.number, lang))
+        : missing
+    case 'review': {
+      if (!run.pr) return missing
+      const state = t.value.run.prState[run.pr.state]
+      return run.pr.state === 'merged'
+        ? label.replace('{state}', state.toLocaleLowerCase(lang))
+        : state
+    }
+    default:
+      return missing
   }
-  return (Object.keys(values) as ExampleStep[]).map((key) => ({
-    key,
-    label: e.steps[key],
-    value: values[key],
-  }))
 })
 </script>
 
 <template>
-  <h2 class="landing-title">{{ t.landing.example.title }}</h2>
-  <ol class="example">
-    <li v-for="step in steps" :key="step.key" class="example__step" data-testid="example-step">
-      <span class="example__label">{{ step.label }}</span>
-      <strong class="example__value">{{ step.value }}</strong>
-    </li>
-  </ol>
-  <RouterLink
-    v-if="run"
-    :to="{ name: 'run', params: { id: run.id } }"
-    class="example__link"
+  <a
+    v-if="!run.demo && run.runUrl"
+    class="fact"
     data-testid="example-link"
-    >{{ t.landing.example.link }} →</RouterLink
+    :href="run.runUrl"
+    target="_blank"
+    rel="noopener noreferrer"
   >
+    <span class="key">{{ ticketKey(run) }}</span>
+    <strong aria-live="polite">{{ fact }}</strong>
+    <span class="link">{{ t.landing.example.link }} →</span>
+  </a>
 </template>
 
 <style scoped>
-.example {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin: var(--space-6) 0 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--section-line);
-  border-radius: var(--radius-sm);
-  background: var(--section-card);
-}
-
-.example__step {
+.fact {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border-left: 1px solid var(--section-line);
-}
-
-.example__step:first-child {
-  border-left: 0;
-}
-
-@media (max-width: 760px) {
-  .example {
-    grid-template-columns: 1fr;
-  }
-
-  .example__step {
-    flex-direction: row;
-    justify-content: space-between;
-    border-left: 0;
-    border-top: 1px solid var(--section-line);
-  }
-
-  .example__step:first-child {
-    border-top: 0;
-  }
-}
-
-.example__label {
-  font-size: var(--text-xs);
-  color: var(--section-muted);
-}
-
-.example__value {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--color-accent);
   font-size: var(--text-sm);
-  font-weight: 600;
+  line-height: 1.5;
 }
-
-.example__link {
-  display: inline-block;
-  margin-top: var(--space-4);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--section-accent);
+.fact:hover,
+.fact:focus-visible {
+  background: var(--color-accent-wash);
   text-decoration: none;
 }
-
-.example__link:hover {
+.key {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font: 600 var(--text-xs) var(--font-mono);
+}
+.link {
+  color: var(--color-accent);
+}
+.fact:hover .link {
   text-decoration: underline;
 }
 </style>

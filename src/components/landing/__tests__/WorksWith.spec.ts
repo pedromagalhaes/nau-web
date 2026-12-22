@@ -21,17 +21,36 @@ describe('WorksWith', () => {
   it('links each tool logo to where it is used', async () => {
     const wrapper = await mountStrip()
     const links = wrapper.findAll('[data-testid="tool"]')
-    expect(links.map((link) => link.attributes('aria-label'))).toEqual(['Jira', 'GitHub', 'npm'])
+    expect(links.map((link) => link.attributes('aria-label'))).toEqual([
+      'Jira',
+      'GitHub',
+      'npm',
+      'Docker',
+      'Ubuntu',
+      'Claude',
+    ])
     expect(links.map((link) => link.attributes('href'))).toEqual([
       'https://www.atlassian.com/software/jira',
       SANDBOX_REPO_URL,
-      '/packages',
+      'https://www.npmjs.com/',
+      '/#isolation',
+      '/#isolation',
+      '/#isolation',
     ])
   })
 
-  it('ships a light and a dark logo for each tool', async () => {
+  it('uses themed images and inline tool icons', async () => {
     const wrapper = await mountStrip()
-    for (const link of wrapper.findAll('[data-testid="tool"]')) {
+    expect(wrapper.findAll('svg').map((icon) => icon.attributes('data-icon'))).toEqual([
+      'docker',
+      'ubuntu',
+      'claude',
+    ])
+    const imageLinks = wrapper
+      .findAll('[data-testid="tool"]')
+      .filter((link) => link.find('img').exists())
+    expect(imageLinks).toHaveLength(3)
+    for (const link of imageLinks) {
       expect(link.findAll('img').map((img) => img.classes())).toEqual([
         expect.arrayContaining(['works-with__logo--light']),
         expect.arrayContaining(['works-with__logo--dark']),

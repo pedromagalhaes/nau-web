@@ -1,19 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-test('a direct link opens the run', async ({ page }) => {
-  await page.goto('/#/runs/9008-1')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Show the release date next to each package',
-  )
-  await expect(page.getByText('There is no run with this id.')).toHaveCount(0)
-})
-
-test('an unknown run id shows the not-found state with a way back', async ({ page }) => {
-  await page.goto('/#/runs/nope')
-  await expect(page.getByRole('navigation')).toBeVisible()
-  await expect(page.getByText('There is no run with this id.')).toBeVisible()
-  await page.getByRole('main').getByRole('link').first().click()
+test('old run bookmarks return to history', async ({ page }) => {
+  await page.goto('/#/runs#run-50839273707-1')
   await expect(page).toHaveURL(/#\/runs$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Run history')
+  await expect(page.getByTestId('run-details')).toHaveCount(0)
 })
 
 test('costs reformat in Portuguese', async ({ page }) => {
@@ -34,25 +25,41 @@ test('no horizontal page scroll at 390 px', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0)
 })
 
-test('a Jira row opens its public details in both languages', async ({ page }) => {
+test('real tickets link to their Actions run in both languages', async ({ page }) => {
   await page.goto('/#/runs')
-  const row = page.getByRole('row').filter({ hasText: 'NAU-4' }).filter({ hasNotText: 'NAU-40' })
-  await expect(row).toContainText('nau-web')
-  await row.getByRole('link', { name: 'NAU-4', exact: true }).click()
-  await expect(page.getByText('Target repository', { exact: true })).toBeVisible()
-  await expect(page.locator('a[href$="/nau-web/pull/4"]')).toBeVisible()
+  const link = page.getByRole('link', { name: /NAU-4 · View the run on GitHub Actions/ })
+  await expect(link).toHaveAttribute(
+    'href',
+    'https://github.com/pedromagalhaes/ai-delivery-sandbox/actions/runs/50839273707',
+  )
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link.locator('svg[data-icon="external"]')).toBeVisible()
   await page.getByTestId('lang-pt').click()
-  await expect(page.getByText('Repositório de destino', { exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'NAU-4', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: /NAU-4 · Ver a execução no GitHub Actions/ }),
+  ).toBeVisible()
 })
 
-test('a demo run is tagged as an example and links nowhere outside the site', async ({ page }) => {
-  await page.goto('/#/runs/9006-1')
-  await expect(page.getByTestId('example-tag')).toBeVisible()
-  await expect(page.locator('main a[href^="http"]')).toHaveCount(0)
+test('examples keep their labels and never link to simulated runs', async ({ page }) => {
+  await page.goto('/#/runs')
+  const rows = page.locator('tbody tr').filter({ has: page.getByTestId('example-tag') })
+  await expect(rows.first()).toBeVisible()
+  await expect(rows.locator('a')).toHaveCount(0)
+  await expect(page.getByTestId('example-tag').first()).toHaveCSS('font-family', /ui-monospace/)
 })
 
-test('the example tag uses the monospace font', async ({ page }) => {
-  await page.goto('/#/runs/9103-1')
-  await expect(page.getByTestId('example-tag')).toHaveCSS('font-family', /ui-monospace/)
+test('history can be narrowed to a real ticket', async ({ page }) => {
+  await page.goto('/#/runs')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Run history')
+  await expect(page.getByRole('searchbox')).toBeInViewport()
+  await expect(page.locator('main .band, .overview, [data-testid="latest-run"]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Real', exact: true }).click()
+  await page.getByRole('searchbox').fill('nau-4')
+  await expect(page.locator('tbody tr')).toHaveCount(1)
+  await expect(page.locator('tbody')).toContainText('NAU-4')
+  await expect(page.locator('tbody a')).toHaveAttribute('href', /actions\/runs\/50839273707$/)
+  await expect(page.getByRole('searchbox')).toHaveValue('nau-4')
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page.getByRole('searchbox')).toHaveValue('')
+  await expect(page.getByTestId('example-tag').first()).toBeVisible()
 })
