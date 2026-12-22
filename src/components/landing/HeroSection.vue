@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSteps } from './useSteps'
+import WorksWith from './WorksWith.vue'
 import { useLocale } from '@/composables/useLocale'
 import { AGENT_BUDGET_USD, AGENT_TIMEOUT_MS } from '@/config/limits'
 import { formatDuration, formatUsd } from '@/data/format'
@@ -45,6 +46,7 @@ const lit = useSteps(props, () => barriers.value.length, 400, 450)
           >{{ t.landing.common.seeRealPr }}</a
         >
       </div>
+      <WorksWith />
     </div>
     <figure class="hero__box landing-card" :class="{ 'is-sealed': lit >= barriers.length }">
       <figcaption class="hero__caption">{{ t.landing.hero.boxLabel }}</figcaption>

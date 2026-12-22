@@ -23,7 +23,8 @@
   },
   "footer": {
     "text": "This site will be changed by the pipeline it describes.",
-    "repo": "Source on GitHub"
+    "repo": "Source on GitHub",
+    "trademarks": "GitHub, Jira and npm logos belong to their owners. npm is a registered trademark of npm, Inc."
   },
   "common": {
     "notRecorded": "-",
@@ -341,6 +342,7 @@
       "title": "An AI agent that changes real code inside a sealed box",
       "lead": "Anyone on the team files a Jira ticket. After a person approves it, the agent works with no internet, no keys and a fixed budget. Fixed rules, the repository's tests and a person decide what ships.",
       "howItWorks": "How it works",
+      "worksWith": "Works with",
       "boxLabel": "The limits on every run",
       "agent": "AI agent",
       "barriers": {
