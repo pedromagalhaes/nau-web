@@ -8,9 +8,11 @@ import LimitBudgetIcon from '../LimitBudgetIcon.vue'
 import LimitProxyIcon from '../LimitProxyIcon.vue'
 import LimitTimeIcon from '../LimitTimeIcon.vue'
 import LimitOfflineIcon from '../LimitOfflineIcon.vue'
+import BrandSymbol from '../BrandSymbol.vue'
 import SecurityBoxDiagram from '../SecurityBoxDiagram.vue'
 
 const icons: [string, Component][] = [
+  ['brand-symbol', BrandSymbol],
   ['proof-sealed', ProofSealedIcon],
   ['proof-verified', ProofVerifiedIcon],
   ['proof-real', ProofRealIcon],

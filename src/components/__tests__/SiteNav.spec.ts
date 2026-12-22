@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import SiteNav from '../SiteNav.vue'
 import { routes } from '@/router'
 import { useLocale } from '@/composables/useLocale'
+import en from '@/i18n/en.json'
 
 async function mountAt(path: string) {
   const router = createRouter({ history: createMemoryHistory(), routes })
@@ -28,6 +29,15 @@ describe('SiteNav', () => {
       'Na sua equipa',
       'Segurança',
     ])
+  })
+
+  it('shows the brand symbol before the site name, linking home', async () => {
+    const wrapper = await mountAt('/runs')
+    const brand = wrapper.find('.nav__brand')
+    expect(brand.attributes('href')).toBe('/')
+    expect(brand.element.firstElementChild?.getAttribute('data-icon')).toBe('brand-symbol')
+    expect(brand.find('svg').attributes('aria-hidden')).toBe('true')
+    expect(brand.text()).toBe(en.meta.siteName)
   })
 
   it('marks the current page', async () => {

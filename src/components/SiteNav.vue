@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { ThemeSwitcher } from '@pedromagalhaes/nau-lib-ui'
 import LanguageSwitcher from './LanguageSwitcher.vue'
+import BrandSymbol from './icons/BrandSymbol.vue'
 import { useLocale } from '@/composables/useLocale'
 
 const { t } = useLocale()
@@ -17,7 +18,10 @@ const links = computed(() => [
 
 <template>
   <header class="nav">
-    <RouterLink :to="{ name: 'home' }" class="nav__brand">{{ t.meta.siteName }}</RouterLink>
+    <RouterLink :to="{ name: 'home' }" class="nav__brand">
+      <BrandSymbol />
+      <span>{{ t.meta.siteName }}</span>
+    </RouterLink>
     <nav class="nav__links" :aria-label="t.nav.label">
       <RouterLink
         v-for="link in links"
@@ -60,6 +64,9 @@ const links = computed(() => [
 }
 
 .nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font: 600 var(--text-base) var(--font-sans);
   color: var(--color-text);
   text-decoration: none;
