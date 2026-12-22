@@ -65,6 +65,16 @@ describe('RunsTable', () => {
     expect(text).not.toContain('undefined')
   })
 
+  it('colours the outcome and the risk of each row', async () => {
+    const run = data.runs.find((entry) => entry.outcome === 'blocked' && entry.risk === 'R3')!
+    const wrapper = await mountTable([run])
+    const labels = wrapper.findAll('[data-testid="status-label"]')
+    expect(labels.map((label) => [label.text(), label.attributes('data-tone')])).toEqual([
+      [en.runs.outcomes.blocked, 'danger'],
+      ['R3', 'danger'],
+    ])
+  })
+
   it('links each row to its run page', async () => {
     const wrapper = await mountTable()
     const rows = wrapper.findAll('tbody tr')

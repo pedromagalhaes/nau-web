@@ -11,6 +11,7 @@ import { useRunFilters, type RunSortKey } from '@/composables/useRunFilters'
 import { useSiteData } from '@/composables/useSiteData'
 import { formatShare, formatUsd } from '@/data/format'
 import { headlineStats, realModels, realRuns } from '@/data/stats'
+import { mergedShareTone } from '@/data/status'
 
 const data = useSiteData()
 const { locale, t } = useLocale()
@@ -37,6 +38,7 @@ const stats = computed(() => [
   {
     label: t.value.runs.stats.merged,
     value: formatShare(headline.value.mergedShare, locale.value),
+    tone: mergedShareTone(headline.value.mergedShare),
   },
 ])
 
@@ -62,7 +64,13 @@ function onSort(key: RunSortKey) {
   <section class="page">
     <PageBand :title="t.runs.title" :intro="t.runs.intro">
       <div class="runs__stats">
-        <StatCard v-for="stat in stats" :key="stat.label" :label="stat.label" :value="stat.value" />
+        <StatCard
+          v-for="stat in stats"
+          :key="stat.label"
+          :label="stat.label"
+          :value="stat.value"
+          :tone="stat.tone"
+        />
       </div>
       <template v-if="hasRealRuns">
         <p class="runs__note" data-testid="models">{{ modelsLine }}</p>

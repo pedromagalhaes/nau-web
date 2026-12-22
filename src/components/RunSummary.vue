@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import StatusLabel from './StatusLabel.vue'
 import { useLocale } from '@/composables/useLocale'
 import { formatDate, formatUsd } from '@/data/format'
+import { outcomeTone } from '@/data/status'
 import type { RunEntry } from '@/data/types'
 
 const props = defineProps<{ run: RunEntry }>()
@@ -21,7 +23,9 @@ const details = computed(
     class="run-summary"
     data-testid="run-summary"
   >
-    <span class="run-summary__outcome">{{ outcome }}</span>
+    <span class="run-summary__outcome"
+      ><StatusLabel :tone="outcomeTone(run.outcome)" :text="outcome"
+    /></span>
     <strong class="run-summary__title">{{ run.issue.title }}</strong>
     <span class="run-summary__details">{{ details }}</span>
   </RouterLink>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
-defineProps<{ label: string; value: string }>()
+import type { StatusTone } from '@/data/status'
+
+defineProps<{ label: string; value: string; tone?: StatusTone }>()
 </script>
 
 <template>
-  <div class="stat-card" data-testid="stat-card">
+  <div class="stat-card" data-testid="stat-card" :data-tone="tone">
     <p class="stat-card__label">{{ label }}</p>
     <strong class="stat-card__value">{{ value }}</strong>
   </div>
@@ -29,5 +31,13 @@ defineProps<{ label: string; value: string }>()
 .stat-card__value {
   font: 600 var(--text-xl) var(--font-sans);
   color: var(--color-text);
+}
+
+.stat-card[data-tone='success'] .stat-card__value {
+  color: var(--color-success);
+}
+
+.stat-card[data-tone='attention'] .stat-card__value {
+  color: var(--color-attention);
 }
 </style>

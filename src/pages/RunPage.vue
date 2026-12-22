@@ -4,9 +4,11 @@ import { RouterLink } from 'vue-router'
 import CapturedAt from '@/components/CapturedAt.vue'
 import ExampleTag from '@/components/ExampleTag.vue'
 import PageBand from '@/components/PageBand.vue'
+import StatusLabel from '@/components/StatusLabel.vue'
 import { useLocale } from '@/composables/useLocale'
 import { useSiteData } from '@/composables/useSiteData'
 import { formatDate, formatDuration, formatUsd } from '@/data/format'
+import { outcomeTone, riskTone } from '@/data/status'
 
 const props = defineProps<{ id: string }>()
 const data = useSiteData()
@@ -50,9 +52,17 @@ const facts = computed(() => {
   const entry = run.value
   if (!entry) return []
   return [
-    { label: t.value.run.outcome, value: t.value.runs.outcomes[entry.outcome] },
+    {
+      label: t.value.run.outcome,
+      value: t.value.runs.outcomes[entry.outcome],
+      tone: outcomeTone(entry.outcome),
+    },
     ...(entry.reason ? [{ label: t.value.run.reason, value: entry.reason }] : []),
-    { label: t.value.run.risk, value: entry.risk ?? '-' },
+    {
+      label: t.value.run.risk,
+      value: entry.risk ?? '-',
+      tone: entry.risk ? riskTone(entry.risk) : undefined,
+    },
     { label: t.value.run.model, value: entry.model },
     { label: t.value.run.turns, value: entry.turns === null ? '-' : String(entry.turns) },
     { label: t.value.run.cost, value: formatUsd(entry.costUsd, locale.value) },
@@ -113,7 +123,10 @@ const facts = computed(() => {
         </div>
         <div v-for="fact in facts" :key="fact.label" class="run__fact">
           <dt>{{ fact.label }}</dt>
-          <dd>{{ fact.value }}</dd>
+          <dd>
+            <StatusLabel v-if="fact.tone" :tone="fact.tone" :text="fact.value" />
+            <template v-else>{{ fact.value }}</template>
+          </dd>
         </div>
       </dl>
 
@@ -122,9 +135,10 @@ const facts = computed(() => {
         <ul v-if="run.checks.length" class="run__checks">
           <li v-for="check in run.checks" :key="check.name" class="run__check">
             <span>{{ check.name }}</span>
-            <span :class="check.passed ? 'run__pass' : 'run__fail'">
-              {{ check.passed ? t.run.passed : t.run.failed }}
-            </span>
+            <StatusLabel
+              :tone="check.passed ? 'success' : 'danger'"
+              :text="check.passed ? t.run.passed : t.run.failed"
+            />
           </li>
         </ul>
         <p v-else class="run__muted">{{ t.run.noChecks }}</p>
@@ -254,14 +268,6 @@ const facts = computed(() => {
 
 .run__check:first-child {
   border-top: 0;
-}
-
-.run__pass {
-  color: var(--color-success);
-}
-
-.run__fail {
-  color: var(--color-error);
 }
 
 .run__muted {
