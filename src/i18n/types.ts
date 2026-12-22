@@ -104,6 +104,7 @@ export interface SecurityCopy extends PageTitle {
   intro: string
   boxTitle: string
   boxIntro: string
+  boxDiagram: string
   boxLimits: { budget: string; cap: string; time: string; internet: string }
   codeLink: string
   spendingTitle: string

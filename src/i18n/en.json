@@ -276,6 +276,7 @@
     ],
     "boxTitle": "The box",
     "boxIntro": "Every agent run is capped in money, time and access.",
+    "boxDiagram": "The agent reaches the model only through the proxy",
     "boxLimits": {
       "budget": "agent budget per run",
       "cap": "hard cap per run in the model proxy",

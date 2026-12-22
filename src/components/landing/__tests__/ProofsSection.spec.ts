@@ -20,6 +20,21 @@ describe('ProofsSection', () => {
     ])
   })
 
+  it('puts a decorative icon left of each proof title', () => {
+    const proofs = mountSection(ProofsSection).findAll('[data-testid="proof"]')
+    expect(proofs.map((proof) => proof.find('svg').attributes('data-icon'))).toEqual([
+      'proof-sealed',
+      'proof-verified',
+      'proof-real',
+    ])
+    for (const proof of proofs) {
+      const head = proof.find('.proofs__head')
+      expect(head.element.firstElementChild?.tagName.toLowerCase()).toBe('svg')
+      expect(head.find('svg').attributes('aria-hidden')).toBe('true')
+      expect(head.find('h3').exists()).toBe(true)
+    }
+  })
+
   it('states the USD 1 budget, enforced by the agent and the proxy, in the sealed card', () => {
     const sealed = mountSection(ProofsSection).findAll('[data-testid="proof"]')[0]!
     expect(sealed.text()).toContain('$1.00')

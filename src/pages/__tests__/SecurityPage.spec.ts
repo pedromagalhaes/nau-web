@@ -31,6 +31,27 @@ describe('SecurityPage', () => {
     ])
   })
 
+  it('gives each box limit its own decorative icon', () => {
+    const icons = mount(SecurityPage).findAll('[data-testid="box-limit"] svg')
+    expect(icons.map((svg) => svg.attributes('data-icon'))).toEqual([
+      'limit-budget',
+      'limit-proxy',
+      'limit-time',
+      'limit-offline',
+    ])
+    for (const svg of icons) expect(svg.attributes('aria-hidden')).toBe('true')
+  })
+
+  it('opens the box with a labelled diagram above the limits', () => {
+    const section = mount(SecurityPage).find('[data-testid="box-diagram"]')
+    expect(section.attributes('role')).toBe('img')
+    expect(section.find('title').text()).toBe(en.security.boxDiagram)
+    const order = [...section.element.parentElement!.children].map((node) =>
+      node.tagName.toLowerCase(),
+    )
+    expect(order.indexOf('svg')).toBeLessThan(order.indexOf('ul'))
+  })
+
   it('links each box limit to the file that enforces it', () => {
     const links = mount(SecurityPage).findAll('[data-testid="box-limit"] a')
     expect(links.map((a) => a.attributes('href'))).toEqual([
@@ -94,5 +115,6 @@ describe('SecurityPage', () => {
     expect(text).toContain(pt.security.spending.proxy)
     expect(text).not.toContain('1,50')
     expect(text).not.toContain(en.security.ownerOnly)
+    expect(wrapper.find('[data-testid="box-diagram"] title').text()).toBe(pt.security.boxDiagram)
   })
 })
