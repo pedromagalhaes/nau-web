@@ -29,7 +29,7 @@ const proofs = computed(() => {
       text: p.sealed.text.replace('{budget}', formatUsd(AGENT_BUDGET_USD, locale.value)),
       evidence: null,
       link: p.sealed.link,
-      to: '/security',
+      to: '/#s-security',
     },
     {
       key: 'verified',
@@ -38,7 +38,7 @@ const proofs = computed(() => {
       text: p.verified.text,
       evidence: null,
       link: p.verified.link,
-      to: '/pipeline',
+      to: '/#s-pipeline',
     },
     {
       key: 'real',
@@ -56,21 +56,49 @@ const proofs = computed(() => {
 <template>
   <h2 class="landing-title">{{ t.landing.proofs.title }}</h2>
   <ul class="proofs">
-    <li
-      v-for="proof in proofs"
-      :key="proof.key"
-      class="proofs__card landing-card"
-      data-testid="proof"
-    >
-      <div class="proofs__head">
-        <component :is="proof.icon" />
-        <h3 class="proofs__title">{{ proof.title }}</h3>
-      </div>
-      <p class="proofs__text">{{ proof.text }}</p>
-      <p v-if="proof.evidence" class="proofs__evidence landing-mono" data-testid="proof-evidence">
-        {{ proof.evidence }}
-      </p>
-      <RouterLink :to="proof.to" class="proofs__link">{{ proof.link }} →</RouterLink>
+    <li v-for="proof in proofs" :key="proof.key" data-testid="proof">
+      <RouterLink
+        :to="proof.to"
+        class="proofs__card landing-card"
+        :class="proof.key"
+        :aria-labelledby="`proof-${proof.key} action-${proof.key}`"
+      >
+        <div class="proofs__head">
+          <component :is="proof.icon" class="proofs__icon" />
+          <h3 :id="`proof-${proof.key}`" class="proofs__title">{{ proof.title }}</h3>
+          <svg
+            class="trace"
+            viewBox="0 0 96 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <g v-if="proof.key === 'sealed'">
+              <rect x="34" y="6" width="36" height="36" rx="6" stroke-dasharray="3 4" />
+              <path d="M4 24h30m36 0h22M46 18h12v12H46z" />
+            </g>
+            <g v-else-if="proof.key === 'verified'">
+              <path d="M4 24h31m34 0h23" />
+              <circle cx="52" cy="24" r="17" />
+              <path d="m44 24 6 6 10-12" />
+            </g>
+            <g v-else>
+              <path d="M4 34h88M22 34c16 0 12-20 28-20h17c14 0 10 20 25 20" />
+              <circle cx="54" cy="14" r="4" fill="var(--section-card)" />
+            </g>
+          </svg>
+        </div>
+        <p class="proofs__text">{{ proof.text }}</p>
+        <p v-if="proof.evidence" class="proofs__evidence landing-mono" data-testid="proof-evidence">
+          {{ proof.evidence }}
+        </p>
+        <span :id="`action-${proof.key}`" class="proofs__link"
+          >{{ proof.link }} <span aria-hidden="true">→</span></span
+        >
+      </RouterLink>
     </li>
   </ul>
 </template>
@@ -92,17 +120,98 @@ const proofs = computed(() => {
 }
 
 .proofs__card {
+  --ink: var(--section-accent);
+  --wash: var(--section-mark);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  height: 100%;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  text-decoration: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
 }
-
+.verified {
+  --ink: var(--section-ok);
+  --wash: var(--color-success-subtle);
+}
+.real {
+  --ink: var(--color-attention);
+  --wash: var(--color-attention-subtle);
+}
 .proofs__head {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
-
+.proofs__icon {
+  box-sizing: content-box;
+  padding: var(--space-2);
+  background: var(--wash);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+.trace {
+  width: var(--space-24);
+  min-width: 0;
+  margin-left: auto;
+  color: var(--ink);
+  opacity: 0.6;
+  transition: opacity var(--transition);
+}
+.proofs__card:is(:focus-visible, :active) {
+  border-color: var(--ink);
+}
+.proofs__card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: var(--space-1);
+}
+@media (hover: hover) {
+  .proofs__card:hover {
+    border-color: var(--ink);
+    box-shadow: 0 var(--space-2) var(--space-6) var(--wash);
+  }
+}
+.proofs__card:is(:hover, :focus-visible, :active) .proofs__icon {
+  background: var(--ink);
+  color: var(--section-on-fill);
+}
+.proofs__card:is(:hover, :focus-visible, :active) .trace {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .proofs__card:hover {
+      transform: translateY(calc(-1 * var(--space-1)));
+    }
+  }
+  .proofs__card:active {
+    transform: scale(0.99);
+  }
+  .proofs__card:is(:hover, :focus-visible, :active) .proofs__link span {
+    transform: translateX(var(--space-1));
+  }
+  .proofs__card:is(:hover, :focus-visible, :active) .trace path {
+    animation: draw 550ms ease-out;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dasharray: 0 160;
+  }
+  to {
+    stroke-dasharray: 160 160;
+  }
+}
+.proofs__title,
+.proofs__evidence {
+  color: var(--section-fg);
+}
 .proofs__title {
   margin: 0;
   font-size: var(--text-lg);
@@ -125,11 +234,13 @@ const proofs = computed(() => {
 .proofs__link {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--section-accent);
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--section-line);
 }
-
-.proofs__link:hover {
-  text-decoration: underline;
+.proofs__link span {
+  transition: transform var(--transition);
 }
 </style>

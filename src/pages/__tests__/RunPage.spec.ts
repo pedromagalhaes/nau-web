@@ -13,7 +13,7 @@ const data = fixture as SiteData
 
 async function mountRun(id: string, siteData: SiteData = data) {
   const router = createRouter({ history: createMemoryHistory(), routes })
-  await router.push(`/runs/${id}`)
+  await router.push(`/runs#run-${id}`)
   await router.isReady()
   return mount(RunPage, {
     props: { id },
@@ -133,5 +133,36 @@ describe('RunPage', () => {
     expect(wrapper.text()).toContain(en.run.notFound)
     const back = wrapper.findAll('a').find((a) => a.text() === en.run.backToRuns)
     expect(back?.attributes('href')).toMatch(/\/runs$/)
+  })
+
+  it('explains the selected risk and resets the selection on run changes', async () => {
+    const wrapper = await mountRun('50839273707-1')
+    await wrapper.get('[data-step="risk"] button').trigger('click')
+    expect(wrapper.get('#run-detail').text()).toContain(en.pipeline.risk.levels.R1.what)
+    await wrapper.get('[data-step="checks"] button').trigger('click')
+    expect(wrapper.get('#run-detail').text()).toContain('6 of 6')
+    await wrapper.setProps({ id: '9001-1' })
+    expect(wrapper.get('[data-step="ticket"] button').attributes('aria-pressed')).toBe('true')
+    await wrapper.get('[data-step="checks"] button').trigger('click')
+    expect(wrapper.get('#run-detail').text()).toContain(en.run.noChecks)
+  })
+  it('explains known checks while keeping unrecognised checks and failures visible', async () => {
+    const run = data.runs[0]!
+    const wrapper = await mountRun(run.id, {
+      ...data,
+      runs: [
+        {
+          ...run,
+          checks: [
+            { name: 'type-check', passed: true },
+            { name: 'custom', passed: false },
+          ],
+        },
+      ],
+    })
+    expect(wrapper.get('details p').text()).toBe(en.run.checkInfo.types)
+    expect(wrapper.get('.plain').text()).toContain('custom')
+    expect(wrapper.get('.plain').text()).toContain(en.run.failed)
+    expect(wrapper.get('.score').text()).toBe('1/2')
   })
 })

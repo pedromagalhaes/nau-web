@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import BaseIcon from './icons/BaseIcon.vue'
 import { useLocale } from '@/composables/useLocale'
 import type { RunSortKey, SortDirection } from '@/composables/useRunFilters'
 import { formatDate, formatDuration, formatUsd } from '@/data/format'
@@ -75,17 +75,28 @@ const rows = computed(() =>
         <tr v-for="row in rows" :key="row.run.id">
           <td :data-label="t.runs.columns.date">{{ row.date }}</td>
           <td :data-label="t.runs.columns.issue">
-            <RouterLink :to="{ name: 'run', params: { id: row.run.id } }">
-              {{ row.run.issue.title }}
-            </RouterLink>
-            <ExampleTag v-if="row.run.demo" class="runs-table__tag" />
-            <span class="runs-table__source"
-              >{{ t.run.sources[row.run.issue.source]
-              }}<template v-if="row.run.issue.source === 'github-issue'">
-                #{{ row.run.issue.number }}</template
+            <div>
+              <a
+                v-if="!row.run.demo && row.run.runUrl"
+                :href="row.run.runUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                :title="t.run.actions"
+                :aria-label="row.run.issue.title + ' · ' + t.run.actions"
               >
-              · {{ row.run.targetRepo }}</span
-            >
+                {{ row.run.issue.title }}
+                <BaseIcon name="external"><path d="M5 19 19 5M6 5h13v13" /></BaseIcon>
+              </a>
+              <span v-else>{{ row.run.issue.title }}</span>
+              <ExampleTag v-if="row.run.demo" class="runs-table__tag" />
+              <span class="runs-table__source"
+                >{{ t.run.sources[row.run.issue.source]
+                }}<template v-if="row.run.issue.source === 'github-issue'">
+                  #{{ row.run.issue.number }}</template
+                >
+                · {{ row.run.targetRepo }}</span
+              >
+            </div>
           </td>
           <td :data-label="t.runs.columns.outcome">
             <StatusLabel :tone="outcomeTone(row.run.outcome)" :text="row.outcome" />
@@ -118,21 +129,48 @@ const rows = computed(() =>
 }
 
 .runs-table__caption {
-  padding: var(--space-3) var(--space-4);
-  text-align: left;
-  color: var(--color-text-muted);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 th,
 td {
   padding: var(--space-3) var(--space-4);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-top: 1px solid var(--color-border);
   color: var(--color-text);
 }
 
+tbody tr:hover,
+tbody tr:focus-within {
+  background: var(--color-accent-wash);
+}
+tbody a {
+  font-weight: 600;
+  text-decoration: none;
+}
+tbody a svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+tbody a:hover {
+  text-decoration: underline;
+}
+td {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+th[aria-sort]:not([aria-sort='none']),
+.runs-table__sort:hover {
+  color: var(--color-accent);
+}
 th {
+  background: var(--color-surface);
   color: var(--color-text-muted);
   font-weight: 600;
 }
@@ -147,6 +185,10 @@ th {
   color: var(--color-text-muted);
 }
 
+.runs-table__sort,
+td:nth-last-child(-n + 2) {
+  white-space: nowrap;
+}
 .runs-table__sort {
   padding: 0;
   border: none;
@@ -167,7 +209,7 @@ th {
 }
 
 /* Narrow screens: each row becomes a card, labelled from data-label. */
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .runs-table {
     border: none;
   }
@@ -183,6 +225,13 @@ th {
     display: block;
   }
 
+  th:not([aria-sort]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   thead tr {
     display: flex;
     flex-wrap: wrap;
@@ -190,6 +239,7 @@ th {
   }
 
   th {
+    border-radius: var(--radius-sm);
     border: none;
     padding: var(--space-1) var(--space-2);
   }
@@ -203,12 +253,16 @@ th {
 
   td {
     display: grid;
-    grid-template-columns: 7rem 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    justify-items: start;
     gap: var(--space-3);
     border-top: none;
     padding: var(--space-2) var(--space-4);
   }
 
+  td .status-label {
+    white-space: normal;
+  }
   td::before {
     content: attr(data-label);
     color: var(--color-text-muted);

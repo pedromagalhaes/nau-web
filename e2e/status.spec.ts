@@ -11,7 +11,9 @@ const tokens = {
 for (const scheme of ['dark', 'light'] as const) {
   test(`the risk scale takes its colours from the ${scheme} theme tokens`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme })
-    await page.goto('/#/pipeline')
+    await page.goto('/#/#s-pipeline')
+    await page.getByRole('button', { name: 'Risk and tests' }).click()
+    await expect(page.getByTestId('risk')).toBeVisible()
     for (const [tone, level] of Object.entries(tones)) {
       const label = page.locator(`[data-testid="risk-level"] [data-tone="${tone}"]`)
       await expect(label).toHaveText(level)

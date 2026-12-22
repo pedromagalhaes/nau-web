@@ -14,8 +14,8 @@ describe('ProofsSection', () => {
       en.landing.proofs.real.title,
     ])
     expect(proofs.map((proof) => proof.find('a').attributes('href'))).toEqual([
-      '/security',
-      '/pipeline',
+      '/#s-security',
+      '/#s-pipeline',
       '/runs',
     ])
   })
@@ -63,4 +63,17 @@ describe('ProofsSection', () => {
     expect(wrapper.find('[data-testid="proof-evidence"]').exists()).toBe(false)
     expect(wrapper.html()).not.toMatch(/NaN|undefined|\{/)
   })
+})
+
+it('makes each proof a single link named by its heading and action', () => {
+  const wrapper = mountSection(ProofsSection)
+  for (const card of wrapper.findAll('[data-testid="proof"]')) {
+    expect(card.findAll('a')).toHaveLength(1)
+    const link = card.get('a')
+    expect(link.get('.proofs__text').text()).toBeTruthy()
+    expect(link.attributes('aria-labelledby')).toBe(
+      [link.get('h3').attributes('id'), link.get('.proofs__link').attributes('id')].join(' '),
+    )
+    expect(link.get('.trace').attributes('aria-hidden')).toBe('true')
+  }
 })

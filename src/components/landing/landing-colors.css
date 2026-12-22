@@ -1,5 +1,6 @@
 /* Landing colours map to library tokens, so the landing follows the design system and its theme. */
-.landing-section {
+.landing-section,
+.scene.exchange {
   --section-bg: var(--color-bg);
   --section-fg: var(--color-text);
   --section-muted: var(--color-text-muted);
@@ -11,7 +12,7 @@
   --section-mark: var(--color-accent-wash);
 }
 
-.landing-section:nth-child(even) {
+.landing-section:nth-of-type(even) {
   --section-bg: var(--color-surface);
   --section-card: var(--color-bg);
 }

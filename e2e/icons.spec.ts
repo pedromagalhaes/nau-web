@@ -16,40 +16,32 @@ for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme })
     })
 
-    test('the proof cards show their icons', async ({ page }) => {
+    test('the five process steps show their icons', async ({ page }) => {
       await page.goto('/')
-      for (const name of ['proof-sealed', 'proof-verified', 'proof-real']) {
-        const icon = page.locator(`[data-testid="proof"] svg[data-icon="${name}"]`)
+      for (const name of ['ticket', 'sealed', 'risk', 'pr', 'checks']) {
+        const icon = page.locator(
+          `[data-testid="pipeline-diagram"] button svg[data-icon="${name}"]`,
+        )
         await expect(icon).toBeVisible()
         const box = await icon.boundingBox()
         expect(box?.width).toBeGreaterThan(0)
       }
     })
 
-    test('the box shows its limit icons and diagram', async ({ page }) => {
-      await page.goto('/#/security')
-      for (const name of ['limit-budget', 'limit-proxy', 'limit-time', 'limit-offline']) {
-        await expect(
-          page.locator(`[data-testid="box-limit"] svg[data-icon="${name}"]`),
-        ).toBeVisible()
+    test('the isolation diagram shows agent, proxy and model icons', async ({ page }) => {
+      await page.goto('/#/#isolation')
+      for (const name of ['claude-code', 'sealed', 'claude']) {
+        await expect(page.locator(`.exchange button svg[data-icon="${name}"]`)).toBeVisible()
       }
-      const diagram = page.getByRole('img', {
-        name: 'The agent reaches the model only through the proxy',
-      })
-      await expect(diagram).toBeVisible()
     })
 
-    test('the diagram draws its proxy path in the accent and the rest in the text colour', async ({
-      page,
-    }) => {
-      await page.goto('/#/security')
+    test('the diagram draws the proxy path in the accent colour', async ({ page }) => {
+      await page.goto('/#/#isolation')
+      const wire = page.locator('.exchange .circuit')
+      await expect(wire).toBeVisible()
       const accent = await tokenColour(page, '--color-accent')
-      const text = await tokenColour(page, '--color-text')
-      expect(accent).not.toBe(text)
-      const diagram = page.getByTestId('box-diagram')
-      await expect(diagram.locator('.accent path')).toHaveCSS('stroke', accent)
-      await expect(diagram.locator('.accent circle')).toHaveCSS('fill', accent)
-      await expect(diagram.locator(':scope > path').first()).toHaveCSS('stroke', text)
+      await expect(wire.locator('.arrows')).toHaveCSS('stroke', accent)
+      await expect(wire.locator('.incoming')).toHaveCSS('fill', accent)
     })
   })
 }

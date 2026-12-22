@@ -1,18 +1,19 @@
 .landing-section {
   position: relative;
-  padding: var(--space-16) var(--space-6);
+  padding-block: var(--space-16);
   border-top: 1px solid var(--section-line);
   background: var(--section-bg);
   color: var(--section-fg);
 }
 
-.landing-section:first-child {
-  border-top: 0;
+.landing-section,
+#repositories,
+#monthly {
+  scroll-margin-top: var(--space-4);
 }
 
-.landing-section__inner {
-  width: min(var(--content-width), 100%);
-  margin: 0 auto;
+.landing-section:first-child {
+  border-top: 0;
 }
 
 .landing-sr {
@@ -57,7 +58,7 @@
 
 @media (max-width: 760px) {
   .landing-section {
-    padding: var(--space-12) var(--space-4);
+    padding-block: var(--space-12);
   }
 
   .landing-grid {
@@ -103,8 +104,21 @@
   transition: color var(--transition);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .flow-highlight {
+    animation: flow-highlight 700ms var(--arrival, 0s);
+  }
+  @keyframes flow-highlight {
+    50% {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 var(--space-2) var(--color-accent-wash);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .landing-section * {
+  .landing-section *,
+  .landing-section *::before {
     animation: none !important;
     transition: none !important;
   }

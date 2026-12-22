@@ -1,123 +1,181 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { ThemeSwitcher } from '@pedromagalhaes/nau-lib-ui'
-import LanguageSwitcher from './LanguageSwitcher.vue'
+import { SANDBOX_REPO_URL } from '@/config/links'
 import BrandSymbol from './icons/BrandSymbol.vue'
+import BaseIcon from './icons/BaseIcon.vue'
 import { useLocale } from '@/composables/useLocale'
 
 const { t } = useLocale()
-
-const links = computed(() => [
-  { name: 'home', label: t.value.nav.home, exact: true },
-  { name: 'pipeline', label: t.value.nav.pipeline, exact: true },
-  { name: 'runs', label: t.value.nav.runs, exact: false },
-  { name: 'team', label: t.value.nav.team, exact: true },
-  { name: 'security', label: t.value.nav.security, exact: true },
-])
 </script>
 
 <template>
   <header class="nav">
-    <RouterLink :to="{ name: 'home' }" class="nav__brand">
-      <BrandSymbol />
-      <span>{{ t.meta.siteName }}</span>
-    </RouterLink>
-    <nav class="nav__links" :aria-label="t.nav.label">
-      <RouterLink
-        v-for="link in links"
-        :key="link.name"
-        v-slot="{ href, navigate, isActive, isExactActive }"
-        :to="{ name: link.name }"
-        custom
-      >
-        <a
-          :href="href"
-          class="nav__link"
-          :aria-current="(link.exact ? isExactActive : isActive) ? 'page' : undefined"
-          data-testid="nav-link"
-          @click="navigate"
-        >
-          {{ link.label }}
-        </a>
+    <div class="nav__inner site-container">
+      <RouterLink :to="{ name: 'home' }" class="nav__brand">
+        <BrandSymbol />
+        <span>{{ t.meta.siteName }}</span>
       </RouterLink>
-    </nav>
-    <div class="nav__tools">
-      <LanguageSwitcher />
-      <ThemeSwitcher :labels="t.theme" />
+      <nav class="nav__links" :aria-label="t.nav.label">
+        <RouterLink v-slot="{ href, navigate, isExactActive }" to="/runs" custom>
+          <a
+            :href="href"
+            class="nav__link"
+            data-testid="nav-link"
+            :aria-current="isExactActive ? 'page' : undefined"
+            @click="navigate"
+          >
+            <BaseIcon name="runs"><path d="M2 12h5l3-8 4 16 3-8h5" /></BaseIcon>
+            <span>{{ t.nav.runs }}</span></a
+          >
+        </RouterLink>
+        <a
+          :href="SANDBOX_REPO_URL"
+          class="nav__link repo"
+          data-testid="nav-link"
+          :aria-label="t.nav.github"
+        >
+          <span class="mark" aria-hidden="true"></span>
+          <span class="label">{{ t.nav.github }}</span>
+        </a>
+      </nav>
     </div>
   </header>
 </template>
 
 <style scoped>
 .nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-6);
-  min-height: var(--nav-height);
-  padding: var(--space-3) var(--space-6);
-  background: var(--color-bg);
+  --nav-bg: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--color-border);
 }
-
-.nav__brand {
+.nav__inner,
+.nav__brand,
+.nav__links,
+.nav__link {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font: 600 var(--text-base) var(--font-sans);
-  color: var(--color-text);
-  text-decoration: none;
 }
-
-.nav__links {
-  display: flex;
+.nav__inner {
+  min-height: var(--nav-height);
+  justify-content: space-between;
+  padding-block: var(--space-3);
   gap: var(--space-4);
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
 }
-
-.nav__link {
-  color: var(--color-text-muted);
+a {
   text-decoration: none;
+}
+.nav__brand {
+  gap: var(--space-2);
+  color: var(--color-text);
+  font: 600 var(--text-lg)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.nav__brand svg {
+  box-sizing: content-box;
+  padding: var(--space-2);
+  background: var(--color-accent-wash);
+  border-radius: var(--radius-md);
+}
+.nav__links {
+  gap: var(--space-1);
+}
+.nav__link {
+  position: relative;
+  gap: var(--space-2);
+  justify-content: center;
+  padding: var(--space-3) var(--space-2);
+  font: 500 var(--text-sm)/1.2 var(--font-sans);
   white-space: nowrap;
-  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+.nav__link svg {
+  width: var(--space-4);
+  height: var(--space-4);
+  stroke-width: 1.75;
+}
+.nav__link:where(:hover, :focus-visible) {
+  color: var(--color-text);
+  background: var(--color-hover);
+}
+.nav__link[aria-current] {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-strong);
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--space-2));
+  width: var(--space-4);
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  transform: scaleX(0);
+}
+.nav__link[aria-current]::after {
+  transform: scaleX(1);
+}
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav__link,
+  .nav__link::after,
+  .nav__brand svg,
+  .nav__link svg {
+    transition:
+      transform var(--transition),
+      background var(--transition),
+      color var(--transition);
+  }
+  .nav__link:is(:hover, :focus-visible) svg {
+    transform: translateY(-10%);
+  }
+  .nav__brand:is(:hover, :focus-visible) svg {
+    transform: translateX(6%);
+    background: var(--color-hover);
+  }
 }
 
-.nav__link:hover,
-.nav__link[aria-current='page'] {
+@media (max-width: 940px) {
+  .nav__inner {
+    gap: var(--space-2);
+  }
+  .nav__brand {
+    font-size: var(--text-base);
+  }
+  .nav__link {
+    gap: var(--space-1);
+  }
+}
+
+.repo {
   color: var(--color-text);
 }
-
-.nav__link[aria-current='page'] {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+.mark {
+  width: var(--space-6);
+  height: var(--space-6);
+  background: currentColor;
+  mask: url('@/assets/logos/github-light.svg') left center / auto 100% no-repeat;
 }
-
-.nav__tools {
-  display: flex;
-  gap: var(--space-2);
-}
-
-/* Narrow screens: brand and tools on the first row, links wrap on their own row below. */
-@media (max-width: 760px) {
-  .nav {
-    padding: var(--space-3) var(--space-4);
+@media (max-width: 540px) {
+  .nav__brand svg {
+    padding: var(--space-1);
   }
-
+  .nav__inner {
+    gap: var(--space-1);
+  }
   .nav__brand {
-    flex: 1;
+    font-size: var(--text-sm);
   }
-
-  .nav__links {
-    order: 1;
-    flex-basis: 100%;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    overflow-x: visible;
+  .nav__link {
+    padding: var(--space-2);
+    min-height: var(--space-12);
+  }
+  .repo .label,
+  .nav__link svg {
+    display: none;
   }
 }
 </style>

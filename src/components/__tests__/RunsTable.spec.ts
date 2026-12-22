@@ -38,7 +38,7 @@ describe('RunsTable', () => {
     expect(tags.filter((tag) => tag.exists()).map((tag) => tag.text())).toEqual(
       data.runs.filter((run) => run.demo).map(() => en.common.example),
     )
-    expect(wrapper.findAll('a').every((a) => !a.attributes('href')?.startsWith('http'))).toBe(true)
+    expect(wrapper.findAll('tbody tr:has([data-testid="example-tag"]) a')).toHaveLength(0)
   })
 
   it('formats each row with its values', async () => {
@@ -55,8 +55,8 @@ describe('RunsTable', () => {
   })
 
   it('shows dashes for null values and no NaN or undefined', async () => {
-    const wrapper = await mountTable()
-    const row = wrapper.find('tbody tr:has(a[href$="/runs/9001-1"])')
+    const wrapper = await mountTable(data.runs.filter((run) => run.id === '9001-1'))
+    const row = wrapper.get('tbody tr')
     const cells = row.findAll('td').map((cell) => cell.text())
     expect(cells).toContain('-')
     expect(cells.filter((cell) => cell === '-').length).toBeGreaterThanOrEqual(3)
@@ -75,12 +75,16 @@ describe('RunsTable', () => {
     ])
   })
 
-  it('links each row to its run page', async () => {
+  it('links only real runs to GitHub Actions', async () => {
     const wrapper = await mountTable()
-    const rows = wrapper.findAll('tbody tr')
-    data.runs.forEach((run, index) => {
-      expect(rows[index]?.find('a').attributes('href')).toContain(`/runs/${run.id}`)
-    })
+    const links = wrapper.findAll('tbody a')
+    expect(links.map((link) => link.attributes('href'))).toEqual(
+      data.runs.filter((run) => !run.demo && run.runUrl).map((run) => run.runUrl),
+    )
+    for (const link of links) {
+      expect(link.attributes('title')).toBe(en.run.actions)
+      expect(link.attributes('target')).toBe('_blank')
+    }
   })
 
   it('marks the sorted column with aria-sort', async () => {

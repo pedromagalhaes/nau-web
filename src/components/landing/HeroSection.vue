@@ -2,24 +2,20 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSteps } from './useSteps'
-import WorksWith from './WorksWith.vue'
+import AgentDiagram from './AgentDiagram.vue'
+import LimitOfflineIcon from '../icons/LimitOfflineIcon.vue'
+import LimitProxyIcon from '../icons/LimitProxyIcon.vue'
 import { useLocale } from '@/composables/useLocale'
-import { AGENT_BUDGET_USD, AGENT_TIMEOUT_MS } from '@/config/limits'
-import { formatDuration, formatUsd } from '@/data/format'
 import type { RunEntry } from '@/data/types'
 import type { Later } from '@/composables/useSectionStage'
 
 const props = defineProps<{ run: RunEntry | null; active: boolean; later: Later }>()
-const { t, locale } = useLocale()
+const { t } = useLocale()
 
+const icons = [LimitOfflineIcon, LimitProxyIcon]
 const barriers = computed(() => {
   const b = t.value.landing.hero.barriers
-  return [
-    b.internet,
-    b.secrets,
-    b.budget.replace('{usd}', formatUsd(AGENT_BUDGET_USD, locale.value)),
-    b.time.replace('{time}', formatDuration(AGENT_TIMEOUT_MS, locale.value)),
-  ]
+  return [b.internet, b.secrets]
 })
 const lit = useSteps(props, () => barriers.value.length, 400, 450)
 </script>
@@ -32,7 +28,7 @@ const lit = useSteps(props, () => barriers.value.length, 400, 450)
       <p class="landing-lead">{{ t.landing.hero.lead }}</p>
       <div class="hero__actions">
         <RouterLink
-          to="/pipeline"
+          to="/#s-pipeline"
           class="hero__button hero__button--primary"
           data-testid="how-it-works"
           >{{ t.landing.hero.howItWorks }}</RouterLink
@@ -46,11 +42,11 @@ const lit = useSteps(props, () => barriers.value.length, 400, 450)
           >{{ t.landing.common.seeRealPr }}</a
         >
       </div>
-      <WorksWith />
     </div>
     <figure class="hero__box landing-card" :class="{ 'is-sealed': lit >= barriers.length }">
-      <figcaption class="hero__caption">{{ t.landing.hero.boxLabel }}</figcaption>
-      <p class="hero__agent landing-mono">{{ t.landing.hero.agent }}</p>
+      <AgentDiagram :active="active" />
+      <figcaption class="landing-sr">{{ t.landing.hero.boxLabel }}</figcaption>
+
       <ul class="hero__barriers">
         <li
           v-for="(barrier, index) in barriers"
@@ -59,7 +55,7 @@ const lit = useSteps(props, () => barriers.value.length, 400, 450)
           :class="{ 'is-on': lit > index }"
           data-testid="barrier"
         >
-          {{ barrier }}
+          <component :is="icons[index]" /> {{ barrier }}
         </li>
       </ul>
     </figure>
@@ -68,18 +64,61 @@ const lit = useSteps(props, () => barriers.value.length, 400, 450)
 
 <style scoped>
 .hero {
-  padding-block: var(--space-8);
+  align-items: center;
+  row-gap: var(--space-8);
+}
+.hero .landing-lead {
+  max-width: 48ch;
+  line-height: 1.45;
 }
 
 .hero__title {
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: var(--text-hero);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin-block: var(--space-2) var(--space-3);
+  color: var(--section-accent);
+  max-width: 12ch;
+}
+.hero__title::first-line {
+  color: var(--section-fg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title {
+    animation: rise 550ms ease-out;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
+  }
+}
+.landing-kicker {
+  font-family: var(--font-mono);
+  color: var(--section-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.hero__button:hover {
+  border-color: var(--section-accent);
+}
+.hero__button--primary:hover {
+  background: var(--color-accent-strong);
+}
+@media (max-width: 760px) {
+  .hero__title {
+    font-size: var(--text-2xl);
+  }
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .hero__button {
@@ -104,46 +143,46 @@ const lit = useSteps(props, () => barriers.value.length, 400, 450)
 .hero__box {
   margin: 0;
   padding: 0;
+  overflow: hidden;
+  background: var(--section-bg);
+  transition: border-color var(--transition);
 }
-
-.hero__caption {
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--section-line);
-  font-size: var(--text-sm);
-  font-weight: 600;
+.is-sealed {
+  border-color: color-mix(in srgb, var(--section-accent) 40%, var(--section-line));
 }
-
-.hero__agent {
-  margin: 0;
-  padding: var(--space-3) var(--space-4) 0;
-  font-size: var(--text-sm);
-  color: var(--section-muted);
-}
-
 .hero__barriers {
+  border-top: 1px solid var(--section-line);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-evenly;
+  gap: var(--space-3);
+  padding: var(--space-3);
   margin: 0;
-  padding: var(--space-2) var(--space-4) var(--space-4);
   list-style: none;
 }
-
 .hero__barrier {
   display: flex;
+  align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--section-line);
   font-size: var(--text-sm);
 }
-
-.hero__barrier:last-child {
-  border-bottom: 0;
-}
-
-.hero__barrier::before {
-  content: '✓';
+.hero__barrier svg {
   color: var(--section-muted);
+  transition: color var(--transition);
 }
-
-.hero__barrier.is-on::before {
-  color: var(--section-ok);
+.hero__barrier.is-on svg {
+  color: var(--section-accent);
+}
+@media (max-width: 540px) {
+  .hero {
+    row-gap: var(--space-6);
+  }
+  .hero__barrier {
+    font-size: var(--text-xs);
+    gap: var(--space-1);
+  }
+  .hero__button {
+    padding-inline: var(--space-2);
+  }
 }
 </style>

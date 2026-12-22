@@ -21,6 +21,28 @@ describe('App', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
+  it('only serves the landing page and Runs', async () => {
+    expect(routes.filter((route) => route.component).map((route) => route.path)).toEqual([
+      '/',
+      '/runs',
+    ])
+    for (const path of ['/pipeline', '/security', '/security/details', '/runs/9008-1']) {
+      const router = createRouter({ history: createMemoryHistory(), routes })
+      await router.push(path)
+      expect(router.currentRoute.value.fullPath).toBe('/')
+    }
+  })
+
+  it('shares one container across the header, page content and footer', async () => {
+    const home = await mountAt('/')
+    expect(home.findAll('.landing-section > .site-container')).toHaveLength(4)
+    expect(home.get('main').classes()).not.toContain('site-container')
+    const runs = await mountAt('/runs')
+    for (const selector of ['header.nav > div', 'main', 'footer.footer > div']) {
+      expect(runs.get(selector).classes()).toContain('site-container')
+    }
+  })
+
   it('uses a full-bleed main on the landing only', async () => {
     expect((await mountAt('/')).find('main').classes()).toContain('main--bleed')
     expect((await mountAt('/runs')).find('main').classes()).not.toContain('main--bleed')

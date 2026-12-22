@@ -3,6 +3,7 @@ import { useLocale } from '@/composables/useLocale'
 import { RUN_OUTCOMES, RISK_LEVELS, type RiskLevel, type RunOutcome } from '@/data/types'
 
 defineProps<{ models: string[]; active: boolean }>()
+const search = defineModel<string>('search', { required: true })
 const outcome = defineModel<RunOutcome | 'all'>('outcome', { required: true })
 const risk = defineModel<RiskLevel | 'none' | 'all'>('risk', { required: true })
 const model = defineModel<string>('model', { required: true })
@@ -12,6 +13,10 @@ const { t } = useLocale()
 
 <template>
   <div class="run-filters">
+    <label class="run-filters__field">
+      <span>{{ t.runs.search }}</span>
+      <input v-model="search" type="search" data-testid="search" />
+    </label>
     <label class="run-filters__field">
       <span>{{ t.runs.filters.outcome }}</span>
       <select v-model="outcome" data-testid="filter-outcome">
@@ -44,8 +49,9 @@ const { t } = useLocale()
 
 <style scoped>
 .run-filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) auto;
+  margin-top: var(--space-4);
   align-items: flex-end;
   gap: var(--space-4);
   margin-bottom: var(--space-6);
@@ -59,8 +65,10 @@ const { t } = useLocale()
   color: var(--color-text-muted);
 }
 
+.run-filters__field input,
 .run-filters__field select {
-  min-width: 12ch;
+  min-width: 0;
+  min-height: var(--space-12);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -72,7 +80,8 @@ const { t } = useLocale()
 .run-filters__clear {
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
+  min-height: var(--space-12);
   background: none;
   color: var(--color-text);
   font: inherit;
@@ -89,5 +98,23 @@ const { t } = useLocale()
 .run-filters__field select:focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 2px;
+}
+.run-filters__clear:enabled,
+.run-filters__field :is(input, select):hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+@media (max-width: 960px) {
+  .run-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .run-filters__field:first-child,
+  .run-filters__field:last-of-type {
+    grid-column: 1/-1;
+  }
+  .run-filters__clear {
+    grid-column: 1/-1;
+  }
 }
 </style>

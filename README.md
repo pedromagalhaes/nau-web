@@ -3,9 +3,9 @@
 [Explore the site](https://pedromagalhaes.github.io/nau-web/) · [Delivery architecture](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md)
 
 This bilingual Vue 3 site explains the NAU delivery demo in English and
-European Portuguese. Visitors can explore the pipeline, filter recorded runs,
-inspect an individual outcome and see the published packages and security
-limits. The requests are fictional. Deployment snapshots show actual runs.
+European Portuguese. The landing page explains the pipeline and security
+limits. On Runs, visitors can filter the history and open real executions
+in GitHub Actions. The requests are fictional. Deployment snapshots show actual runs.
 
 ## Where changes belong
 

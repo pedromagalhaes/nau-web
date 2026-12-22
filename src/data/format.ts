@@ -44,3 +44,7 @@ export function formatShare(value: number | null, locale: Locale): string {
     maximumFractionDigits: 0,
   }).format(value)
 }
+
+export function formatCount(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(INTL_LOCALE[locale]).format(value)
+}

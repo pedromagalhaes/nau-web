@@ -1,14 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const pages = [
-  '/#/',
-  '/#/pipeline',
-  '/#/runs',
-  '/#/runs/50839273707-1',
-  '/#/packages',
-  '/#/security',
-  '/#/in-your-team',
-]
+const pages = ['/#/', '/#/#s-pipeline', '/#/runs', '/#/#s-security']
 
 for (const scheme of ['dark', 'light'] as const) {
   test.describe(`${scheme} theme`, () => {

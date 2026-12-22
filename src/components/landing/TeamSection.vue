@@ -1,27 +1,13 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import TopicTimeline from './TopicTimeline.vue'
 import { useLocale } from '@/composables/useLocale'
 
+defineProps<{ embedded?: boolean }>()
 const { t } = useLocale()
 </script>
 
 <template>
-  <h2 class="landing-title">{{ t.landing.team.title }}</h2>
-  <p class="landing-lead">{{ t.landing.team.text }}</p>
-  <RouterLink to="/in-your-team" class="team__link">{{ t.landing.team.link }} →</RouterLink>
+  <h2 v-if="!embedded" class="landing-title">{{ t.landing.team.title }}</h2>
+  <p v-if="!embedded" class="landing-lead">{{ t.landing.team.text }}</p>
+  <TopicTimeline topic="roadmap" :label="t.landing.team.title" :items="t.landing.team.plans" />
 </template>
-
-<style scoped>
-.team__link {
-  display: inline-block;
-  margin-top: var(--space-4);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--section-accent);
-  text-decoration: none;
-}
-
-.team__link:hover {
-  text-decoration: underline;
-}
-</style>
