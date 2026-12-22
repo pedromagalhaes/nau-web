@@ -23,7 +23,8 @@
   },
   "footer": {
     "text": "Este site vai passar a ser alterado pelo pipeline que descreve.",
-    "repo": "Código no GitHub"
+    "repo": "Código no GitHub",
+    "trademarks": "Os logótipos do GitHub, do Jira e do npm pertencem aos respetivos donos. npm é uma marca registada da npm, Inc."
   },
   "common": {
     "notRecorded": "-",
@@ -337,6 +338,7 @@
       "title": "Um agente de IA que altera código real dentro de uma caixa selada",
       "lead": "Qualquer pessoa da equipa abre um ticket no Jira. Depois de uma pessoa o aprovar, o agente trabalha sem internet, sem chaves e com um orçamento fixo. Regras fixas, os testes do repositório e uma pessoa decidem o que segue.",
       "howItWorks": "Como funciona",
+      "worksWith": "Funciona com",
       "boxLabel": "Os limites de cada execução",
       "agent": "Agente de IA",
       "barriers": {

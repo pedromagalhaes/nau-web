@@ -9,6 +9,10 @@ describe('HeroSection', () => {
     expect(mountSection(HeroSection).find('h1').text()).toBe(en.landing.hero.title)
   })
 
+  it('shows the tools the agent works with', () => {
+    expect(mountSection(HeroSection).findAll('[data-testid="tool"]')).toHaveLength(3)
+  })
+
   it('shows the four barriers around the agent', () => {
     const barriers = mountSection(HeroSection)
       .findAll('[data-testid="barrier"]')

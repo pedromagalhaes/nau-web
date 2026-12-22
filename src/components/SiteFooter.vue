@@ -9,6 +9,7 @@ const { t } = useLocale()
   <footer class="footer">
     <p>{{ t.footer.text }}</p>
     <a :href="SANDBOX_REPO_URL" rel="noopener">{{ t.footer.repo }}</a>
+    <p class="footer__trademarks" data-testid="trademarks">{{ t.footer.trademarks }}</p>
   </footer>
 </template>
 
@@ -24,7 +25,9 @@ const { t } = useLocale()
   font-size: var(--text-sm);
 }
 
-.footer a {
-  color: var(--color-text);
+.footer__trademarks {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-xs);
 }
 </style>

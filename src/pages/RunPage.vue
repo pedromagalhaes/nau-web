@@ -149,7 +149,6 @@ const facts = computed(() => {
 }
 
 .run__back {
-  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 

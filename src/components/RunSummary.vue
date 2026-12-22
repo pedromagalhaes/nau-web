@@ -36,7 +36,6 @@ const details = computed(
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  color: var(--color-text);
   text-decoration: none;
   transition: background var(--transition);
 }

@@ -19,6 +19,12 @@ const bleed = computed(() => route.name === 'home')
   <SiteFooter />
 </template>
 
+<style>
+a {
+  color: var(--color-accent);
+}
+</style>
+
 <style scoped>
 .main {
   width: min(1100px, 100%);

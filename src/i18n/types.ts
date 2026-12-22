@@ -142,6 +142,7 @@ export interface LandingCopy {
     title: string
     lead: string
     howItWorks: string
+    worksWith: string
     boxLabel: string
     agent: string
     barriers: { internet: string; secrets: string; budget: string; time: string }
@@ -174,7 +175,7 @@ export interface SiteCopy {
   }
   language: { label: string; en: string; pt: string }
   theme: ThemeSwitcherLabels
-  footer: { text: string; repo: string }
+  footer: { text: string; repo: string; trademarks: string }
   common: { notRecorded: string; example: string; capturedAt: string }
   home: HomeCopy
   pipeline: PipelineCopy

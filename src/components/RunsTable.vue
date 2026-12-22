@@ -141,10 +141,6 @@ th {
   color: var(--color-text-muted);
 }
 
-td a {
-  color: var(--color-text);
-}
-
 .runs-table__sort {
   padding: 0;
   border: none;

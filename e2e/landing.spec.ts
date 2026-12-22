@@ -58,3 +58,20 @@ test.describe('reduced motion', () => {
     await expect(page.locator('#s-hero [data-testid="barrier"].is-on')).toHaveCount(4)
   })
 })
+
+for (const [scheme, other] of [
+  ['dark', 'light'],
+  ['light', 'dark'],
+] as const) {
+  test(`the tool logos match the ${scheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto('/')
+    await expect(page.locator(`.works-with__logo--${scheme}`)).toHaveCount(3)
+    for (const logo of await page.locator(`.works-with__logo--${scheme}`).all()) {
+      await expect(logo).toBeVisible()
+    }
+    for (const logo of await page.locator(`.works-with__logo--${other}`).all()) {
+      await expect(logo).toBeHidden()
+    }
+  })
+}
