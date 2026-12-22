@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, type Component } from 'vue'
+import { BaseIcon } from '@pedromagalhaes/nau-lib-ui'
+import { computed, ref, type Component } from 'vue'
+import ProofVerifiedIcon from '@/components/icons/ProofVerifiedIcon.vue'
 import PageBand from '@/components/PageBand.vue'
 import LimitBudgetIcon from '@/components/icons/LimitBudgetIcon.vue'
 import LimitOfflineIcon from '@/components/icons/LimitOfflineIcon.vue'
@@ -14,6 +16,9 @@ import { AGENT_BUDGET_USD, AGENT_TIMEOUT_MS, PROXY_CAP_USD } from '@/config/limi
 
 const { locale, t } = useLocale()
 
+const nodes = ['agent', 'proxy', 'model'] as const
+const selected = ref<(typeof nodes)[number]>('proxy')
+const security = computed(() => t.value.security)
 const boxLimits = computed(() => {
   const l = t.value.security.boxLimits
   return [
@@ -39,166 +44,380 @@ const boxLimits = computed(() => {
   ]
 })
 const spending = computed(() => Object.values(t.value.security.spending))
+defineProps<{ embedded?: boolean }>()
 </script>
 
 <template>
   <section class="page">
-    <PageBand :title="t.security.title" :intro="t.security.intro" />
+    <PageBand
+      v-if="!embedded"
+      scene="security"
+      :title="t.security.title"
+      :intro="t.security.intro"
+    />
 
-    <section class="security__section">
-      <h2 class="security__heading">{{ t.security.boxTitle }}</h2>
-      <p class="security__muted">{{ t.security.boxIntro }}</p>
+    <section class="isolation">
+      <div class="intro">
+        <h2>{{ security.boxTitle }}</h2>
+        <p>{{ security.boxIntro }}</p>
+      </div>
       <SecurityBoxDiagram
-        :label="t.security.boxDiagram"
-        class="security__diagram"
+        :key="selected"
+        :label="security.boxDiagram"
+        :selected="selected"
+        class="diagram"
         data-testid="box-diagram"
       />
-      <ul class="security__limits">
+      <div class="explorer">
+        <div class="choices" role="group" :aria-label="security.boxTitle">
+          <button
+            v-for="node in nodes"
+            :key="node"
+            type="button"
+            :aria-pressed="selected === node"
+            aria-controls="node-info"
+            @click="selected = node"
+          >
+            {{ security.nodes[node].title }}
+          </button>
+        </div>
+        <p id="node-info" aria-live="polite">{{ security.nodes[selected].text }}</p>
+      </div>
+      <div class="controls">
+        <h2>{{ security.controls }}</h2>
+        <p>{{ security.budgetNote }}</p>
+      </div>
+      <ul class="limits">
         <li v-for="limit in boxLimits" :key="limit.label" data-testid="box-limit">
-          <component :is="limit.icon" class="security__icon" />
-          <strong>{{ limit.value }}</strong>
-          <span>{{ limit.label }}</span>
-          <a :href="sandboxFile(limit.file)" rel="noopener" class="security__code">{{
-            t.security.codeLink
-          }}</a>
+          <component :is="limit.icon" />
+          <div>
+            <strong>{{ limit.value }}</strong> <span>{{ limit.label }}</span>
+          </div>
+          <a
+            :href="sandboxFile(limit.file)"
+            rel="noopener"
+            :aria-label="security.codeLink + ' · ' + limit.label"
+            >{{ security.codeLink }} <span aria-hidden="true">↗</span></a
+          >
         </li>
       </ul>
-      <details class="security__details">
-        <summary>{{ t.security.spendingTitle }}</summary>
+      <details class="spending">
+        <summary>{{ security.spendingTitle }}</summary>
         <ul>
           <li v-for="line in spending" :key="line">{{ line }}</li>
         </ul>
       </details>
     </section>
 
-    <div class="security__pair">
-      <section class="security__card">
-        <h2 class="security__heading">{{ t.security.startTitle }}</h2>
-        <p>{{ t.security.ownerOnly }}</p>
-      </section>
-      <section class="security__card">
-        <h2 class="security__heading">{{ t.security.reviewTitle }}</h2>
-        <p>{{ t.security.review }}</p>
-      </section>
-    </div>
-
-    <section class="security__section">
-      <h2 class="security__heading">{{ t.security.limitsTitle }}</h2>
-      <ul class="security__known">
-        <li v-for="limit in t.security.limits" :key="limit" data-testid="known-limit">
-          {{ limit }}
-        </li>
-      </ul>
+    <section class="people">
+      <h2>{{ security.people }}</h2>
+      <div class="decisions">
+        <article>
+          <BaseIcon name="authorise">
+            <circle cx="9" cy="7" r="4" />
+            <path d="M2 21v-2a7 7 0 0 1 13-3m0-5 2 2 5-6" />
+          </BaseIcon>
+          <div>
+            <h3>{{ security.startTitle }}</h3>
+            <p>{{ security.ownerOnly }}</p>
+          </div>
+        </article>
+        <article>
+          <ProofVerifiedIcon />
+          <div>
+            <h3>{{ security.reviewTitle }}</h3>
+            <p>{{ security.review }}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="response" tabindex="-1" class="people assurance">
+      <h2>{{ security.assurance }}</h2>
+      <p>{{ security.gap }}</p>
+      <div class="decisions">
+        <article v-for="item in security.response" :key="item.title">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="known">
+      <h2>{{ security.limitsTitle }}</h2>
+      <div>
+        <details v-for="(limit, index) in security.limits" :key="index" data-testid="known-limit">
+          <summary>{{ security.limitTitles[index] }}</summary>
+          <p>{{ limit }}</p>
+        </details>
+      </div>
     </section>
   </section>
 </template>
-
 <style scoped>
-.security__section {
-  margin-bottom: var(--space-12);
+h2,
+h3,
+p {
+  margin: 0;
 }
-
-.security__heading {
-  margin: 0 0 var(--space-3);
-  font: 600 var(--text-lg) var(--font-sans);
-  color: var(--color-text);
+h2 {
+  font: 600 var(--text-xl)/1.2 var(--font-display);
+  letter-spacing: -0.025em;
 }
-
-.security__muted {
-  margin: 0 0 var(--space-4);
+h3 {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+p,
+.spending ul {
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
-
-.security__limits {
+.controls p,
+.intro p,
+article p {
+  margin-top: var(--space-2);
+}
+.isolation {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas: 'intro controls' 'diagram limits' 'explorer limits' 'explorer spending';
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: var(--space-12);
+}
+.intro {
+  grid-area: intro;
+  margin-bottom: var(--space-4);
+}
+.diagram {
+  grid-area: diagram;
+  align-self: stretch;
+  min-height: 0;
+  height: 100%;
+  padding: var(--space-3) var(--space-4) 0;
+  background:
+    radial-gradient(var(--color-border) 0.85px, transparent 1px) center / var(--space-4)
+      var(--space-4),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.explorer {
+  grid-area: explorer;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  gap: var(--space-2);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+button {
+  font: 600 var(--text-sm) var(--font-sans);
+  color: var(--color-text);
+  padding: var(--space-3) var(--space-1);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: var(--color-surface);
-}
-
-.security__limits li {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border-left: 1px solid var(--color-border);
-}
-
-.security__limits li:first-child {
-  border-left: 0;
-}
-
-.security__diagram {
-  margin-bottom: var(--space-6);
-}
-
-.security__icon {
-  margin-bottom: var(--space-2);
-  color: var(--color-text-muted);
-}
-
-.security__limits strong {
-  font: 600 var(--text-2xl) / 1.2 var(--font-sans);
-  color: var(--color-text);
-}
-
-.security__limits span {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.security__details {
-  margin-top: var(--space-4);
-}
-
-.security__details summary {
-  font-weight: 600;
+  background: var(--color-bg);
   cursor: pointer;
 }
-
-.security__pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: var(--space-4);
-  margin-bottom: var(--space-12);
+button:hover {
+  border-color: var(--color-accent);
 }
-
-.security__card {
+button[aria-pressed='true'] {
+  color: var(--color-accent-strong);
+  background: var(--color-accent-wash);
+  border-color: var(--color-accent);
+}
+.explorer p {
   padding: var(--space-4) var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  min-height: calc(4.8em + var(--space-8));
 }
-
-.security__card p {
-  margin: 0;
-  line-height: 1.6;
+.controls {
+  grid-area: controls;
 }
-
-.security__known {
+.limits {
+  grid-area: limits;
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
   display: grid;
-  gap: var(--space-2);
-  padding-left: var(--space-6);
-  color: var(--color-text-muted);
 }
-
-.security__code {
-  font-size: var(--text-sm);
+.limits li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.limits svg {
   color: var(--color-accent);
 }
-
-@media (max-width: 760px) {
-  .security__limits li {
-    border-left: 0;
-    border-top: 1px solid var(--color-border);
+.limits strong {
+  display: block;
+  font: 600 var(--text-lg) var(--font-sans);
+}
+.limits div span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.limits a {
+  margin-left: auto;
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.limits a:hover {
+  text-decoration: underline;
+}
+.spending {
+  grid-area: spending;
+}
+.spending ul {
+  padding-left: var(--space-6);
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  width: var(--space-2);
+  height: var(--space-2);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: var(--space-1);
+  flex: none;
+}
+details[open] summary::after {
+  transform: rotate(225deg);
+}
+summary:hover,
+details[open] summary {
+  color: var(--color-accent);
+}
+.people,
+.known {
+  margin-top: var(--space-12);
+}
+.decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+article {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+article svg {
+  box-sizing: content-box;
+  padding: var(--space-2);
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+  border-radius: var(--radius-sm);
+}
+.known {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-8);
+}
+.known h2 {
+  padding-top: var(--space-3);
+}
+.known details {
+  border-bottom: 1px solid var(--color-border);
+}
+.known summary {
+  justify-content: flex-start;
+}
+.known summary::before {
+  content: '';
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-attention);
+}
+.known summary::after {
+  margin-left: auto;
+}
+.known p {
+  padding: 0 var(--space-6) var(--space-4) 0;
+}
+@media (min-width: 901px) {
+  .spending[open] {
+    grid-column: 2;
+    grid-row: 4/6;
   }
-
-  .security__limits li:first-child {
-    border-top: 0;
+  .isolation:has(.spending[open]) .explorer {
+    align-self: start;
   }
+}
+@media (max-width: 900px) {
+  .isolation,
+  .decisions,
+  .known {
+    display: flex;
+    flex-direction: column;
+  }
+  .diagram {
+    height: auto;
+  }
+  .controls {
+    margin-top: var(--space-8);
+  }
+  .known {
+    gap: var(--space-2);
+  }
+}
+@media (max-width: 540px) {
+  .choices,
+  .diagram {
+    padding-inline: var(--space-2);
+  }
+  .limits li {
+    gap: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+  article,
+  .explorer p {
+    padding: var(--space-4);
+  }
+  article {
+    flex-direction: column;
+  }
+  .limits a span {
+    display: none;
+  }
+}
+.assurance .decisions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.assurance article {
+  border-top: 3px solid var(--color-attention);
 }
 </style>

@@ -20,6 +20,15 @@ function mountPage(siteData: SiteData = data) {
 describe('InYourTeamPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
+  it('shows the three repositories', () => {
+    const text = mountPage().find('[data-testid="repos"]').text()
+    for (const repo of ['nau-web', 'nau-lib-ui', 'nau-lib-core']) expect(text).toContain(repo)
+  })
+  it('links the repositories block to the packages page', () => {
+    const repos = mountPage().find('[data-testid="repos"]')
+    expect(repos.find('a').exists()).toBe(false)
+    expect(repos.text()).toContain(en.pipeline.reposNotYet)
+  })
   it('answers what it would take, section by section', () => {
     const wrapper = mountPage()
     expect(wrapper.find('.band h1').text()).toBe(en.team.title)
@@ -50,9 +59,32 @@ describe('InYourTeamPage', () => {
     expect(first.text()).toBe(en.common.notRecorded)
   })
 
-  it('points the missing pieces to the security page', () => {
+  it('keeps the limitations self-contained', () => {
     const link = mountPage().find('[data-testid="not-yet"] a')
-    expect(link.attributes('href')).toBe('/security')
+    expect(link.exists()).toBe(false)
+  })
+
+  it('tracks requirements across locales and resets the checklist', async () => {
+    const wrapper = mountPage()
+    const needs = wrapper.get('[data-testid="needs"]')
+    const reset = needs.get('button')
+    expect(reset.attributes('disabled')).toBeDefined()
+    for (const box of needs.findAll('input')) await box.setValue(true)
+    expect(needs.get('[role="status"]').text()).toBe('4 of 4 checked')
+    useLocale().setLocale('pt')
+    await wrapper.vm.$nextTick()
+    expect(needs.get('[role="status"]').text()).toBe('4 de 4 assinalados')
+    await reset.trigger('click')
+    expect(needs.findAll(':checked')).toHaveLength(0)
+  })
+
+  it('estimates from the unrounded average and separates the budget', async () => {
+    const wrapper = mountPage()
+    await wrapper.get('input[type="range"]').setValue('100')
+    expect(wrapper.get('[data-testid="estimate"]').text()).toBe('$0.96')
+    expect(wrapper.get('output').text()).toContain('$100.00')
+    const empty = mountPage({ ...data, runs: [] })
+    expect(empty.get('[data-testid="estimate"]').text()).toBe(en.common.notRecorded)
   })
 
   it('ends with LinkedIn', () => {
@@ -60,4 +92,19 @@ describe('InYourTeamPage', () => {
     expect(link.attributes('href')).toBe(LINKEDIN)
     expect(link.attributes('rel')).toBe('noopener')
   })
+})
+
+it('adds team time and fixed costs to model usage only with complete non-negative inputs', async () => {
+  const wrapper = mountPage()
+  const monthly = wrapper.get('.monthly')
+  const total = monthly.get('[role="status"]')
+  expect(total.text()).toContain(en.team.cost.pending)
+  await monthly.get('[name=fixed]').setValue('20')
+  await monthly.get('[name=hours]').setValue('2')
+  await monthly.get('[name=rate]').setValue('30')
+  expect(total.text()).toContain('$80.10')
+  await wrapper.get('input[type=range]').setValue(100)
+  expect(total.text()).toContain('$80.96')
+  await monthly.get('[name=hours]').setValue('-1')
+  expect(total.text()).toContain(en.team.cost.pending)
 })

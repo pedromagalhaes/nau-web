@@ -25,6 +25,7 @@ const { locale, locales, t, setLocale } = useLocale()
 <style scoped>
 .lang {
   display: flex;
+  background: var(--color-surface);
   gap: 2px;
   padding: 2px;
   border: 1px solid var(--color-border);
@@ -43,10 +44,21 @@ const { locale, locales, t, setLocale } = useLocale()
 }
 
 .lang__option--active {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-strong);
+}
+
+.lang__option:not(.lang__option--active):hover {
   background: var(--color-hover);
   color: var(--color-text);
 }
-
+@media (prefers-reduced-motion: no-preference) {
+  .lang__option {
+    transition:
+      background var(--transition),
+      color var(--transition);
+  }
+}
 .lang__option:focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 2px;

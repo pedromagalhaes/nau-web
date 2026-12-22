@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PackagesPage from '../PackagesPage.vue'
 import fixture from '@/data/fixture.json'
@@ -23,7 +23,10 @@ const cardFor = (wrapper: ReturnType<typeof mountPackages>, name: string) =>
   wrapper.find(`[data-package="${name}"]`)
 
 describe('PackagesPage', () => {
-  afterEach(() => useLocale().setLocale('en'))
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    useLocale().setLocale('en')
+  })
 
   it('renders one card per package in the fixture', () => {
     const wrapper = mountPackages()
@@ -75,5 +78,41 @@ describe('PackagesPage', () => {
     const card = mountPackages().find('[data-package="@pedromagalhaes/nau-lib-ui"]')
     const preview = card.find('[data-testid="ui-preview"]')
     expect(preview.find('button, a').text()).toBe(en.packages.previewButton)
+  })
+
+  it('checks examples locally and preserves the choice across languages', async () => {
+    const wrapper = mountPackages()
+    const core = cardFor(wrapper, '@pedromagalhaes/nau-lib-core')
+    expect(core.text()).toContain(en.packages.valid)
+    await core.get('[aria-pressed="false"]').trigger('click')
+    expect(core.text()).toContain(en.packages.invalid)
+    useLocale().setLocale('pt')
+    await wrapper.vm.$nextTick()
+    expect(core.text()).toContain('Formato inválido')
+  })
+  it('switches the real button style and component preview', async () => {
+    const wrapper = mountPackages()
+    const preview = wrapper.get('[data-testid="ui-preview"]')
+    await preview.get('button').trigger('click')
+    expect(preview.get('button').classes()).toContain('btn--ghost')
+    await wrapper.findAll('[data-testid="component"]')[3]!.trigger('click')
+    expect(preview.get('h2').text()).toBe(en.packages.heading)
+  })
+  it('copies the selected command and offers a manual fallback on failure', async () => {
+    const writeText = vi
+      .fn<(text: string) => Promise<void>>()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error())
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    const wrapper = mountPackages()
+    const core = cardFor(wrapper, '@pedromagalhaes/nau-lib-core')
+    await core.get('footer button').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(writeText).toHaveBeenCalledWith(core.get('footer code').text())
+    expect(core.text()).toContain(en.packages.copied)
+    await core.get('footer button').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(core.text()).toContain(en.packages.failed)
+    wrapper.unmount()
   })
 })

@@ -16,18 +16,15 @@ async function mountAt(path: string) {
 describe('SiteNav', () => {
   afterEach(() => useLocale().setLocale('en'))
 
-  it('links to the five pages with localized labels', async () => {
+  it('links to Runs and the sandbox repository without section anchors', async () => {
     const wrapper = await mountAt('/')
     const labels = wrapper.findAll('[data-testid="nav-link"]').map((a) => a.text())
-    expect(labels).toEqual(['Home', 'How it works', 'Runs', 'In your team', 'Security'])
+    expect(labels).toEqual(['Runs', 'GitHub'])
     useLocale().setLocale('pt')
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('[data-testid="nav-link"]').map((a) => a.text())).toEqual([
-      'Início',
-      'Como funciona',
       'Execuções',
-      'Na sua equipa',
-      'Segurança',
+      'GitHub',
     ])
   })
 
@@ -46,10 +43,21 @@ describe('SiteNav', () => {
     expect(current.map((a) => a.text())).toEqual(['Runs'])
   })
 
-  it('has the theme and language switchers', async () => {
+  it('keeps Runs highlighted on individual runs within the same page', async () => {
+    const wrapper = await mountAt('/runs#run-50839273707-1')
+    expect(wrapper.get('nav [aria-current="page"]').text()).toBe(en.nav.runs)
+    expect(wrapper.findAll('nav [aria-current="page"]')).toHaveLength(1)
+    expect(wrapper.get('nav svg').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.get('nav .repo').attributes('href')).toBe(
+      'https://github.com/pedromagalhaes/ai-delivery-sandbox',
+    )
+    expect(wrapper.get('nav .mark').attributes('aria-hidden')).toBe('true')
+  })
+
+  it('leaves the theme and language controls to the footer', async () => {
     const wrapper = await mountAt('/')
-    expect(wrapper.find('[data-testid="theme-switcher"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="language-switcher"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="theme-switcher"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="language-switcher"]').exists()).toBe(false)
   })
 
   it('never offers a way to open a ticket', async () => {

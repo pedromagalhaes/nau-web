@@ -7,7 +7,7 @@ const { t } = useLocale()
 
 <template>
   <section class="page" data-testid="not-found">
-    <PageBand :title="t.notFound.title" :intro="t.notFound.text">
+    <PageBand scene="missing" :title="t.notFound.title" :intro="t.notFound.text">
       <RouterLink class="not-found__back" to="/">{{ t.notFound.back }}</RouterLink>
     </PageBand>
   </section>

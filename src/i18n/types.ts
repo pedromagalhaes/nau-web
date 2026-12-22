@@ -1,6 +1,5 @@
-import type { ThemeSwitcherLabels } from '@pedromagalhaes/nau-lib-ui'
+import type { CountdownLabels, ThemeSwitcherLabels } from '@pedromagalhaes/nau-lib-ui'
 import type { LandingTone } from '@/components/landing/tones'
-import type { EvidenceKey } from '@/config/evidence'
 import type { RiskLevel, RunOutcome } from '@/data/types'
 
 export type Locale = 'en' | 'pt'
@@ -20,6 +19,15 @@ export interface RunsCopy extends PageTitle {
   noRealRuns: string
   models: string
   latestRun: string
+  search: string
+  checksPassed: string
+  overview: string
+  history: string
+  scope: string
+  real: string
+  examples: string
+  count: string
+  open: string
   caption: string
   empty: string
   clearFilters: string
@@ -37,6 +45,16 @@ export interface RunsCopy extends PageTitle {
 }
 
 export interface RunCopy extends PageTitle {
+  explore: string
+  agent: string
+  origin: string
+  summary: string
+  modelInfo: string
+  noTurns: string
+  costInfo: string
+  missingCost: string
+  prInfo: Record<'open' | 'closed' | 'merged', string>
+  checkInfo: Record<'lint' | 'format' | 'types' | 'test' | 'build' | 'dist' | 'e2e', string>
   backToRuns: string
   notFound: string
   issue: string
@@ -60,32 +78,82 @@ export interface RunCopy extends PageTitle {
   actions: string
 }
 
-export type PipelineStepKey = 'jira' | 'approval' | 'box' | 'shield' | 'pr' | 'review'
-export type PipelineJobKey = 'access' | 'agent' | 'gate' | 'checks' | 'publish'
+export type PipelineStepKey = 'jira' | 'box' | 'shield' | 'pr' | 'review'
+
+type Topic = { title: string; text: string }
+type StepCopy = { summary: string; owner: string; example: string; name: string; does: string }
+export type PipelineStep = StepCopy & { key: PipelineStepKey }
 
 export interface PipelineCopy extends PageTitle {
+  isolation: {
+    title: string
+    proxy: string
+    model: string
+    reply: string
+    blocked: string
+    ubuntu: string
+    docker: string
+    api: string
+    limits: string
+    cpu: string
+    memory: string
+    modelName: string
+    filter: string
+  }
+  approval: {
+    move: string
+    owner: string
+    does: string
+    todo: string
+    ready: string
+    actions: string
+    automatic: string
+    checks: string[]
+    window: string
+  }
+  ticket: {
+    title: string
+    description: string
+    target: string
+    acceptance: string
+    criteria: string[]
+  }
   kicker: string
   intro: string
+  multiple: string
+  crossTitle: string
+  crossIntro: string
+  cross: Topic[]
+  future: string
   diagramLabel: string
-  labels: { does: string; may: string; never: string }
-  steps: Record<PipelineStepKey, { name: string; does: string; may: string; never: string }>
+  steps: Record<PipelineStepKey, StepCopy>
+  review: {
+    code: string
+    tests: string
+    title: string
+    choices: Record<'changes' | 'reject' | 'merge', Topic>
+  }
   reposTitle: string
   reposIntro: string
   repos: { ui: string; core: string; web: string }
   reposNotYet: string
-  packagesLink: string
   risk: {
     title: string
-    intro: string
+    testing: string
+    passed: string
+    opened: string
+    blocked: string
+    labels: Record<string, string>
     levels: Record<RiskLevel, { what: string; outcome: string }>
   }
-  evidence: { title: string; intro: string; items: Record<EvidenceKey, string> }
-  jobsTitle: string
-  jobsColumns: { job: string; runsCode: string; credentials: string; does: string }
-  jobs: Record<
-    PipelineJobKey,
-    { name: string; runsCode: string; credentials: string; does: string }
-  >
+  publication: {
+    branch: string
+    base: string
+    additions: string
+    deletions: string
+    checks: string
+    title: string
+  }
 }
 
 export interface PackagesCopy extends PageTitle {
@@ -98,13 +166,44 @@ export interface PackagesCopy extends PageTitle {
   descriptions: { core: string; ui: string }
   preview: string
   previewButton: string
+  copy: string
+  copied: string
+  failed: string
+  validation: string
+  sample: string
+  valid: string
+  invalid: string
+  heading: string
+  replay: string
+  countdown: CountdownLabels
+  hints: Record<
+    'BaseButton' | 'CountdownTimer' | 'RevealOnScroll' | 'SectionHeading' | 'ThemeSwitcher',
+    string
+  >
 }
 
 export interface SecurityCopy extends PageTitle {
+  guardrails: {
+    title: string
+    pause: string
+    resume: string
+    reference: string
+    guide: string
+    items: Topic[]
+  }
+  teaser: string
   intro: string
+  assurance: string
+  gap: string
+  response: Topic[]
   boxTitle: string
   boxIntro: string
   boxDiagram: string
+  nodes: Record<'agent' | 'proxy' | 'model', { title: string; text: string }>
+  limitTitles: string[]
+  controls: string
+  budgetNote: string
+  people: string
   boxLimits: { budget: string; cap: string; time: string; internet: string }
   codeLink: string
   spendingTitle: string
@@ -118,12 +217,31 @@ export interface SecurityCopy extends PageTitle {
 }
 
 export interface TeamCopy extends PageTitle {
+  teaser: string
   intro: string
-  needs: { title: string; items: string[] }
+  fit: Topic[]
+  needs: { title: string; hint: string; progress: string; reset: string; items: string[] }
   member: { title: string; text: string }
   human: { title: string; items: string[] }
-  cost: { title: string; average: string; cap: string; runner: string }
-  notYet: { title: string; text: string; link: string }
+  cost: {
+    title: string
+    average: string
+    cap: string
+    runner: string
+    monthly: string
+    explain: string
+    fixed: string
+    hours: string
+    rate: string
+    total: string
+    pending: string
+    noData: string
+    volume: string
+    estimate: string
+    budget: string
+    note: string
+  }
+  notYet: { title: string; text: string }
   contact: string
 }
 
@@ -142,11 +260,13 @@ export interface LandingCopy {
     kicker: string
     title: string
     lead: string
+    topics: Record<'repos' | 'response' | 'cost' | 'plan', string>
     howItWorks: string
     worksWith: string
+    replay: string
     boxLabel: string
     agent: string
-    barriers: { internet: string; secrets: string; budget: string; time: string }
+    barriers: { internet: string; secrets: string }
   }
   proofs: {
     title: string
@@ -155,12 +275,11 @@ export interface LandingCopy {
     real: ProofCopy & { evidence: string }
   }
   example: {
-    title: string
-    steps: Record<ExampleStep, string>
-    approved: string
+    steps: Record<'ticket' | 'pr', string>
+    facts: Record<PipelineStepKey, string>
     link: string
   }
-  team: { title: string; text: string; link: string }
+  team: { title: string; text: string; plans: (Topic & { phase: string })[] }
   closing: { title: string; code: string; linkedin: string; honesty: string }
 }
 
@@ -168,15 +287,23 @@ export interface SiteCopy {
   meta: { siteName: string }
   nav: {
     label: string
+    github: string
     home: string
     pipeline: string
     runs: string
-    team: string
     security: string
   }
   language: { label: string; en: string; pt: string }
   theme: ThemeSwitcherLabels
-  footer: { text: string; repo: string; trademarks: string }
+  footer: {
+    text: string
+    repo: string
+    explore: string
+    resources: string
+    site: string
+    linkedin: string
+    top: string
+  }
   common: { notRecorded: string; example: string; capturedAt: string }
   home: HomeCopy
   pipeline: PipelineCopy

@@ -53,6 +53,10 @@ describe('featuredRun', () => {
     expect(featuredRun([olderPr, newerPr, newerNoPr], 'NAU-7')?.id).toBe('c')
   })
 
+  it('never presents a demo as the real case study', () => {
+    expect(featuredRun([jira(FEATURED_TICKET, { demo: true })])).toBeNull()
+  })
+
   it('ignores GitHub issue runs', () => {
     const issueRun = jira('NAU-7', {
       issue: { source: 'github-issue', number: 7, title: 'NAU-7', url: 'u' },

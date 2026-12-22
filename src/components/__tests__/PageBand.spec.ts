@@ -26,3 +26,12 @@ describe('PageBand', () => {
     expect(wrapper.find('#x').exists()).toBe(true)
   })
 })
+
+it.each(['pipeline', 'runs', 'run', 'team', 'security', 'packages', 'missing'] as const)(
+  'pairs the %s illustration with a single readable heading',
+  (scene) => {
+    const wrapper = mount(PageBand, { props: { scene, title: 'Title' } })
+    expect(wrapper.findAll('h1')).toHaveLength(1)
+    expect(wrapper.get(`svg[data-scene="${scene}"]`).attributes('aria-hidden')).toBe('true')
+  },
+)

@@ -3,19 +3,26 @@
 [Explore the site](https://pedromagalhaes.github.io/nau-web/) · [Delivery architecture](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md)
 
 This bilingual Vue 3 site explains the NAU delivery demo in English and
-European Portuguese. Visitors can explore the pipeline, filter recorded runs,
-inspect an individual outcome and see the published packages and security
-limits. The requests are fictional. Deployment snapshots show actual runs.
+European Portuguese. The landing page explains the pipeline and security
+limits. On Runs, visitors can filter the history and open real executions
+in GitHub Actions. The requests are fictional. Deployment snapshots show actual runs.
 
 ## Where changes belong
 
-- This repository owns page layout, routing, [translations](src/i18n), formatting
+- This repository owns page layout, routing, [translations](src/i18n), locale selection
   and the [data model](src/data/types.ts).
 - [nau-lib-ui](https://github.com/pedromagalhaes/nau-lib-ui) supplies components, design tokens and shared CSS.
 - [nau-lib-core](https://github.com/pedromagalhaes/nau-lib-core) supplies shared logic and utilities.
 
-The site uses published versions pinned in [package.json](package.json).
-A library change needs a release and a separate dependency update here.
+## Shared packages
+
+The site pins Core 0.2.0 and UI 0.4.0 in [package.json](package.json).
+Both packages install from npm with the site's lockfile. UI supplies shared
+controls and timelines. Core handles motion, sorting and formatting. The
+site owns delivery diagrams, routing, translations and run filters.
+
+After a library release, update the pinned version and lockfile together
+and test the site in an isolated checkout.
 
 ## How data reaches the site
 
@@ -34,10 +41,11 @@ cost per run and the share of distinct PRs merged.
 
 ## Tickets and target repositories
 
-The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) has validated
-a Jira homepage request targeting this repository. That read-only check
-creates no PR or delivery record. The site does not submit tickets or start
-the agent.
+The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) checks
+approved Jira transitions without starting an agent. The owner can separately
+authorize one delivery. For example, [NAU-4](https://github.com/pedromagalhaes/nau-web/pull/4)
+changed the homepage headline in both languages. Visitors can inspect outcomes
+on the site. The site cannot submit a ticket or start a delivery.
 
 The reader supports mixed run logs. Historical records without `source` and
 `targetRepo` default to `github-issue` and `ai-delivery-sandbox`. GitHub issue
@@ -54,9 +62,25 @@ the PR in the target repository and checks any supplied `prUrl` against it.
 Use a null PR number for a run without a PR. Keep Jira content out of the
 public run log itself, including reasons and check names.
 
-Runs and run details identify the source and repository. Headline statistics
-count tickets by source and ID and PRs by target and number. The fixture
-exercises both formats. The Jira workflow currently checks the baseline only.
+The fixture exercises both record formats. Ticket counts use the source
+and identifier. Pull request counts use the target repository and PR number.
+
+## Planned work
+
+The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
+covers target discovery and Jira status updates. Each delivery currently
+writes to a single explicit target.
+
+## Review and merge
+
+Every change to `main` requires a pull request and passing CI. The
+[owner check](.github/workflows/owner-review.yml) runs after PR checks and
+review events. For changes from a contributor or the delivery App, the
+repository owner must approve the latest commit. New commits require fresh
+approval. Owner-authored changes still need passing checks.
+
+Only administrators can merge through a PR. The owner is the sole
+administrator. Revisit this restriction before adding another administrator.
 
 ## Development
 
