@@ -610,6 +610,11 @@
           "phase": "Planeado, sem data",
           "title": "Jira e bibliotecas",
           "text": "Atualizar o estado no Jira e validar entregas nas duas bibliotecas. Comparar custo, tempo e retrabalho com entregas manuais."
+        },
+        {
+          "phase": "Planeado, sem data",
+          "title": "Entrega privada",
+          "text": "Cifrar os patches entre etapas e guardar os ficheiros intermédios em armazenamento privado antes de tratar tickets confidenciais."
         }
       ]
     },

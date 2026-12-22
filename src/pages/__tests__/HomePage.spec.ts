@@ -114,7 +114,9 @@ it('lets readers explore every step and keeps delivery limits and plans explicit
     expect(topic.findAll('ol [aria-pressed=true]')).toHaveLength(1)
     expect(topic.get('.timeline [aria-live]').text()).toBe(items[index]!.text)
   }
-  expect(wrapper.get('#s-roadmap').findAll('li')).toHaveLength(3)
+  expect(wrapper.get('#s-roadmap').findAll('li')).toHaveLength(4)
+  expect(items[3]?.text).toContain('Encrypt patches')
+  expect(pt.landing.team.plans[3]?.text).toContain('Cifrar os patches')
   wrapper.unmount()
   vi.unstubAllGlobals()
 })
