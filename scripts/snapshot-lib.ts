@@ -56,7 +56,7 @@ export function parseRunRecord(text: string, file: string) {
     const targetRepo = legacy ? SANDBOX : r.targetRepo
     if (!TARGETS.some((repo) => repo === targetRepo)) throw new Error('Invalid targetRepo')
     if (source === 'jira') {
-      if (!['claude-haiku-5-5', 'claude-sonnet-5-5'].includes(r.model as string))
+      if (!['claude-haiku-5-5', 'claude-sonnet-5-5', 'gpt-5.3-codex'].includes(r.model as string))
         throw new Error('Unapproved Jira model')
       if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(r.createdAt as string))
         throw new Error('Invalid Jira timestamp')
