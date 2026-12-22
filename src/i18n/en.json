@@ -614,6 +614,11 @@
           "phase": "Planned, no dates yet",
           "title": "Jira and libraries",
           "text": "Update Jira status and validate deliveries in both libraries. Compare cost, time and rework with manual delivery."
+        },
+        {
+          "phase": "Planned, no date yet",
+          "title": "Private delivery",
+          "text": "Encrypt patches between jobs and keep intermediate files in private storage before handling confidential tickets."
         }
       ]
     },
