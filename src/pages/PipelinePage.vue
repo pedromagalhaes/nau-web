@@ -3,8 +3,10 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import PageBand from '@/components/PageBand.vue'
 import PipelineDiagram from '@/components/PipelineDiagram.vue'
+import StatusLabel from '@/components/StatusLabel.vue'
 import { useLocale } from '@/composables/useLocale'
 import { EVIDENCE, type EvidenceKey } from '@/config/evidence'
+import { riskTone } from '@/data/status'
 import { RISK_LEVELS, sandboxFile } from '@/data/types'
 import type { PipelineJobKey, PipelineStepKey } from '@/i18n/types'
 
@@ -83,7 +85,7 @@ const evidence = computed(() =>
       <p class="pipeline__muted">{{ t.pipeline.risk.intro }}</p>
       <ul class="pipeline__risks">
         <li v-for="risk in risks" :key="risk.level" class="pipeline__risk" data-testid="risk-level">
-          <b>{{ risk.level }}</b>
+          <StatusLabel :tone="riskTone(risk.level)" :text="risk.level" />
           <span>{{ risk.what }}</span>
           <span class="pipeline__outcome" data-testid="risk-outcome">{{ risk.outcome }}</span>
         </li>

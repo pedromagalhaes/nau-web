@@ -4,8 +4,10 @@ import { RouterLink } from 'vue-router'
 import { useLocale } from '@/composables/useLocale'
 import type { RunSortKey, SortDirection } from '@/composables/useRunFilters'
 import { formatDate, formatDuration, formatUsd } from '@/data/format'
+import { outcomeTone, riskTone } from '@/data/status'
 import type { RunEntry } from '@/data/types'
 import ExampleTag from './ExampleTag.vue'
+import StatusLabel from './StatusLabel.vue'
 
 const props = defineProps<{
   runs: RunEntry[]
@@ -32,7 +34,6 @@ const rows = computed(() =>
     run,
     date: formatDate(run.createdAt, locale.value),
     outcome: t.value.runs.outcomes[run.outcome],
-    risk: run.risk ?? '-',
     cost: formatUsd(run.costUsd, locale.value),
     duration: formatDuration(run.durationMs, locale.value),
   })),
@@ -86,8 +87,13 @@ const rows = computed(() =>
               · {{ row.run.targetRepo }}</span
             >
           </td>
-          <td :data-label="t.runs.columns.outcome">{{ row.outcome }}</td>
-          <td :data-label="t.runs.columns.risk">{{ row.risk }}</td>
+          <td :data-label="t.runs.columns.outcome">
+            <StatusLabel :tone="outcomeTone(row.run.outcome)" :text="row.outcome" />
+          </td>
+          <td :data-label="t.runs.columns.risk">
+            <StatusLabel v-if="row.run.risk" :tone="riskTone(row.run.risk)" :text="row.run.risk" />
+            <template v-else>-</template>
+          </td>
           <td :data-label="t.runs.columns.model">{{ row.run.model }}</td>
           <td :data-label="t.runs.columns.cost" data-testid="cost">{{ row.cost }}</td>
           <td :data-label="t.runs.columns.duration" data-testid="duration">{{ row.duration }}</td>

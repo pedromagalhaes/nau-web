@@ -35,6 +35,17 @@ describe('RunsPage', () => {
     expect(realOnly.find('[data-testid="stats-note"]').exists()).toBe(false)
   })
 
+  it('colours the merged share and the latest outcome', async () => {
+    const wrapper = await mountRuns()
+    const merged = wrapper.findAll('[data-testid="stat-card"]')[2]!
+    expect(merged.attributes('data-tone')).toBe('success')
+    const latest = wrapper.find('[data-testid="latest-run"] [data-testid="status-label"]')
+    expect([latest.text(), latest.attributes('data-tone')]).toEqual([
+      en.runs.outcomes.pr,
+      'success',
+    ])
+  })
+
   it('opens with a band of real-run numbers', async () => {
     const wrapper = await mountRuns()
     expect(wrapper.find('.band h1').text()).toBe(en.runs.title)

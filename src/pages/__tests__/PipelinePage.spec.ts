@@ -76,9 +76,24 @@ describe('PipelinePage', () => {
     expect(pt.pipeline.risk.levels.R3.what).toMatch(/fora dos caminhos permitidos/)
   })
 
+  it('colours the risk scale from safe to forbidden', () => {
+    const labels = mountPage().findAll('[data-testid="risk-level"] [data-testid="status-label"]')
+    expect(labels.map((label) => label.attributes('data-tone'))).toEqual([
+      'success',
+      'accent',
+      'attention',
+      'danger',
+    ])
+  })
+
   it('lists the risk scale with the outcome of each level', () => {
     const levels = mountPage().findAll('[data-testid="risk-level"]')
-    expect(levels.map((level) => level.find('b').text())).toEqual(['R0', 'R1', 'R2', 'R3'])
+    expect(levels.map((level) => level.find('[data-testid="status-label"]').text())).toEqual([
+      'R0',
+      'R1',
+      'R2',
+      'R3',
+    ])
     expect(levels.map((level) => level.find('[data-testid="risk-outcome"]').text())).toEqual([
       'PR',
       'PR',

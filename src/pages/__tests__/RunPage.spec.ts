@@ -24,6 +24,25 @@ async function mountRun(id: string, siteData: SiteData = data) {
 describe('RunPage', () => {
   afterEach(() => useLocale().setLocale('en'))
 
+  it('colours the outcome, the risk and each check', async () => {
+    const wrapper = await mountRun('9003-1')
+    const tones = wrapper
+      .findAll('.run__facts [data-testid="status-label"]')
+      .map((label) => [label.text(), label.attributes('data-tone')])
+    expect(tones).toEqual([
+      [en.runs.outcomes.blocked, 'danger'],
+      ['R3', 'danger'],
+    ])
+    const checks = await mountRun('50839273707-1')
+    const results = checks.findAll('.run__check [data-testid="status-label"]')
+    expect(results.length).toBeGreaterThan(0)
+    for (const result of results) {
+      expect(result.attributes('data-tone')).toBe(
+        result.text() === en.run.passed ? 'success' : 'danger',
+      )
+    }
+  })
+
   it('shows the details of a run', async () => {
     const demo = data.runs.find((entry) => entry.id === '9008-1')
     if (!demo || demo.issue.source !== 'github-issue') throw new Error('fixture has no runs')
