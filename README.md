@@ -34,10 +34,11 @@ cost per run and the share of distinct PRs merged.
 
 ## Tickets and target repositories
 
-The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) has validated
-a Jira homepage request targeting this repository. That read-only check
-creates no PR or delivery record. The site does not submit tickets or start
-the agent.
+The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) checks
+approved Jira transitions without starting an agent. The owner can separately
+authorize one delivery. For example, [NAU-4](https://github.com/pedromagalhaes/nau-web/pull/4)
+changed the homepage headline in both languages. Visitors can inspect outcomes
+on the site. The site cannot submit a ticket or start a delivery.
 
 The reader supports mixed run logs. Historical records without `source` and
 `targetRepo` default to `github-issue` and `ai-delivery-sandbox`. GitHub issue
@@ -54,9 +55,30 @@ the PR in the target repository and checks any supplied `prUrl` against it.
 Use a null PR number for a run without a PR. Keep Jira content out of the
 public run log itself, including reasons and check names.
 
-Runs and run details identify the source and repository. Headline statistics
-count tickets by source and ID and PRs by target and number. The fixture
-exercises both formats. The Jira workflow currently checks the baseline only.
+The fixture exercises both record formats. Ticket counts use the source
+and identifier. Pull request counts use the target repository and PR number.
+
+## Planned work
+
+The site migration brings shared controls, timelines, motion and formatting
+into versioned packages. The site keeps the delivery diagrams, routing,
+translations and run filters. Verify both releases on npm and test the
+pinned versions together in an isolated checkout before deployment.
+
+The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
+covers target discovery and Jira status updates. Each delivery currently
+writes to a single explicit target.
+
+## Review and merge
+
+Every change to `main` requires a pull request and passing CI. The
+[owner check](.github/workflows/owner-review.yml) runs after PR checks and
+review events. For changes from a contributor or the delivery App, the
+repository owner must approve the latest commit. New commits require fresh
+approval. Owner-authored changes still need passing checks.
+
+Only administrators can merge through a PR. The owner is the sole
+administrator. Revisit this restriction before adding another administrator.
 
 ## Development
 
