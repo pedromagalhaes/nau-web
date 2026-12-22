@@ -7,6 +7,11 @@ European Portuguese. The landing page explains the pipeline and security
 limits. On Runs, visitors can filter the history and open real executions
 in GitHub Actions. The requests are fictional. Deployment snapshots show actual runs.
 
+## Explore the site
+
+- [Home](https://pedromagalhaes.github.io/nau-web/#/) walks through the five stages from Jira approval to human review. Open each stage for a visual example.
+- [Run history](https://pedromagalhaes.github.io/nau-web/#/runs) lets you filter and sort records. Links on real runs open the original GitHub Actions execution.
+
 ## Where changes belong
 
 - This repository owns page layout, routing, [translations](src/i18n), locale selection
