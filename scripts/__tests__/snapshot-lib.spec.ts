@@ -129,6 +129,13 @@ describe('multi-repository run log', () => {
     },
   )
 
+  it('accepts only the approved Codex model for Jira deliveries', () => {
+    const parse = (model: string) =>
+      parseRunRecord(JSON.stringify({ ...jira, model }), 'runs/99.json')
+    expect(parse('gpt-5.3-codex')).toMatchObject({ model: 'gpt-5.3-codex' })
+    expect(() => parse('gpt-5.3-codex-extra')).toThrow('Unapproved Jira model')
+  })
+
   it('keeps rejected Jira data out of diagnostics and published fields', () => {
     const marker = 'SYNTHETIC_PRIVATE_TEXT'
     for (const key of ['model', 'createdAt', 'risk', 'outcome', 'runUrl', 'prUrl']) {
