@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { BaseIcon } from '@pedromagalhaes/nau-lib-ui'
 import { computed } from 'vue'
-import BaseIcon from '@/components/icons/BaseIcon.vue'
 import { useLocale } from '@/composables/useLocale'
 import { AGENT_CPUS, AGENT_MEMORY_GIB } from '@/config/limits'
 import { formatCount } from '@/data/format'

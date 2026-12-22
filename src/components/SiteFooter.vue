@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { ThemeSwitcher } from '@pedromagalhaes/nau-lib-ui'
+import { BaseIcon, ThemeSwitcher } from '@pedromagalhaes/nau-lib-ui'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import { RouterLink } from 'vue-router'
 import { useLocale } from '@/composables/useLocale'
 import { SANDBOX_REPO_URL, SITE_REPO_URL } from '@/config/links'
 import { LINKEDIN } from '@/data/types'
 import BrandSymbol from './icons/BrandSymbol.vue'
-import BaseIcon from './icons/BaseIcon.vue'
 
 const { t } = useLocale()
 const pages = ['pipeline', 'runs', 'security'] as const

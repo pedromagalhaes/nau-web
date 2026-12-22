@@ -1,13 +1,13 @@
 <script setup lang="ts">
+import { BaseIcon, ReplayButton } from '@pedromagalhaes/nau-lib-ui'
 import AgentInfrastructure from './AgentInfrastructure.vue'
 import DockerIcon from '../icons/DockerIcon.vue'
 import ClaudeIcon from '../icons/ClaudeIcon.vue'
 import { ref, watch } from 'vue'
 import FlowIcon from './FlowIcon.vue'
-import BaseIcon from '../icons/BaseIcon.vue'
 import BrandSymbol from '../icons/BrandSymbol.vue'
 import { useLocale } from '@/composables/useLocale'
-import { useReducedMotion } from '@/composables/useReducedMotion'
+import { useReducedMotion } from '@pedromagalhaes/nau-lib-core'
 
 const props = defineProps<{ active: boolean }>()
 const nodes = ['agent', 'proxy', 'model'] as const
@@ -30,7 +30,7 @@ watch(
 </script>
 
 <template>
-  <div class="scene" :class="{ exchange: selected }">
+  <div class="scene nau-diagram" :class="{ exchange: selected }">
     <div
       :key="replay"
       class="diagram"
@@ -155,25 +155,7 @@ watch(
         <div class="node result"><FlowIcon step="pr" />{{ t.landing.example.steps.pr }}</div>
       </template>
     </div>
-    <button
-      type="button"
-      class="replay"
-      :aria-label="t.landing.hero.replay"
-      :title="t.landing.hero.replay"
-      @click="replay++"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
-      </svg>
-    </button>
+    <ReplayButton :label="t.landing.hero.replay" @click="replay++" />
   </div>
 </template>
 
@@ -187,10 +169,7 @@ watch(
   color: var(--section-accent);
 }
 .scene {
-  background:
-    radial-gradient(var(--section-line) 0.8px, transparent 1px) center / var(--space-4)
-      var(--space-4),
-    linear-gradient(120deg, var(--section-card), var(--section-mark));
+  --diagram-surface: var(--section-card);
 }
 .exchange {
   padding-block: var(--space-8);
@@ -332,27 +311,6 @@ button.node[aria-pressed='true'] > svg {
 .scene {
   position: relative;
 }
-.replay {
-  display: none;
-  position: absolute;
-  top: var(--space-1);
-  right: var(--space-1);
-  width: var(--space-8);
-  height: var(--space-8);
-  place-items: center;
-  padding: 0;
-  background: var(--section-bg);
-  border: 1px solid var(--section-line);
-  border-radius: var(--radius-pill);
-  color: var(--section-accent);
-  cursor: pointer;
-}
-.replay:is(:hover, :focus-visible) {
-  border-color: currentColor;
-}
-.replay svg {
-  width: var(--space-4);
-}
 .signals rect {
   opacity: 0;
 }
@@ -379,9 +337,7 @@ button.node[aria-pressed='true'] > svg {
       stroke-dashoffset: -180;
     }
   }
-  .replay {
-    display: grid;
-  }
+
   .scene:not(.exchange) .playing .source > svg {
     animation: send 600ms ease 150ms;
   }

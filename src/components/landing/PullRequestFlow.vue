@@ -1,14 +1,13 @@
 <script setup lang="ts">
+import { StatusLabel, ReplayButton } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref } from 'vue'
 import { useLocale } from '@/composables/useLocale'
 import { CASE_STUDY_DIFF } from '@/data/featured'
 import { formatCount } from '@/data/format'
 import type { RunEntry } from '@/data/types'
 import { riskTone } from '@/data/status'
-import StatusLabel from '@/components/StatusLabel.vue'
 import { passedChecks, ticketKey } from './runFacts'
 import FlowIcon from './FlowIcon.vue'
-import ReplayButton from './ReplayButton.vue'
 
 const props = defineProps<{ run: RunEntry | null }>()
 const { t, locale } = useLocale()
@@ -25,7 +24,7 @@ const removed = files.reduce((total, file) => total + file.removed, 0)
   <section class="publication" data-testid="pr-flow">
     <div class="panel">
       <template v-if="run?.pr">
-        <div :key="replay" class="scene">
+        <div :key="replay" class="scene nau-diagram">
           <div class="changes">
             <header>
               <svg
@@ -69,7 +68,7 @@ const removed = files.reduce((total, file) => total + file.removed, 0)
             </ul>
           </div>
           <div class="wire" aria-hidden="true"><i /></div>
-          <div class="request flow-highlight">
+          <div class="request nau-flow-highlight">
             <header>
               <i class="github" aria-hidden="true" />{{ run.targetRepo }}
               <code>{{ copy.base }}</code>
@@ -103,7 +102,7 @@ const removed = files.reduce((total, file) => total + file.removed, 0)
             </div>
           </div>
         </div>
-        <ReplayButton @click="replay++" />
+        <ReplayButton :label="t.landing.hero.replay" @click="replay++" />
       </template>
       <p v-else>{{ run ? t.run.noPr : t.pipeline.steps.pr.summary }}</p>
       <div class="rule"><FlowIcon step="approval" />{{ t.pipeline.steps.pr.does }}</div>
@@ -131,10 +130,6 @@ const removed = files.reduce((total, file) => total + file.removed, 0)
   align-items: center;
   justify-content: center;
   padding: var(--space-8) var(--space-6);
-  background:
-    radial-gradient(var(--color-border) 0.8px, transparent 1px) center / var(--space-4)
-      var(--space-4),
-    linear-gradient(120deg, var(--color-bg), var(--color-accent-wash));
 }
 .changes,
 .request {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { BaseIcon } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref, watch } from 'vue'
 import { useLocale } from '@/composables/useLocale'
-import { useReducedMotion } from '@/composables/useReducedMotion'
+import { useReducedMotion } from '@pedromagalhaes/nau-lib-core'
 import { OWASP_AGENT_GUIDE } from '@/config/links'
-import BaseIcon from '../icons/BaseIcon.vue'
 import DockerIcon from '../icons/DockerIcon.vue'
 import LimitOfflineIcon from '../icons/LimitOfflineIcon.vue'
 import LimitBudgetIcon from '../icons/LimitBudgetIcon.vue'
@@ -69,7 +69,7 @@ function select(i: number) {
       </button>
     </div>
     <div class="panel">
-      <div class="scene">
+      <div class="scene nau-diagram">
         <div class="map" role="group" aria-labelledby="guardrails-title">
           <div class="hub" aria-hidden="true">
             <svg
@@ -178,10 +178,6 @@ button {
 }
 .scene {
   padding: var(--space-8) var(--space-6);
-  background:
-    radial-gradient(var(--color-border) 0.8px, transparent 1px) center / var(--space-4)
-      var(--space-4),
-    linear-gradient(120deg, var(--color-bg), var(--color-accent-wash));
 }
 .map {
   display: grid;

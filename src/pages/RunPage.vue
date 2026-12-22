@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import { BaseIcon, StatusLabel } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import CapturedAt from '@/components/CapturedAt.vue'
 import ExampleTag from '@/components/ExampleTag.vue'
 import PageBand from '@/components/PageBand.vue'
-import StatusLabel from '@/components/StatusLabel.vue'
 import FlowIcon from '@/components/landing/FlowIcon.vue'
-import BaseIcon from '@/components/icons/BaseIcon.vue'
 import LimitBudgetIcon from '@/components/icons/LimitBudgetIcon.vue'
 import LimitTimeIcon from '@/components/icons/LimitTimeIcon.vue'
 import { passedChecks } from '@/components/landing/runFacts'

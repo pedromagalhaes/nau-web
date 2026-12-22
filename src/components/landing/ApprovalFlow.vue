@@ -1,13 +1,13 @@
 <script setup lang="ts">
+import { ReplayButton } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref, watch } from 'vue'
 import { useLocale } from '@/composables/useLocale'
-import { useReducedMotion } from '@/composables/useReducedMotion'
+import { useReducedMotion } from '@pedromagalhaes/nau-lib-core'
 import type { RunEntry } from '@/data/types'
 import jiraLight from '@/assets/logos/jira-light.svg'
 import jiraDark from '@/assets/logos/jira-dark.svg'
 import { ticketKey } from './runFacts'
 import FlowRule from './FlowRule.vue'
-import ReplayButton from './ReplayButton.vue'
 
 defineProps<{ run: RunEntry | null }>()
 const { t } = useLocale()
@@ -38,8 +38,8 @@ watch(
 <template>
   <div class="approval" data-testid="approval-flow">
     <div class="panel">
-      <div :key="cycle" class="scene">
-        <section class="flow-highlight" data-testid="jira-ticket">
+      <div :key="cycle" class="scene nau-diagram">
+        <section class="nau-flow-highlight" data-testid="jira-ticket">
           <header>
             <img :src="jiraLight" class="light" alt="Jira" />
             <img :src="jiraDark" class="dark" alt="Jira" />
@@ -62,7 +62,7 @@ watch(
           </div>
         </section>
         <div class="wire" aria-hidden="true"><i /></div>
-        <section class="actions flow-highlight">
+        <section class="actions nau-flow-highlight">
           <header><i class="github" aria-hidden="true" />{{ copy.actions }}</header>
           <ol :aria-label="copy.automatic">
             <li
@@ -88,7 +88,7 @@ watch(
           </ol>
         </section>
       </div>
-      <ReplayButton @click="replay++" />
+      <ReplayButton :label="t.landing.hero.replay" @click="replay++" />
       <FlowRule class="handoff" :icon="validating ? 'checks' : 'approval'">
         {{ validating || reduced ? copy.does : copy.move }}
       </FlowRule>
@@ -116,10 +116,6 @@ watch(
   grid-template-columns: minmax(0, 1.8fr) 10% minmax(0, 1fr);
   align-items: center;
   padding: var(--space-8) var(--space-6);
-  background:
-    radial-gradient(var(--color-border) 0.8px, transparent 1px) center / var(--space-4)
-      var(--space-4),
-    linear-gradient(120deg, var(--color-bg), var(--color-accent-wash));
 }
 section {
   display: flex;

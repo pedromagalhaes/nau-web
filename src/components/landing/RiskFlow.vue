@@ -1,13 +1,12 @@
 <script setup lang="ts">
+import { StatusLabel, ReplayButton } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref, watch } from 'vue'
-import { useReducedMotion } from '@/composables/useReducedMotion'
+import { useReducedMotion } from '@pedromagalhaes/nau-lib-core'
 import { passedChecks } from './runFacts'
 import { useLocale } from '@/composables/useLocale'
 import { RISK_LEVELS, type RunEntry } from '@/data/types'
 import { riskTone } from '@/data/status'
-import StatusLabel from '@/components/StatusLabel.vue'
 import FlowRule from './FlowRule.vue'
-import ReplayButton from './ReplayButton.vue'
 import FlowIcon from './FlowIcon.vue'
 
 const props = defineProps<{ run: RunEntry | null }>()
@@ -67,8 +66,8 @@ watch(
 <template>
   <section class="risk" data-testid="risk">
     <div class="panel">
-      <div :key="cycle" class="scene" :data-stage="stage">
-        <div class="scale flow-highlight">
+      <div :key="cycle" class="scene nau-diagram" :data-stage="stage">
+        <div class="scale nau-flow-highlight">
           <h4><FlowIcon step="risk" />{{ copy.title }}</h4>
           <ol class="levels">
             <li
@@ -83,7 +82,7 @@ watch(
           </ol>
         </div>
         <div v-if="checks.length" class="wire" aria-hidden="true"><i /></div>
-        <div class="results" :class="{ 'flow-highlight': checks.length }">
+        <div class="results" :class="{ 'nau-flow-highlight': checks.length }">
           <h4><FlowIcon step="checks" />{{ t.pipeline.steps.shield.owner }}</h4>
           <ol v-if="checks.length" class="checks">
             <li
@@ -115,7 +114,7 @@ watch(
           <p v-else>{{ run ? t.run.noChecks : t.pipeline.steps.shield.summary }}</p>
         </div>
       </div>
-      <ReplayButton v-if="checks.length" @click="replay++" />
+      <ReplayButton v-if="checks.length" :label="t.landing.hero.replay" @click="replay++" />
       <FlowRule :icon="icon">{{ caption }}</FlowRule>
     </div>
   </section>
@@ -141,10 +140,6 @@ watch(
   align-items: center;
   justify-content: center;
   padding: var(--space-8) var(--space-6);
-  background:
-    radial-gradient(var(--color-border) 0.8px, transparent 1px) center / var(--space-4)
-      var(--space-4),
-    linear-gradient(120deg, var(--color-bg), var(--color-accent-wash));
 }
 .scale,
 .results {

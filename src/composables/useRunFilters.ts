@@ -1,25 +1,16 @@
+import { compareNumbers, type SortDirection } from '@pedromagalhaes/nau-lib-core'
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
 import type { RiskLevel, RunEntry, RunOutcome } from '@/data/types'
 
 export const scopes = ['all', 'real', 'examples'] as const
 type Scope = (typeof scopes)[number]
 export type RunSortKey = 'date' | 'cost' | 'duration'
-export type SortDirection = 'asc' | 'desc'
+export type { SortDirection }
 
 function sortValue(run: RunEntry, key: RunSortKey): number | null {
   if (key === 'cost') return run.costUsd
   if (key === 'duration') return run.durationMs
   return Date.parse(run.createdAt)
-}
-
-// Nulls go last whatever the direction, so a missing value never tops the list.
-function compareRuns(a: RunEntry, b: RunEntry, key: RunSortKey, direction: SortDirection) {
-  const left = sortValue(a, key)
-  const right = sortValue(b, key)
-  if (left === null && right === null) return 0
-  if (left === null) return 1
-  if (right === null) return -1
-  return direction === 'asc' ? left - right : right - left
 }
 
 export function useRunFilters(runs: Ref<RunEntry[]>): {
@@ -63,7 +54,9 @@ export function useRunFilters(runs: Ref<RunEntry[]>): {
       if (model.value !== 'all' && run.model !== model.value) return false
       return true
     })
-    return filtered.sort((a, b) => compareRuns(a, b, sort.value, direction.value))
+    return filtered.sort((a, b) =>
+      compareNumbers(sortValue(a, sort.value), sortValue(b, sort.value), direction.value),
+    )
   })
 
   function reset() {

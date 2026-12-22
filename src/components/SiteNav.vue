@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { BaseIcon } from '@pedromagalhaes/nau-lib-ui'
 import { SANDBOX_REPO_URL } from '@/config/links'
 import BrandSymbol from './icons/BrandSymbol.vue'
-import BaseIcon from './icons/BaseIcon.vue'
 import { useLocale } from '@/composables/useLocale'
 
 const { t } = useLocale()

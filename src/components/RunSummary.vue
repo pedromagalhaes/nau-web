@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { StatusLabel } from '@pedromagalhaes/nau-lib-ui'
 import { computed } from 'vue'
-import StatusLabel from './StatusLabel.vue'
 import FlowIcon from './landing/FlowIcon.vue'
 import LimitTimeIcon from './icons/LimitTimeIcon.vue'
 import LimitBudgetIcon from './icons/LimitBudgetIcon.vue'

@@ -3,6 +3,7 @@ import { computed, ref, onUnmounted } from 'vue'
 import { isValidEmail } from '@pedromagalhaes/nau-lib-core'
 import {
   BaseButton,
+  BaseIcon,
   CountdownTimer,
   RevealOnScroll,
   SectionHeading,
@@ -10,7 +11,6 @@ import {
 } from '@pedromagalhaes/nau-lib-ui'
 import PageBand from '@/components/PageBand.vue'
 import CapturedAt from '@/components/CapturedAt.vue'
-import BaseIcon from '@/components/icons/BaseIcon.vue'
 import { useLocale } from '@/composables/useLocale'
 import { useSiteData } from '@/composables/useSiteData'
 

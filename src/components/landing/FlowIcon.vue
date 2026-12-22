@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BaseIcon from '../icons/BaseIcon.vue'
+import { BaseIcon } from '@pedromagalhaes/nau-lib-ui'
 import type { ExampleStep } from '@/i18n/types'
 
 defineProps<{ step: ExampleStep }>()

@@ -1,6 +1,7 @@
 import type { RiskLevel, RunOutcome } from './types'
 
-export type StatusTone = 'success' | 'accent' | 'attention' | 'severe' | 'danger' | 'neutral'
+import type { StatusTone } from '@pedromagalhaes/nau-lib-ui'
+export type { StatusTone }
 
 const RISK_TONES: Record<RiskLevel, StatusTone> = {
   R0: 'success',

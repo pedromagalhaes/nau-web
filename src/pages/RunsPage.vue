@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SegmentedControl } from '@pedromagalhaes/nau-lib-ui'
 import { computed, toRef } from 'vue'
 import CapturedAt from '@/components/CapturedAt.vue'
 import RunFilters from '@/components/RunFilters.vue'
@@ -17,6 +18,12 @@ const hasRealRuns = computed(() => data.runs.some((run) => !run.demo))
 const { outcome, risk, model, sort, direction, visible, scope, search, models, reset } =
   useRunFilters(toRef(data, 'runs'))
 
+const options = computed(() =>
+  scopes.map((value) => ({
+    value,
+    label: value === 'all' ? t.value.runs.filters.all : t.value.runs[value],
+  })),
+)
 const count = computed(() =>
   t.value.runs.count
     .replace('{shown}', formatCount(visible.value.length, locale.value))
@@ -47,17 +54,13 @@ function onSort(key: RunSortKey) {
       <h1>{{ t.runs.history }}</h1>
       <span role="status">{{ count }}</span>
     </div>
-    <div v-if="hasExamples && hasRealRuns" role="group" :aria-label="t.runs.scope" class="scope">
-      <button
-        v-for="key in scopes"
-        :key="key"
-        type="button"
-        :aria-pressed="scope === key"
-        @click="scope = key"
-      >
-        {{ key === 'all' ? t.runs.filters.all : t.runs[key] }}
-      </button>
-    </div>
+    <SegmentedControl
+      v-if="hasExamples && hasRealRuns"
+      v-model="scope"
+      class="scope"
+      :label="t.runs.scope"
+      :options="options"
+    />
     <RunFilters
       v-model:search="search"
       v-model:outcome="outcome"
@@ -97,39 +100,12 @@ h1 {
   overflow-wrap: anywhere;
 }
 .scope {
-  display: inline-flex;
-  gap: var(--space-1);
-  padding: var(--space-1);
   margin-top: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-.scope button {
-  font: 600 var(--text-sm) var(--font-sans);
-  background: transparent;
-  color: var(--color-text-muted);
-  border: 0;
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-4);
-  cursor: pointer;
-}
-.scope button:hover {
-  color: var(--color-text);
-}
-.scope button[aria-pressed='true'] {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
 }
 .runs__empty {
   border: 1px dashed var(--color-border);
   border-radius: var(--radius-md);
   text-align: center;
   padding: var(--space-8);
-}
-@media (max-width: 760px) {
-  .scope button {
-    padding-inline: var(--space-2);
-  }
 }
 </style>

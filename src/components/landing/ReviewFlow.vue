@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { BaseIcon, ReplayButton } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref } from 'vue'
 import { useLocale } from '@/composables/useLocale'
-import BaseIcon from '@/components/icons/BaseIcon.vue'
 import FlowIcon from './FlowIcon.vue'
-import ReplayButton from './ReplayButton.vue'
 
 const { t } = useLocale()
 const copy = computed(() => t.value.pipeline.review)
@@ -19,7 +18,7 @@ function restart() {
 <template>
   <section class="review" data-testid="review-flow">
     <div class="panel">
-      <div :key="replay" class="scene">
+      <div :key="replay" class="scene nau-diagram">
         <div class="inspect">
           <h4><FlowIcon step="approval" />{{ t.pipeline.steps.review.owner }}</h4>
           <ul>
@@ -32,7 +31,7 @@ function restart() {
           </ul>
         </div>
         <div class="wire" aria-hidden="true"><i /></div>
-        <div class="options flow-highlight" role="group" :aria-label="copy.title">
+        <div class="options nau-flow-highlight" role="group" :aria-label="copy.title">
           <h4>{{ copy.title }}</h4>
           <button
             v-for="choice in choices"
@@ -59,7 +58,7 @@ function restart() {
           </button>
         </div>
       </div>
-      <ReplayButton @click="restart" />
+      <ReplayButton :label="t.landing.hero.replay" @click="restart" />
       <p id="review-info" aria-live="polite">
         {{ selected ? copy.choices[selected].text : t.pipeline.steps.review.does }}
       </p>
@@ -87,10 +86,6 @@ function restart() {
   align-items: center;
   justify-content: center;
   padding: var(--space-8) var(--space-6);
-  background:
-    radial-gradient(var(--color-border) 0.8px, transparent 1px) center / var(--space-4)
-      var(--space-4),
-    linear-gradient(120deg, var(--color-bg), var(--color-accent-wash));
 }
 .inspect,
 .options {

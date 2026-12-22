@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useSectionStage } from '@/composables/useSectionStage'
+import { useSectionStage } from '@pedromagalhaes/nau-lib-core'
 import type { LandingTone } from './tones'
 import './landing-colors.css'
 import './landing.css'

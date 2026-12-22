@@ -104,18 +104,6 @@
   transition: color var(--transition);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .flow-highlight {
-    animation: flow-highlight 700ms var(--arrival, 0s);
-  }
-  @keyframes flow-highlight {
-    50% {
-      border-color: var(--color-accent);
-      box-shadow: 0 0 0 var(--space-2) var(--color-accent-wash);
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .landing-section *,
   .landing-section *::before {

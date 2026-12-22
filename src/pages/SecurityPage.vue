@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { BaseIcon } from '@pedromagalhaes/nau-lib-ui'
 import { computed, ref, type Component } from 'vue'
-import BaseIcon from '@/components/icons/BaseIcon.vue'
 import ProofVerifiedIcon from '@/components/icons/ProofVerifiedIcon.vue'
 import PageBand from '@/components/PageBand.vue'
 import LimitBudgetIcon from '@/components/icons/LimitBudgetIcon.vue'
