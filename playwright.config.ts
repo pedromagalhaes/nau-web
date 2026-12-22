@@ -10,10 +10,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: process.env.CI ? [['html', { open: 'never' }], ['github']] : 'list',
+  reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: process.env.BASE_URL ?? `http://localhost:${port}`,
-    trace: 'on-first-retry',
+    trace: process.env.CI ? 'off' : 'on-first-retry',
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },

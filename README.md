@@ -87,6 +87,13 @@ approval. Owner-authored changes still need passing checks.
 Only administrators can merge through a PR. The owner is the sole
 administrator. Revisit this restriction before adding another administrator.
 
+## Public CI
+
+Use fictional records only. CI runs browser tests without traces or uploaded
+HTML reports. Reproduce failures locally. The snapshot accepts only reviewed
+Jira model identifiers and matching run references. Update the allowlist and
+its tests before rolling out another model.
+
 ## Development
 
 Use the pinned Node and pnpm versions. A local preview needs no Jira access.
