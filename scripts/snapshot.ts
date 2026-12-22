@@ -39,8 +39,8 @@ async function runs(): Promise<RunEntry[]> {
   for (const file of files.filter((f) => f.name.endsWith('.json'))) {
     try {
       entries.push(await resolveRun(await getText(file.download_url), file.path, getJson))
-    } catch (err) {
-      throw new Error(`${file.path}: ${(err as Error).message}`)
+    } catch {
+      throw new Error(`Invalid run record at index ${entries.length}`)
     }
   }
   return entries.sort((a, b) => b.createdAt.localeCompare(a.createdAt))

@@ -129,6 +129,17 @@ describe('multi-repository run log', () => {
     },
   )
 
+  it('keeps rejected Jira data out of diagnostics and published fields', () => {
+    const marker = 'SYNTHETIC_PRIVATE_TEXT'
+    for (const key of ['model', 'createdAt', 'risk', 'outcome', 'runUrl', 'prUrl']) {
+      const parse = () => parseRunRecord(JSON.stringify({ ...jira, [key]: marker }), 'runs/99.json')
+      expect(parse).toThrow('runs/99.json')
+      expect(parse).not.toThrow(marker)
+    }
+    expect(() => parseRunRecord(JSON.stringify(jira), 'runs/100.json')).toThrow('run reference')
+    expect(() => parseRunRecord(marker, 'runs/99.json')).toThrow('runs/99.json: not valid JSON')
+  })
+
   it('resolves both legacy URLs in the sandbox', async () => {
     const get = vi
       .fn<(url: string) => Promise<unknown>>()

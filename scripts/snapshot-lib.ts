@@ -19,14 +19,13 @@ const numOrNull = (v: unknown): number | null =>
 
 export function issueNumberOf(ticket: string): number {
   const n = Number(ticket.replace(/^#/, ''))
-  if (!/^#?[1-9]\d*$/.test(ticket) || !positiveId(n))
-    throw new Error(`Not an issue number: ${ticket}`)
+  if (!/^#?[1-9]\d*$/.test(ticket) || !positiveId(n)) throw new Error('Not an issue number')
   return n
 }
 
 export function prNumberOf(url: string): number {
   const match = /\/pull\/(\d+)$/.exec(url)
-  if (!match || !positiveId(Number(match[1]))) throw new Error(`Not a pull request URL: ${url}`)
+  if (!match || !positiveId(Number(match[1]))) throw new Error('Not a pull request URL')
   return Number(match[1])
 }
 
@@ -35,8 +34,8 @@ export function parseRunRecord(text: string, file: string) {
   let record: unknown
   try {
     record = JSON.parse(text)
-  } catch (err) {
-    throw new Error(`${file}: not valid JSON (${(err as Error).message})`)
+  } catch {
+    throw new Error(`${file}: not valid JSON`)
   }
   if (typeof record !== 'object' || record === null || Array.isArray(record)) {
     throw new Error(`${file}: not a JSON object`)
@@ -46,10 +45,10 @@ export function parseRunRecord(text: string, file: string) {
     if (typeof r[key] !== 'string') throw new Error(`${file}: missing ${key}`)
   }
   if (!(RUN_OUTCOMES as readonly string[]).includes(r.outcome as string)) {
-    throw new Error(`${file}: unknown outcome ${String(r.outcome)}`)
+    throw new Error(`${file}: unknown outcome`)
   }
   if (r.risk != null && !(RISK_LEVELS as readonly string[]).includes(r.risk as string)) {
-    throw new Error(`${file}: unknown risk ${String(r.risk)}`)
+    throw new Error(`${file}: unknown risk`)
   }
   try {
     const legacy = !('source' in r) && !('targetRepo' in r)
@@ -57,13 +56,24 @@ export function parseRunRecord(text: string, file: string) {
     const targetRepo = legacy ? SANDBOX : r.targetRepo
     if (!TARGETS.some((repo) => repo === targetRepo)) throw new Error('Invalid targetRepo')
     if (source === 'jira') {
+      if (!['claude-haiku-5-5', 'claude-sonnet-5-5'].includes(r.model as string))
+        throw new Error('Unapproved Jira model')
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(r.createdAt as string))
+        throw new Error('Invalid Jira timestamp')
+      const run = /^runs\/([1-9]\d*)(?:-[1-9]\d*)?\.json$/.exec(file)
+      if (!run || r.runUrl !== github(SANDBOX) + '/actions/runs/' + run[1])
+        throw new Error('Invalid Jira run reference')
       if (!jiraKey(r.ticket) || targetRepo === SANDBOX)
         throw new Error('Invalid Jira ticket or target')
     } else if (source === 'github-issue') {
       const number = issueNumberOf(r.ticket as string)
       if (r.issueUrl !== github(SANDBOX) + '/issues/' + number) throw new Error('Invalid issueUrl')
     } else throw new Error('Invalid source')
-    if (r.prUrl != null && typeof r.prUrl !== 'string') throw new Error('Invalid prUrl')
+    if (
+      r.prUrl != null &&
+      (typeof r.prUrl !== 'string' || !r.prUrl.startsWith(github(targetRepo as Target) + '/pull/'))
+    )
+      throw new Error('Invalid prUrl')
     const prNumber = r.prNumber ?? (r.prUrl ? prNumberOf(r.prUrl as string) : null)
     if (prNumber !== null && !positiveId(prNumber)) throw new Error('Invalid prNumber')
     if (r.prUrl && r.prUrl !== github(targetRepo as Target) + '/pull/' + prNumber)
