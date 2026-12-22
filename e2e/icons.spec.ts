@@ -53,3 +53,14 @@ for (const scheme of ['light', 'dark'] as const) {
     })
   })
 }
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`the nav shows the brand symbol in the ${scheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto('/#/runs')
+    const symbol = page.locator('.nav__brand svg[data-icon="brand-symbol"]')
+    await expect(symbol).toBeVisible()
+    const text = await tokenColour(page, '--color-text')
+    await expect(symbol).toHaveCSS('color', text)
+  })
+}
