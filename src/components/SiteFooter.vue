@@ -23,8 +23,4 @@ const { t } = useLocale()
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
-
-.footer a {
-  color: var(--color-text);
-}
 </style>
