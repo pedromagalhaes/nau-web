@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type Component } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ticketKey } from './runFacts'
 import { useLocale } from '@/composables/useLocale'
 import { AGENT_BUDGET_USD } from '@/config/limits'
 import { formatUsd } from '@/data/format'
 import type { RunEntry } from '@/data/types'
+import ProofSealedIcon from '@/components/icons/ProofSealedIcon.vue'
+import ProofVerifiedIcon from '@/components/icons/ProofVerifiedIcon.vue'
+import ProofRealIcon from '@/components/icons/ProofRealIcon.vue'
 
 const props = defineProps<{ run: RunEntry | null }>()
 const { t, locale } = useLocale()
@@ -21,6 +24,7 @@ const proofs = computed(() => {
   return [
     {
       key: 'sealed',
+      icon: ProofSealedIcon as Component,
       title: p.sealed.title,
       text: p.sealed.text.replace('{budget}', formatUsd(AGENT_BUDGET_USD, locale.value)),
       evidence: null,
@@ -29,6 +33,7 @@ const proofs = computed(() => {
     },
     {
       key: 'verified',
+      icon: ProofVerifiedIcon as Component,
       title: p.verified.title,
       text: p.verified.text,
       evidence: null,
@@ -37,6 +42,7 @@ const proofs = computed(() => {
     },
     {
       key: 'real',
+      icon: ProofRealIcon as Component,
       title: p.real.title,
       text: p.real.text,
       evidence,
@@ -56,7 +62,10 @@ const proofs = computed(() => {
       class="proofs__card landing-card"
       data-testid="proof"
     >
-      <h3 class="proofs__title">{{ proof.title }}</h3>
+      <div class="proofs__head">
+        <component :is="proof.icon" />
+        <h3 class="proofs__title">{{ proof.title }}</h3>
+      </div>
       <p class="proofs__text">{{ proof.text }}</p>
       <p v-if="proof.evidence" class="proofs__evidence landing-mono" data-testid="proof-evidence">
         {{ proof.evidence }}
@@ -86,6 +95,12 @@ const proofs = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+.proofs__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .proofs__title {

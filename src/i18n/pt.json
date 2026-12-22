@@ -276,6 +276,7 @@
     ],
     "boxTitle": "A caixa",
     "boxIntro": "Cada execução do agente tem limites de dinheiro, tempo e acesso.",
+    "boxDiagram": "O agente só chega ao modelo através do proxy",
     "boxLimits": {
       "budget": "orçamento do agente por execução",
       "cap": "limite rígido por execução no proxy do modelo",

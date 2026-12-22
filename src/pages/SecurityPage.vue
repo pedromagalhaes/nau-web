@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type Component } from 'vue'
 import PageBand from '@/components/PageBand.vue'
+import LimitBudgetIcon from '@/components/icons/LimitBudgetIcon.vue'
+import LimitOfflineIcon from '@/components/icons/LimitOfflineIcon.vue'
+import LimitProxyIcon from '@/components/icons/LimitProxyIcon.vue'
+import LimitTimeIcon from '@/components/icons/LimitTimeIcon.vue'
+import SecurityBoxDiagram from '@/components/icons/SecurityBoxDiagram.vue'
 import { useLocale } from '@/composables/useLocale'
 import { formatDuration, formatUsd } from '@/data/format'
 import { sandboxFile } from '@/data/types'
@@ -12,14 +17,25 @@ const { locale, t } = useLocale()
 const boxLimits = computed(() => {
   const l = t.value.security.boxLimits
   return [
-    { value: formatUsd(AGENT_BUDGET_USD, locale.value), label: l.budget, file: EVIDENCE.workflow },
-    { value: formatUsd(PROXY_CAP_USD, locale.value), label: l.cap, file: EVIDENCE.workflow },
     {
+      icon: LimitBudgetIcon as Component,
+      value: formatUsd(AGENT_BUDGET_USD, locale.value),
+      label: l.budget,
+      file: EVIDENCE.workflow,
+    },
+    {
+      icon: LimitProxyIcon as Component,
+      value: formatUsd(PROXY_CAP_USD, locale.value),
+      label: l.cap,
+      file: EVIDENCE.workflow,
+    },
+    {
+      icon: LimitTimeIcon as Component,
       value: formatDuration(AGENT_TIMEOUT_MS, locale.value),
       label: l.time,
       file: EVIDENCE.agent,
     },
-    { value: '0', label: l.internet, file: EVIDENCE.agent },
+    { icon: LimitOfflineIcon as Component, value: '0', label: l.internet, file: EVIDENCE.agent },
   ]
 })
 const spending = computed(() => Object.values(t.value.security.spending))
@@ -32,8 +48,14 @@ const spending = computed(() => Object.values(t.value.security.spending))
     <section class="security__section">
       <h2 class="security__heading">{{ t.security.boxTitle }}</h2>
       <p class="security__muted">{{ t.security.boxIntro }}</p>
+      <SecurityBoxDiagram
+        :label="t.security.boxDiagram"
+        class="security__diagram"
+        data-testid="box-diagram"
+      />
       <ul class="security__limits">
         <li v-for="limit in boxLimits" :key="limit.label" data-testid="box-limit">
+          <component :is="limit.icon" class="security__icon" />
           <strong>{{ limit.value }}</strong>
           <span>{{ limit.label }}</span>
           <a :href="sandboxFile(limit.file)" rel="noopener" class="security__code">{{
@@ -108,6 +130,15 @@ const spending = computed(() => Object.values(t.value.security.spending))
 
 .security__limits li:first-child {
   border-left: 0;
+}
+
+.security__diagram {
+  margin-bottom: var(--space-6);
+}
+
+.security__icon {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
 }
 
 .security__limits strong {
