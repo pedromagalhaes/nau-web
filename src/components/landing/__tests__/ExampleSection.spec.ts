@@ -104,7 +104,7 @@ it('explains the three network roles and the boundaries of isolation', async () 
     )
   }
   expect(flow.get('.source small').text()).toBe('Codex')
-  expect(flow.get('.result small').text()).toBe('GPT-5.3-Codex')
+  expect(flow.get('.result small').text()).toBe('GPT-5.4 mini')
   expect(flow.get('.barrier').text()).not.toContain('Git history')
   expect(flow.text()).not.toContain(en.pipeline.isolation.title)
   expect(flow.get('[role="group"]').attributes('aria-label')).toBe(en.pipeline.isolation.title)

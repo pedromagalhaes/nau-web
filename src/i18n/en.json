@@ -295,10 +295,10 @@
     "isolation": {
       "title": "The agent reaches the model only through the proxy.",
       "proxy": "The proxy holds the key and checks the request before sending it to the OpenAI API.",
-      "model": "GPT-5.3-Codex receives instructions and code excerpts and sends its reply to the proxy.",
+      "model": "GPT-5.4 mini receives instructions and code excerpts and sends its reply to the proxy.",
       "reply": "The proxy records token usage and returns the reply to the agent.",
       "blocked": "No direct internet access",
-      "modelName": "GPT-5.3-Codex",
+      "modelName": "GPT-5.4 mini",
       "filter": "Checks requests",
       "ubuntu": "Ubuntu",
       "docker": "Docker",

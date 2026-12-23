@@ -380,7 +380,7 @@ test('opens directly on the Jira board and resets on reopening', async ({ page }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await stages.nth(1).click()
   const flow = page.getByTestId('isolation-flow')
-  await flow.getByRole('button', { name: 'Model GPT-5.3-Codex', exact: true }).press('Enter')
+  await flow.getByRole('button', { name: 'Model GPT-5.4 mini', exact: true }).press('Enter')
   await expect(flow.locator('#isolation-info')).toContainText('code excerpts')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
