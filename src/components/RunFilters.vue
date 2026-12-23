@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { FilterField } from '@pedromagalhaes/nau-lib-ui'
+import { useTemplateRef } from 'vue'
 import { useLocale } from '@/composables/useLocale'
 import { RUN_OUTCOMES, RISK_LEVELS, type RiskLevel, type RunOutcome } from '@/data/types'
 
@@ -9,13 +10,19 @@ const outcome = defineModel<RunOutcome | 'all'>('outcome', { required: true })
 const risk = defineModel<RiskLevel | 'none' | 'all'>('risk', { required: true })
 const model = defineModel<string>('model', { required: true })
 const emit = defineEmits<{ reset: [] }>()
+const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 const { t } = useLocale()
+
+function onReset() {
+  emit('reset')
+  searchInput.value?.focus()
+}
 </script>
 
 <template>
   <div class="run-filters">
     <FilterField class="run-filters__field" :label="t.runs.search">
-      <input v-model="search" type="search" data-testid="search" />
+      <input ref="searchInput" v-model="search" type="search" data-testid="search" />
     </FilterField>
     <FilterField class="run-filters__field" :label="t.runs.filters.outcome">
       <select v-model="outcome" data-testid="filter-outcome">
@@ -38,7 +45,7 @@ const { t } = useLocale()
         <option v-for="value in models" :key="value" :value="value">{{ value }}</option>
       </select>
     </FilterField>
-    <button type="button" class="run-filters__clear" :disabled="!active" @click="emit('reset')">
+    <button type="button" class="run-filters__clear" :disabled="!active" @click="onReset">
       {{ t.runs.clearFilters }}
     </button>
   </div>
