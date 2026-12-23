@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SegmentedControl } from '@pedromagalhaes/nau-lib-ui'
-import { computed, toRef } from 'vue'
+import { computed, onMounted, onUnmounted, toRef, useTemplateRef } from 'vue'
 import CapturedAt from '@/components/CapturedAt.vue'
 import RunFilters from '@/components/RunFilters.vue'
 import RunsTable from '@/components/RunsTable.vue'
@@ -11,6 +11,7 @@ import { formatCount } from '@/data/format'
 
 const data = useSiteData()
 const { locale, t } = useLocale()
+const filters = useTemplateRef<{ focusSearch: () => void }>('filters')
 
 const hasExamples = computed(() => data.runs.some((run) => run.demo))
 const hasRealRuns = computed(() => data.runs.some((run) => !run.demo))
@@ -46,6 +47,31 @@ function onSort(key: RunSortKey) {
   sort.value = key
   direction.value = 'desc'
 }
+
+function isTypingInField(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) {
+    return false
+  }
+  const tag = target.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+    return true
+  }
+  return target.isContentEditable
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) {
+    return
+  }
+  if (isTypingInField(event.target)) {
+    return
+  }
+  event.preventDefault()
+  filters.value?.focusSearch()
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -62,6 +88,7 @@ function onSort(key: RunSortKey) {
       :options="options"
     />
     <RunFilters
+      ref="filters"
       v-model:search="search"
       v-model:outcome="outcome"
       v-model:risk="risk"

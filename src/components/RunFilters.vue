@@ -13,9 +13,15 @@ const emit = defineEmits<{ reset: [] }>()
 const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 const { t } = useLocale()
 
+function focusSearch() {
+  searchInput.value?.focus()
+}
+
+defineExpose({ focusSearch })
+
 function onReset() {
   emit('reset')
-  searchInput.value?.focus()
+  focusSearch()
 }
 </script>
 
