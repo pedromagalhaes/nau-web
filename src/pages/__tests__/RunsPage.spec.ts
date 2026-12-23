@@ -5,6 +5,7 @@ import RunsPage from '../RunsPage.vue'
 import fixture from '@/data/fixture.json'
 import { siteData as preview } from '@/data'
 import en from '@/i18n/en.json'
+import pt from '@/i18n/pt.json'
 import type { SiteData } from '@/data/types'
 import { routes } from '@/router'
 import { formatUsd } from '@/data/format'
@@ -55,21 +56,30 @@ describe('RunsPage', () => {
     ).toBe(true)
   })
 
-  it('shows the empty message and restores every row with clear filters', async () => {
-    const wrapper = await mountRuns()
-    expect(rowCount(wrapper)).toBe(data.runs.length)
+  it.each([
+    { locale: 'en', empty: en.runs.empty, clearFilters: en.runs.clearFilters },
+    { locale: 'pt', empty: pt.runs.empty, clearFilters: pt.runs.clearFilters },
+  ] as const)(
+    'shows the empty message and restores every row in $locale',
+    async ({ locale, empty, clearFilters }) => {
+      useLocale().setLocale(locale)
+      const wrapper = await mountRuns()
+      expect(rowCount(wrapper)).toBe(data.runs.length)
+      expect(wrapper.find('.runs__empty').exists()).toBe(false)
 
-    await wrapper.find('[data-testid="filter-outcome"]').setValue('needs_info')
-    await wrapper.find('[data-testid="filter-model"]').setValue('claude-haiku-5-5')
-    expect(rowCount(wrapper)).toBe(0)
-    expect(wrapper.text()).toContain(en.runs.empty)
+      await wrapper.find('[data-testid="filter-outcome"]').setValue('needs_info')
+      await wrapper.find('[data-testid="filter-model"]').setValue('claude-haiku-5-5')
+      expect(rowCount(wrapper)).toBe(0)
+      expect(wrapper.get('.runs__empty').text()).toBe(empty)
 
-    const clear = wrapper.findAll('button').find((button) => button.text() === en.runs.clearFilters)
-    expect(clear).toBeDefined()
-    await clear?.trigger('click')
-    expect(rowCount(wrapper)).toBe(data.runs.length)
-    expect(wrapper.text()).not.toContain(en.runs.empty)
-  })
+      const clear = wrapper.get('.run-filters__clear')
+      expect(clear.text()).toBe(clearFilters)
+      await clear.trigger('click')
+      expect(rowCount(wrapper)).toBe(data.runs.length)
+      expect(wrapper.find('.runs__empty').exists()).toBe(false)
+      expect(wrapper.text()).not.toContain(empty)
+    },
+  )
 
   it('formats costs with a comma decimal in pt', async () => {
     useLocale().setLocale('pt')
