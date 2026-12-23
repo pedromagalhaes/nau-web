@@ -5,6 +5,7 @@
   "nav": {
     "label": "Main",
     "home": "Home",
+    "roadmap": "Roadmap",
     "pipeline": "How it works",
     "runs": "Runs",
     "security": "Security",
@@ -34,6 +35,134 @@
     "notRecorded": "-",
     "example": "example",
     "capturedAt": "Data captured {date}"
+  },
+  "roadmap": {
+    "intro": "Explore the four pillars of NAU. Open each one to see what works today, what comes next and which ideas are still being explored.",
+    "phases": [
+      {
+        "label": "Autonomy",
+        "title": "From ticket to human review",
+        "text": "Propose changes, resolve ambiguity and track delivery.",
+        "items": [
+          {
+            "status": "Available",
+            "title": "Jira to pull request",
+            "detail": "The pilot delivered a website change. A person decides whether to merge it."
+          },
+          {
+            "status": "Available",
+            "title": "Clarification requests",
+            "detail": "The agent can stop and report why without publishing the conversation."
+          },
+          {
+            "status": "Next",
+            "title": "Repository selection",
+            "detail": "When the target is unknown, suggest one repository or ask for clarification if several match."
+          },
+          {
+            "status": "Planned",
+            "title": "Jira updates",
+            "detail": "Show when work starts, when a PR opens and when the change is merged."
+          },
+          {
+            "status": "Exploring",
+            "title": "Visual review",
+            "detail": "Give reviewers a preview link and before-and-after screenshots for each PR."
+          }
+        ]
+      },
+      {
+        "label": "Security",
+        "title": "Code and data protection",
+        "text": "Limit agent access and prepare for private delivery.",
+        "items": [
+          {
+            "status": "Available",
+            "title": "Isolated execution",
+            "detail": "The agent works on a copy of the code without credentials or direct internet access."
+          },
+          {
+            "status": "Available",
+            "title": "Risk and tests",
+            "detail": "An independent check classifies changes and blocks high-risk proposals."
+          },
+          {
+            "status": "Planned",
+            "title": "Encryption between steps",
+            "detail": "Encrypt patches and keep keys beyond the agent’s reach."
+          },
+          {
+            "status": "Planned",
+            "title": "Private delivery",
+            "detail": "Secure processing, logs and intermediate files before accepting confidential requests."
+          },
+          {
+            "status": "Exploring",
+            "title": "Continuous monitoring",
+            "detail": "Evaluate scheduled alerts, response times by severity and automated fixes subject to review."
+          }
+        ]
+      },
+      {
+        "label": "Cost",
+        "title": "Cost per delivery",
+        "text": "Measure total effort, including review and rework.",
+        "items": [
+          {
+            "status": "Available",
+            "title": "Per-run budget",
+            "detail": "Each paid attempt needs approval and has a model spending limit."
+          },
+          {
+            "status": "Next",
+            "title": "Cost of automatic selection",
+            "detail": "Cap the cost of identifying the target repository before proposing code."
+          },
+          {
+            "status": "Exploring",
+            "title": "Agent comparison",
+            "detail": "Compare Codex and Claude Code on equivalent requests, including attempts without a PR."
+          },
+          {
+            "status": "Exploring",
+            "title": "Manual delivery comparison",
+            "detail": "Compare time, cost and rework on similar tasks from request to merge."
+          }
+        ]
+      },
+      {
+        "label": "Versatility",
+        "title": "Different tools and projects",
+        "text": "Adapt delivery to each team and validate changes across projects.",
+        "items": [
+          {
+            "status": "Available",
+            "title": "Project configuration",
+            "detail": "Each project defines its permitted repositories and profiles. The same engine supports Codex and Claude Code."
+          },
+          {
+            "status": "Available",
+            "title": "Request origin",
+            "detail": "With an external Jira integration, a request can start in Teams, ChatGPT or VS Code. NAU validates the Jira ticket."
+          },
+          {
+            "status": "Exploring",
+            "title": "Vue and React",
+            "detail": "The pilot uses Vue. The React profile has local tests and still needs a live delivery."
+          },
+          {
+            "status": "Planned",
+            "title": "Shared libraries",
+            "detail": "Validate changes to the UI and core libraries, including the built packages."
+          },
+          {
+            "status": "Exploring",
+            "title": "One request, multiple repositories",
+            "detail": "Test linked tasks from library to application, with a separate approval and PR for each repository."
+          }
+        ]
+      }
+    ]
   },
   "home": {
     "title": "AI Delivery Sandbox",

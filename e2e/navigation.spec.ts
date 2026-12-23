@@ -19,8 +19,8 @@ test('an unknown route returns home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
 
-test('internal links stay on the landing page or Runs', async ({ page }) => {
-  for (const url of ['/#/', '/#/runs']) {
+test('internal links stay on the landing page, Runs or Roadmap', async ({ page }) => {
+  for (const url of ['/#/', '/#/runs', '/#/roadmap']) {
     await page.goto(url)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const paths = await page.locator('a[href]').evaluateAll((links) =>
@@ -29,7 +29,7 @@ test('internal links stay on the landing page or Runs', async ({ page }) => {
         .filter((url) => url.origin === location.origin)
         .map((url) => url.hash.split('#')[1]),
     )
-    expect([...new Set(paths)].sort()).toEqual(['/', '/runs'])
+    expect([...new Set(paths)].sort()).toEqual(['/', '/roadmap', '/runs'])
   }
 })
 
@@ -108,4 +108,18 @@ test('the header draws no progress line across the run history', async ({ page }
   const header = page.locator('header.nav')
   await expect(header).not.toBeInViewport()
   expect(await header.evaluate((el) => getComputedStyle(el, '::after').content)).toBe('none')
+})
+
+test('opens the bilingual roadmap from the footer on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#/')
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Roadmap' }).click()
+  await expect(page).toHaveURL(/#\/roadmap$/)
+  await expect(page.getByRole('heading', { name: 'Roadmap', level: 1 })).toBeVisible()
+  const milestone = page.locator('main details').first()
+  await milestone.locator('summary').click()
+  await expect(milestone.locator('dd').first()).toContainText('pilot')
+  await page.getByTestId('lang-pt').click()
+  await expect(milestone.locator('dd').first()).toContainText('piloto')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })

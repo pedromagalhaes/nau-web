@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import DockerIcon from '../icons/DockerIcon.vue'
-import UbuntuIcon from '../icons/UbuntuIcon.vue'
 import ClaudeIcon from '../icons/ClaudeIcon.vue'
 import { RouterLink } from 'vue-router'
 import githubDark from '@/assets/logos/github-dark.svg'
 import githubLight from '@/assets/logos/github-light.svg'
 import jiraDark from '@/assets/logos/jira-dark.svg'
 import jiraLight from '@/assets/logos/jira-light.svg'
-import npmDark from '@/assets/logos/npm-dark.svg'
-import npmLight from '@/assets/logos/npm-light.svg'
+import CodexIcon from '../icons/CodexIcon.vue'
 import { useLocale } from '@/composables/useLocale'
 import { SANDBOX_REPO_URL } from '@/config/links'
 
@@ -22,10 +20,9 @@ const tools = [
     dark: jiraDark,
   },
   { name: 'GitHub', href: SANDBOX_REPO_URL, light: githubLight, dark: githubDark },
-  { name: 'npm', href: 'https://www.npmjs.com/', light: npmLight, dark: npmDark },
-  { name: 'Docker', to: '/#isolation', icon: DockerIcon },
-  { name: 'Ubuntu', to: '/#isolation', icon: UbuntuIcon },
+  { name: 'Codex', to: '/#isolation', icon: CodexIcon },
   { name: 'Claude', to: '/#isolation', icon: ClaudeIcon },
+  { name: 'Docker', to: '/#isolation', icon: DockerIcon },
 ]
 </script>
 
@@ -80,7 +77,7 @@ const tools = [
 .works-with__list {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   justify-items: center;
   row-gap: var(--space-2);
   margin: 0;
@@ -93,7 +90,7 @@ const tools = [
   align-items: center;
   min-height: var(--space-8);
   gap: var(--space-1);
-  color: var(--color-accent);
+  color: var(--color-text);
   text-decoration: none;
   font-size: 1rem;
   font-weight: 600;
@@ -141,7 +138,6 @@ const tools = [
 [data-icon='docker'] {
   color: var(--color-accent);
 }
-[data-icon='ubuntu'],
 [data-icon='claude'] {
   color: color-mix(in srgb, var(--color-danger) 55%, var(--color-attention));
 }
@@ -161,7 +157,7 @@ const tools = [
     transform: translateY(-2px);
   }
 }
-@container (max-width: 760px) {
+@container (max-width: 660px) {
   .works-with__list {
     flex-basis: 100%;
   }
@@ -172,14 +168,16 @@ const tools = [
     line-height: 1.5;
   }
 }
-@container (max-width: 610px) {
+@container (max-width: 500px) {
   .works-with__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
-}
-@container (max-width: 280px) {
-  .works-with__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .works-with__list li {
+    flex: 0 0 calc(100% / 3);
+    display: flex;
+    justify-content: center;
   }
 }
 </style>

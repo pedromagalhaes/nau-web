@@ -37,7 +37,7 @@ describe('SiteFooter', () => {
     const wrapper = mountFooter()
     expect(wrapper.findAll('a').map((link) => link.attributes('href'))).toEqual([
       '/',
-      '/#s-pipeline',
+      '/roadmap',
       '/runs',
       '/#s-security',
       SANDBOX_REPO_URL,

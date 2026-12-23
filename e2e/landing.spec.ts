@@ -111,7 +111,11 @@ for (const [scheme, other] of [
     await expect(ticket.locator(`img.${scheme}`)).toBeVisible()
     await expect(ticket.locator(`img.${other}`)).toBeHidden()
     await expect(page.locator('.works-with svg:visible')).toHaveCount(3)
-    await expect(page.locator(`.works-with__logo--${scheme}`)).toHaveCount(3)
+    await expect(page.locator(`.works-with__logo--${scheme}`)).toHaveCount(2)
+    const neutral = await page.locator('.works-with').evaluate((el) => getComputedStyle(el).color)
+    for (const link of await page.locator('.works-with__link').all()) {
+      await expect(link).toHaveCSS('color', neutral)
+    }
     for (const logo of await page.locator(`.works-with__logo--${scheme}`).all()) {
       await expect(logo).toBeVisible()
     }
@@ -587,7 +591,7 @@ test('explores safeguards and project milestones without nested topics', async (
 test('the infrastructure logos open the isolated agent step', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await openLanding(page)
-  for (const name of ['Docker', 'Ubuntu', 'Claude']) {
+  for (const name of ['Codex', 'Claude', 'Docker']) {
     await page.getByRole('link', { name, exact: true }).click()
     await expect(page.getByTestId('agent-infrastructure')).toBeVisible()
     await page.locator('#stage-title-1').click()
