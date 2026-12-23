@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import HomePage from '../HomePage.vue'
 import RunsPage from '../RunsPage.vue'
 import fixture from '@/data/fixture.json'
 import { siteData as preview } from '@/data'
@@ -17,14 +18,30 @@ async function mountRuns(siteData: SiteData = data) {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/runs')
   await router.isReady()
-  return mount(RunsPage, { global: { plugins: [router], provide: { siteData } } })
+  return mount(RunsPage, {
+    attachTo: document.body,
+    global: { plugins: [router], provide: { siteData } },
+  })
+}
+
+async function mountHome(siteData: SiteData = data) {
+  const router = createRouter({ history: createMemoryHistory(), routes })
+  await router.push('/')
+  await router.isReady()
+  return mount(HomePage, {
+    attachTo: document.body,
+    global: { plugins: [router], provide: { siteData } },
+  })
 }
 
 const rowCount = (wrapper: Awaited<ReturnType<typeof mountRuns>>) =>
   wrapper.findAll('tbody tr').length
 
 describe('RunsPage', () => {
-  afterEach(() => useLocale().setLocale('en'))
+  afterEach(() => {
+    useLocale().setLocale('en')
+    document.body.innerHTML = ''
+  })
 
   it('starts directly with the run history and filters', async () => {
     const wrapper = await mountRuns()
@@ -104,6 +121,34 @@ it('combines record type, ticket search and reset and updates the result count',
   expect(scopes[0]!.attributes('aria-pressed')).toBe('true')
   await wrapper.get('[type="search"]').setValue('NAU-WEB')
   expect(rowCount(wrapper)).toBe(data.runs.filter((run) => run.targetRepo === 'nau-web').length)
+})
+
+it('focuses search when pressing / on runs history', async () => {
+  const wrapper = await mountRuns()
+  const search = wrapper.get('[type="search"]').element as HTMLInputElement
+  expect(document.activeElement).not.toBe(search)
+
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: '/' }))
+  expect(document.activeElement).toBe(search)
+})
+
+it('does not hijack typing when / is pressed inside an input', async () => {
+  const wrapper = await mountRuns()
+  const search = wrapper.get('[type="search"]')
+  await search.trigger('focus')
+
+  const event = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true })
+  search.element.dispatchEvent(event)
+
+  expect(event.defaultPrevented).toBe(false)
+  expect((document.activeElement as HTMLElement | null)?.dataset.testid).toBe('search')
+})
+
+it('does nothing outside the runs page', async () => {
+  await mountHome()
+  const event = new KeyboardEvent('keydown', { key: '/' })
+  window.dispatchEvent(event)
+  expect(event.defaultPrevented).toBe(false)
 })
 
 it('keeps records without a run URL readable without a link or details', async () => {
