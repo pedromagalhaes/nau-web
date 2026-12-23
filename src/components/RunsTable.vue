@@ -39,6 +39,9 @@ function onSort(key: Column) {
 const rows = computed(() =>
   props.runs.map((run) => ({
     run,
+    source:
+      t.value.run.sources[run.issue.source] +
+      (run.issue.source === 'github-issue' ? ' #' + run.issue.number : ''),
     date: formatDate(run.createdAt, locale.value),
     outcome: t.value.runs.outcomes[run.outcome],
     cost: formatUsd(run.costUsd, locale.value),
@@ -74,6 +77,7 @@ const rows = computed(() =>
           </a>
           <span v-else>{{ row.run.issue.title }}</span>
           <ExampleTag v-if="row.run.demo" class="runs-table__tag" />
+          <span class="runs-table__source">{{ row.source }}</span>
         </div>
       </td>
       <td :data-label="t.run.target" class="runs-table__repo">{{ row.run.targetRepo }}</td>

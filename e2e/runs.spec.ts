@@ -48,6 +48,42 @@ test('examples keep their labels and never link to simulated runs', async ({ pag
   await expect(page.getByTestId('example-tag').first()).toHaveCSS('font-family', /ui-monospace/)
 })
 
+test('repository and reset controls align and work together in both languages', async ({
+  page,
+}) => {
+  await page.goto('/#/runs')
+  const repository = page.getByTestId('filter-target-repo')
+  const clear = page.locator('.run-filters__clear')
+  const rows = page.locator('tbody tr')
+  await expect(rows.first()).toBeVisible()
+  const total = await rows.count()
+  for (const language of ['en', 'pt']) {
+    await page.getByTestId('lang-' + language).click()
+    await expect(repository).toHaveValue('all')
+    await page.setViewportSize({ width: 1280, height: 800 })
+    const field = await repository.boundingBox()
+    const button = await clear.boundingBox()
+    expect(button!.y + button!.height).toBeCloseTo(field!.y + field!.height, 0)
+    expect(button!.x).toBeGreaterThan(field!.x)
+    await page.setViewportSize({ width: 390, height: 844 })
+    const mobileField = await repository.boundingBox()
+    const mobileButton = await clear.boundingBox()
+    expect(mobileButton!.y).toBeGreaterThanOrEqual(mobileField!.y + mobileField!.height)
+    expect(mobileButton!.width).toBeCloseTo(mobileField!.width, 0)
+    await repository.selectOption('nau-web')
+    await expect(rows.first()).toBeVisible()
+    expect(await rows.count()).toBeLessThan(total)
+    await expect(page.locator('.runs-table__repo')).toHaveText(
+      Array(await rows.count()).fill('nau-web'),
+    )
+    await page.getByRole('searchbox').fill('NAU-4')
+    await expect(rows.first().locator('.runs-table__source')).toHaveText('Jira')
+    await clear.click()
+    await expect(repository).toHaveValue('all')
+    await expect(rows).toHaveCount(total)
+  }
+})
+
 test('history can be narrowed to a real ticket', async ({ page }) => {
   await page.goto('/#/runs')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Run history')

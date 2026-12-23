@@ -67,7 +67,7 @@ function onReset() {
 <style scoped>
 .run-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)) auto;
   margin-top: var(--space-4);
   align-items: flex-end;
   gap: var(--space-4);
@@ -106,7 +106,6 @@ function onReset() {
   }
   .run-filters__field:first-child,
   .run-filters__field:nth-child(4),
-  .run-filters__field:nth-child(5),
   .run-filters__field:last-of-type {
     grid-column: 1/-1;
   }

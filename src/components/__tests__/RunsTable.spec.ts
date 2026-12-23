@@ -41,6 +41,19 @@ describe('RunsTable', () => {
     expect(wrapper.findAll('tbody tr:has([data-testid="example-tag"]) a')).toHaveLength(0)
   })
 
+  it('keeps the issue source and GitHub number separate from the repository', async () => {
+    const wrapper = await mountTable()
+    const sources = wrapper.findAll('.runs-table__source').map((item) => item.text())
+    expect(sources).toContain('Jira')
+    expect(sources.some((source) => /^GitHub #\d+$/.test(source))).toBe(true)
+    expect(sources).toEqual(
+      data.runs.map(({ issue }) => (issue.source === 'jira' ? 'Jira' : 'GitHub #' + issue.number)),
+    )
+    expect(wrapper.findAll('.runs-table__repo').map((cell) => cell.text())).toEqual(
+      data.runs.map((run) => run.targetRepo),
+    )
+  })
+
   it('formats each row with its values', async () => {
     const wrapper = await mountTable()
     const first = wrapper.findAll('tbody tr')[0]
