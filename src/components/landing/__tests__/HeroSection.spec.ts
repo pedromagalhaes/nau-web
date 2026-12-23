@@ -45,9 +45,9 @@ describe('HeroSection', () => {
 it('illustrates the ticket, isolated agent and PR with distinct limit icons', () => {
   const box = mountSection(HeroSection).get('figure')
   expect(box.findAll('[data-icon]').map((icon) => icon.attributes('data-icon'))).toEqual([
-    'ticket',
-    'brand-symbol',
-    'pr',
+    'jira',
+    'codex',
+    'github',
     'limit-offline',
     'limit-proxy',
   ])

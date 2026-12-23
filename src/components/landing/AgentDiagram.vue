@@ -2,10 +2,10 @@
 import { BaseIcon, ReplayButton } from '@pedromagalhaes/nau-lib-ui'
 import AgentInfrastructure from './AgentInfrastructure.vue'
 import DockerIcon from '../icons/DockerIcon.vue'
-import ClaudeIcon from '../icons/ClaudeIcon.vue'
 import { ref, watch } from 'vue'
 import FlowIcon from './FlowIcon.vue'
-import BrandSymbol from '../icons/BrandSymbol.vue'
+import CodexIcon from '../icons/CodexIcon.vue'
+import jiraLogo from '@/assets/logos/jira-light.svg'
 import { useLocale } from '@/composables/useLocale'
 import { useReducedMotion } from '@pedromagalhaes/nau-lib-core'
 
@@ -125,16 +125,12 @@ watch(
           @animationiteration.self="emit('arrive', node)"
           @click="selected = node"
         >
-          <BaseIcon v-if="node === 'agent'" name="claude-code">
-            <path
-              fill="currentColor"
-              fill-rule="evenodd"
-              stroke="none"
-              d="M3 4h18v6h3v4h-3v2h-1v4h-2v-4h-2v4h-2v-4h-4v4H8v-4H6v4H4v-4H3v-2H0v-4h3ZM6 8v4h2V8Zm10 0v4h2V8Z"
-            />
-          </BaseIcon>
+          <CodexIcon v-if="node === 'agent'" />
           <FlowIcon v-else-if="node === 'proxy'" step="sealed" />
-          <ClaudeIcon v-else />
+          <BaseIcon v-else name="model">
+            <rect x="5" y="5" width="14" height="14" rx="3" />
+            <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z" />
+          </BaseIcon>
           <span>{{ t.security.nodes[node].title }}</span>
           <b class="environment" aria-hidden="true">
             <template v-if="node !== 'model'"
@@ -149,10 +145,20 @@ watch(
       </template>
       <template v-else>
         <div class="node source">
-          <FlowIcon step="ticket" />{{ t.landing.example.steps.ticket }}
+          <BaseIcon name="jira">
+            <svg width="24" height="24" overflow="hidden">
+              <image :href="jiraLogo" width="62" height="24" />
+            </svg>
+          </BaseIcon>
+          {{ t.landing.example.steps.ticket }}
         </div>
-        <div class="node core"><BrandSymbol />{{ t.landing.hero.agent }}</div>
-        <div class="node result"><FlowIcon step="pr" />{{ t.landing.example.steps.pr }}</div>
+        <div class="node core"><CodexIcon />{{ t.landing.hero.agent }}</div>
+        <div class="node result">
+          <BaseIcon name="github">
+            <rect class="github-mark" width="24" height="24" stroke="none" />
+          </BaseIcon>
+          {{ t.landing.example.steps.pr }}
+        </div>
       </template>
     </div>
     <ReplayButton :label="t.landing.hero.replay" @click="replay++" />
@@ -230,10 +236,6 @@ button.node span {
   grid-row: 1;
   align-self: end;
 }
-button.node [data-icon='claude-code'],
-button.node [data-icon='claude'] {
-  color: color-mix(in srgb, var(--color-danger) 50%, var(--color-attention));
-}
 button.node small {
   font-size: var(--text-xs);
   font-weight: 500;
@@ -290,6 +292,10 @@ button.node[aria-pressed='true'] > svg {
   background: var(--section-bg);
   border: 1px solid var(--section-line);
   color: var(--section-accent);
+}
+.github-mark {
+  fill: var(--section-fg);
+  mask: url('@/assets/logos/github-light.svg') left center / auto 100% no-repeat fill-box;
 }
 .core > svg {
   width: var(--space-8);

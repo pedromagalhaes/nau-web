@@ -184,7 +184,7 @@
       "box": {
         "name": "Agente isolado",
         "does": "Sem histórico Git, token do GitHub ou chave do modelo.",
-        "owner": "Claude Code",
+        "owner": "Codex",
         "example": "O agente atualizou as duas traduções e acrescentou um teste para verificar a referência à IA e o comprimento da frase.",
         "summary": "A IA trabalha numa cópia isolada, sem acesso direto à internet."
       },
@@ -294,15 +294,15 @@
     },
     "isolation": {
       "title": "O agente só comunica com o modelo através do proxy.",
-      "proxy": "O proxy guarda a chave e valida o pedido antes de o enviar à API da Anthropic.",
-      "model": "O Claude recebe instruções e excertos de código e envia a resposta ao proxy.",
+      "proxy": "O proxy guarda a chave e valida o pedido antes de o enviar à API da OpenAI.",
+      "model": "O GPT-5.3-Codex recebe instruções e excertos de código e envia a resposta ao proxy.",
       "reply": "O proxy regista o consumo de tokens e devolve a resposta ao agente.",
       "blocked": "Sem acesso direto à internet",
-      "modelName": "Claude Haiku 5.5",
+      "modelName": "GPT-5.3-Codex",
       "filter": "Valida pedidos",
       "ubuntu": "Ubuntu",
       "docker": "Docker",
-      "api": "API da Anthropic",
+      "api": "API da OpenAI",
       "limits": "Limites do agente",
       "cpu": "{count} CPUs",
       "memory": "{count} GiB RAM"
@@ -518,7 +518,7 @@
       },
       "proxy": {
         "title": "Proxy",
-        "text": "O proxy do NAU guarda a chave da API da Anthropic. Valida cada pedido, contabiliza os tokens utilizados e aplica o limite de despesa independentemente do agente."
+        "text": "O proxy do NAU guarda a chave da API da OpenAI. Valida cada pedido, contabiliza os tokens utilizados e aplica o limite de despesa independentemente do agente."
       },
       "model": {
         "title": "Modelo",
@@ -549,7 +549,7 @@
         "text": "Reproduzir a falha num teste, validar a correção após publicação e registar a causa. Rever permissões, regras e tempos de resposta com regularidade."
       }
     ],
-    "teaser": "O Claude Code só comunica com a API da Anthropic através do proxy do NAU.",
+    "teaser": "O Codex só comunica com a API da OpenAI através do proxy do NAU.",
     "guardrails": {
       "title": "Proteções do agente de IA",
       "pause": "Pausar animação",
@@ -559,11 +559,11 @@
       "items": [
         {
           "title": "Execução isolada",
-          "text": "O Claude Code edita uma cópia em Docker, sem histórico Git nem acesso ao repositório original."
+          "text": "O Codex edita uma cópia em Docker, sem histórico Git nem acesso ao repositório original."
         },
         {
           "title": "Acesso à rede",
-          "text": "O agente não tem acesso direto à internet. Só o proxy do NAU pode enviar pedidos à API da Anthropic."
+          "text": "O agente não tem acesso direto à internet. Só o proxy do NAU pode enviar pedidos à API da OpenAI."
         },
         {
           "title": "Credenciais",
@@ -641,7 +641,7 @@
       },
       {
         "title": "Stack atual",
-        "text": "Jira Cloud, GitHub Actions, GitHub App, Docker e Claude Code com o modelo Haiku através de um proxy. A automação usa Node.js, TypeScript e pnpm. O site usa Vue."
+        "text": "Jira Cloud, GitHub Actions, GitHub App, Docker e, por predefinição, Codex com a API da OpenAI. O Claude Code é opcional. A automação usa Node.js, TypeScript e pnpm. O site usa Vue."
       },
       {
         "title": "Outra tecnologia",

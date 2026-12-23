@@ -103,20 +103,20 @@ it('explains the three network roles and the boundaries of isolation', async () 
       key === 'agent' ? en.pipeline.isolation.blocked : en.pipeline.isolation[key],
     )
   }
-  expect(flow.get('.source small').text()).toBe('Claude Code')
-  expect(flow.get('.result small').text()).toBe('Claude Haiku 5.5')
+  expect(flow.get('.source small').text()).toBe('Codex')
+  expect(flow.get('.result small').text()).toBe('GPT-5.3-Codex')
   expect(flow.get('.barrier').text()).not.toContain('Git history')
   expect(flow.text()).not.toContain(en.pipeline.isolation.title)
   expect(flow.get('[role="group"]').attributes('aria-label')).toBe(en.pipeline.isolation.title)
   expect(flow.findAll('.environment').map((item) => item.text())).toEqual([
     'Docker',
     'Docker',
-    'Anthropic API',
+    'OpenAI API',
   ])
   expect(flow.findAll('.environment [data-icon="docker"]')).toHaveLength(2)
   expect(flow.findAll('.circuit')).toHaveLength(1)
-  expect(flow.get('.source [data-icon]').attributes('data-icon')).toBe('claude-code')
-  expect(flow.get('.result [data-icon]').attributes('data-icon')).toBe('claude')
+  expect(flow.get('.source [data-icon]').attributes('data-icon')).toBe('codex')
+  expect(flow.get('.result [data-icon]').attributes('data-icon')).toBe('model')
   expect(flow.get('.core [data-icon]').attributes('data-icon')).toBe('sealed')
   const diagram = flow.get('.diagram.playing').element
   await flow.get('.replay').trigger('click')

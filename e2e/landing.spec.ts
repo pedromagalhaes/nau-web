@@ -380,7 +380,7 @@ test('opens directly on the Jira board and resets on reopening', async ({ page }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await stages.nth(1).click()
   const flow = page.getByTestId('isolation-flow')
-  await flow.getByRole('button', { name: 'Model Claude Haiku 5.5', exact: true }).press('Enter')
+  await flow.getByRole('button', { name: 'Model GPT-5.3-Codex', exact: true }).press('Enter')
   await expect(flow.locator('#isolation-info')).toContainText('code excerpts')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
@@ -554,7 +554,7 @@ test('explores safeguards and project milestones without nested topics', async (
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/#s-security')
   const security = page.locator('#s-security')
-  await expect(security.locator('summary')).toContainText('Anthropic API through the NAU proxy')
+  await expect(security.locator('summary')).toContainText('OpenAI API through the NAU proxy')
   await expect(security.getByText('Execution isolation', { exact: true })).toBeVisible()
   await expect(security.locator('.play')).toHaveCount(0)
   await security.locator('.control').nth(1).press('Enter')
@@ -562,9 +562,7 @@ test('explores safeguards and project milestones without nested topics', async (
   await expect(security.locator('#response, #response-info, .timeline')).toHaveCount(0)
   await expect(security).not.toContainText('The pilot does not yet guarantee')
   await page.getByTestId('lang-pt').click()
-  await expect(security.locator('summary')).toContainText(
-    'API da Anthropic através do proxy do NAU',
-  )
+  await expect(security.locator('summary')).toContainText('API da OpenAI através do proxy do NAU')
   await expect(security).not.toContainText('O piloto ainda não garante')
   const roadmap = page.locator('#s-roadmap')
   await expect(roadmap.locator('#roadmap-info')).toBeHidden()
