@@ -86,6 +86,7 @@ describe('RunsPage', () => {
 
       await wrapper.find('[data-testid="filter-outcome"]').setValue('needs_info')
       await wrapper.find('[data-testid="filter-model"]').setValue('claude-haiku-5-5')
+      await wrapper.find('[data-testid="filter-target-repo"]').setValue('nau-lib-ui')
       expect(rowCount(wrapper)).toBe(0)
       expect(wrapper.get('.runs__empty').text()).toBe(empty)
 
@@ -104,6 +105,15 @@ describe('RunsPage', () => {
     const cost = wrapper.find('tbody tr [data-testid="cost"]').text()
     expect(cost).toBe(formatUsd(0.00963026, 'pt'))
     expect(cost).toMatch(/^0,\d+/)
+  })
+
+  it('lists unique repositories alphabetically in the target filter', async () => {
+    const wrapper = await mountRuns()
+    const options = wrapper
+      .find('[data-testid="filter-target-repo"]')
+      .findAll('option')
+      .map((option) => option.text())
+    expect(options).toEqual(['All', ...[...new Set(data.runs.map((run) => run.targetRepo))].sort()])
   })
 })
 

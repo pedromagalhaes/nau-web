@@ -16,8 +16,20 @@ const filters = useTemplateRef<{ focusSearch: () => void }>('filters')
 const hasExamples = computed(() => data.runs.some((run) => run.demo))
 const hasRealRuns = computed(() => data.runs.some((run) => !run.demo))
 
-const { outcome, risk, model, sort, direction, visible, scope, search, models, reset } =
-  useRunFilters(toRef(data, 'runs'))
+const {
+  outcome,
+  risk,
+  model,
+  targetRepo,
+  sort,
+  direction,
+  visible,
+  scope,
+  search,
+  models,
+  targetRepos,
+  reset,
+} = useRunFilters(toRef(data, 'runs'))
 
 const options = computed(() =>
   scopes.map((value) => ({
@@ -36,7 +48,8 @@ const active = computed(
     scope.value !== 'all' ||
     outcome.value !== 'all' ||
     risk.value !== 'all' ||
-    model.value !== 'all',
+    model.value !== 'all' ||
+    targetRepo.value !== 'all',
 )
 
 function onSort(key: RunSortKey) {
@@ -93,7 +106,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       v-model:outcome="outcome"
       v-model:risk="risk"
       v-model:model="model"
+      v-model:target-repo="targetRepo"
       :models="models"
+      :target-repos="targetRepos"
       :active="active"
       @reset="reset"
     />

@@ -18,15 +18,18 @@ describe('RunFilters', () => {
       attachTo: document.body,
       props: {
         models: ['gpt-5'],
+        targetRepos: ['nau-web'],
         active: true,
         search: 'ticket',
         outcome: 'pr',
         risk: 'R1',
         model: 'gpt-5',
+        'target-repo': 'nau-web',
         'onUpdate:search': () => {},
         'onUpdate:outcome': () => {},
         'onUpdate:risk': () => {},
         'onUpdate:model': () => {},
+        'onUpdate:target-repo': () => {},
       },
     })
 

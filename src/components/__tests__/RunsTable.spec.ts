@@ -103,6 +103,15 @@ describe('RunsTable', () => {
       .findAll('tbody tr')[0]
       ?.findAll('td')
       .map((td) => td.attributes('data-label'))
-    expect(labels).toEqual(Object.values(en.runs.columns))
+    expect(labels).toEqual([
+      en.runs.columns.date,
+      en.runs.columns.issue,
+      en.run.target,
+      en.runs.columns.outcome,
+      en.runs.columns.risk,
+      en.runs.columns.model,
+      en.runs.columns.cost,
+      en.runs.columns.duration,
+    ])
   })
 })
