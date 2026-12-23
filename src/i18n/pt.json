@@ -5,6 +5,7 @@
   "nav": {
     "label": "Principal",
     "home": "Início",
+    "roadmap": "Roadmap",
     "pipeline": "Como funciona",
     "runs": "Execuções",
     "security": "Segurança",
@@ -34,6 +35,134 @@
     "notRecorded": "-",
     "example": "exemplo",
     "capturedAt": "Dados recolhidos a {date}"
+  },
+  "roadmap": {
+    "intro": "Explora os quatro pilares do NAU. Abre cada um para distinguir as funcionalidades disponíveis dos próximos passos e das propostas em estudo.",
+    "phases": [
+      {
+        "label": "Autonomia",
+        "title": "Do ticket à revisão humana",
+        "text": "Propor alterações, esclarecer dúvidas e acompanhar a entrega.",
+        "items": [
+          {
+            "status": "Disponível",
+            "title": "Do Jira ao pull request",
+            "detail": "O piloto já entregou uma alteração ao site. Uma pessoa decide se a integra."
+          },
+          {
+            "status": "Disponível",
+            "title": "Pedidos de esclarecimento",
+            "detail": "O agente pode parar e indicar o motivo sem publicar a conversa."
+          },
+          {
+            "status": "A seguir",
+            "title": "Escolha do repositório",
+            "detail": "Quando o destino não for indicado, propor um repositório ou pedir esclarecimentos se houver várias opções."
+          },
+          {
+            "status": "Planeado",
+            "title": "Progresso no Jira",
+            "detail": "Distinguir o início do trabalho, a abertura do PR e a integração da alteração."
+          },
+          {
+            "status": "Em estudo",
+            "title": "Revisão visual",
+            "detail": "Dar a cada PR uma pré-visualização e imagens do antes e depois."
+          }
+        ]
+      },
+      {
+        "label": "Segurança",
+        "title": "Proteção do código e dos dados",
+        "text": "Limitar o acesso do agente e preparar entregas privadas.",
+        "items": [
+          {
+            "status": "Disponível",
+            "title": "Execução isolada",
+            "detail": "O agente trabalha numa cópia do código sem credenciais nem acesso direto à Internet."
+          },
+          {
+            "status": "Disponível",
+            "title": "Risco e testes",
+            "detail": "Uma verificação independente classifica as alterações e bloqueia propostas de risco elevado."
+          },
+          {
+            "status": "Planeado",
+            "title": "Cifragem entre etapas",
+            "detail": "Cifrar os patches e manter as chaves fora do alcance do agente."
+          },
+          {
+            "status": "Planeado",
+            "title": "Entregas privadas",
+            "detail": "Proteger o processamento, os registos e os ficheiros intermédios antes de aceitar pedidos confidenciais."
+          },
+          {
+            "status": "Em estudo",
+            "title": "Monitorização contínua",
+            "detail": "Avaliar alertas periódicos, prazos por gravidade e correções automáticas sujeitas a revisão."
+          }
+        ]
+      },
+      {
+        "label": "Custo",
+        "title": "Custo por entrega",
+        "text": "Medir o esforço total, incluindo revisão e retrabalho.",
+        "items": [
+          {
+            "status": "Disponível",
+            "title": "Orçamento por execução",
+            "detail": "Cada tentativa paga requer autorização e tem um limite de consumo do modelo."
+          },
+          {
+            "status": "A seguir",
+            "title": "Custo da seleção automática",
+            "detail": "Limitar o custo de identificar o repositório antes de propor código."
+          },
+          {
+            "status": "Em estudo",
+            "title": "Comparação entre agentes",
+            "detail": "Comparar Codex e Claude Code em pedidos equivalentes, incluindo tentativas sem PR."
+          },
+          {
+            "status": "Em estudo",
+            "title": "Comparação com trabalho manual",
+            "detail": "Medir tempo, custo e retrabalho em tarefas semelhantes, desde o pedido até à integração."
+          }
+        ]
+      },
+      {
+        "label": "Versatilidade",
+        "title": "Diferentes ferramentas e projetos",
+        "text": "Adaptar o processo à equipa e validar entregas entre projetos.",
+        "items": [
+          {
+            "status": "Disponível",
+            "title": "Configuração por projeto",
+            "detail": "Cada projeto define os repositórios e perfis permitidos. O mesmo motor suporta Codex e Claude Code."
+          },
+          {
+            "status": "Disponível",
+            "title": "Origem do pedido",
+            "detail": "Com uma integração externa do Jira, um pedido pode começar no Teams, ChatGPT ou VS Code. O NAU valida o ticket no Jira."
+          },
+          {
+            "status": "Em estudo",
+            "title": "Vue e React",
+            "detail": "O piloto usa Vue. O perfil React tem testes locais e falta validá-lo numa entrega real."
+          },
+          {
+            "status": "Planeado",
+            "title": "Bibliotecas partilhadas",
+            "detail": "Validar alterações nas bibliotecas de interface e de lógica, incluindo os pacotes gerados."
+          },
+          {
+            "status": "Em estudo",
+            "title": "Um pedido, vários repositórios",
+            "detail": "Testar tarefas ligadas desde a biblioteca até à aplicação, com aprovação e PR separados para cada repositório."
+          }
+        ]
+      }
+    ]
   },
   "home": {
     "title": "AI Delivery Sandbox",

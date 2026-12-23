@@ -290,6 +290,7 @@ export interface SiteCopy {
     github: string
     home: string
     pipeline: string
+    roadmap: string
     runs: string
     security: string
   }
@@ -305,6 +306,15 @@ export interface SiteCopy {
     top: string
   }
   common: { notRecorded: string; example: string; capturedAt: string }
+  roadmap: {
+    intro: string
+    phases: {
+      label: string
+      title: string
+      text: string
+      items: { status: string; title: string; detail: string }[]
+    }[]
+  }
   home: HomeCopy
   pipeline: PipelineCopy
   runs: RunsCopy

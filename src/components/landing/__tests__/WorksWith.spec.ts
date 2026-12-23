@@ -24,15 +24,13 @@ describe('WorksWith', () => {
     expect(links.map((link) => link.attributes('aria-label'))).toEqual([
       'Jira',
       'GitHub',
-      'npm',
-      'Docker',
-      'Ubuntu',
+      'Codex',
       'Claude',
+      'Docker',
     ])
     expect(links.map((link) => link.attributes('href'))).toEqual([
       'https://www.atlassian.com/software/jira',
       SANDBOX_REPO_URL,
-      'https://www.npmjs.com/',
       '/#isolation',
       '/#isolation',
       '/#isolation',
@@ -42,14 +40,14 @@ describe('WorksWith', () => {
   it('uses themed images and inline tool icons', async () => {
     const wrapper = await mountStrip()
     expect(wrapper.findAll('svg').map((icon) => icon.attributes('data-icon'))).toEqual([
-      'docker',
-      'ubuntu',
+      'codex',
       'claude',
+      'docker',
     ])
     const imageLinks = wrapper
       .findAll('[data-testid="tool"]')
       .filter((link) => link.find('img').exists())
-    expect(imageLinks).toHaveLength(3)
+    expect(imageLinks).toHaveLength(2)
     for (const link of imageLinks) {
       expect(link.findAll('img').map((img) => img.classes())).toEqual([
         expect.arrayContaining(['works-with__logo--light']),

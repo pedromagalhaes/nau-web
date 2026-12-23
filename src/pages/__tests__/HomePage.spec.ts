@@ -20,9 +20,9 @@ async function mountHome(siteData: SiteData = data, attachTo?: HTMLElement) {
 }
 
 describe('HomePage', () => {
-  it('places the six tools between the hero and the process', async () => {
+  it('places the five tools between the hero and the process', async () => {
     const home = await mountHome()
-    expect(home.findAll('#s-hero + .works-with [data-testid="tool"]')).toHaveLength(6)
+    expect(home.findAll('#s-hero + .works-with [data-testid="tool"]')).toHaveLength(5)
     expect(home.find('.works-with + #s-pipeline').exists()).toBe(true)
   })
 

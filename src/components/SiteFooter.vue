@@ -8,7 +8,7 @@ import { LINKEDIN } from '@/data/types'
 import BrandSymbol from './icons/BrandSymbol.vue'
 
 const { t } = useLocale()
-const pages = ['pipeline', 'runs', 'security'] as const
+const pages = ['roadmap', 'runs', 'security'] as const
 const resources = { repo: SANDBOX_REPO_URL, site: SITE_REPO_URL, linkedin: LINKEDIN }
 
 function backToTop() {
@@ -61,7 +61,7 @@ function backToTop() {
         <h2>{{ t.footer.explore }}</h2>
         <ul>
           <li v-for="name in pages" :key="name">
-            <RouterLink v-if="name === 'runs'" to="/runs">{{ t.nav.runs }}</RouterLink>
+            <RouterLink v-if="name !== 'security'" :to="{ name }">{{ t.nav[name] }}</RouterLink>
             <RouterLink v-else v-slot="{ href, navigate }" custom :to="'/#s-' + name"
               ><a :href="href" @click="navigate">{{ t.nav[name] }}</a></RouterLink
             >
