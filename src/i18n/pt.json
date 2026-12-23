@@ -295,10 +295,10 @@
     "isolation": {
       "title": "O agente só comunica com o modelo através do proxy.",
       "proxy": "O proxy guarda a chave e valida o pedido antes de o enviar à API da OpenAI.",
-      "model": "O GPT-5.3-Codex recebe instruções e excertos de código e envia a resposta ao proxy.",
+      "model": "O GPT-5.4 mini recebe instruções e excertos de código e envia a resposta ao proxy.",
       "reply": "O proxy regista o consumo de tokens e devolve a resposta ao agente.",
       "blocked": "Sem acesso direto à internet",
-      "modelName": "GPT-5.3-Codex",
+      "modelName": "GPT-5.4 mini",
       "filter": "Valida pedidos",
       "ubuntu": "Ubuntu",
       "docker": "Docker",
