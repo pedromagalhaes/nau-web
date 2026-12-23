@@ -30,7 +30,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
     test('the isolation diagram shows agent, proxy and model icons', async ({ page }) => {
       await page.goto('/#/#isolation')
-      for (const name of ['claude-code', 'sealed', 'claude']) {
+      for (const name of ['codex', 'sealed', 'model']) {
         await expect(page.locator(`.exchange button svg[data-icon="${name}"]`)).toBeVisible()
       }
     })
