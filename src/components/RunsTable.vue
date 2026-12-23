@@ -16,16 +16,32 @@ const props = defineProps<{
 const emit = defineEmits<{ sort: [key: RunSortKey] }>()
 const { locale, t } = useLocale()
 
-const columns = ['date', 'issue', 'outcome', 'risk', 'model', 'cost', 'duration'] as const
+const columns = [
+  'date',
+  'issue',
+  'targetRepo',
+  'outcome',
+  'risk',
+  'model',
+  'cost',
+  'duration',
+] as const
 type Column = (typeof columns)[number]
 
 const sortable = ['date', 'cost', 'duration'] as const satisfies readonly RunSortKey[]
+const labels = computed(() => ({
+  ...t.value.runs.columns,
+  targetRepo: t.value.run.target,
+}))
 function onSort(key: Column) {
   if (key === 'date' || key === 'cost' || key === 'duration') emit('sort', key)
 }
 const rows = computed(() =>
   props.runs.map((run) => ({
     run,
+    source:
+      t.value.run.sources[run.issue.source] +
+      (run.issue.source === 'github-issue' ? ' #' + run.issue.number : ''),
     date: formatDate(run.createdAt, locale.value),
     outcome: t.value.runs.outcomes[run.outcome],
     cost: formatUsd(run.costUsd, locale.value),
@@ -37,7 +53,7 @@ const rows = computed(() =>
 <template>
   <DataTable
     :caption="t.runs.caption"
-    :labels="t.runs.columns"
+    :labels="labels"
     :columns="columns"
     :sortable="sortable"
     :sort="sort"
@@ -61,15 +77,10 @@ const rows = computed(() =>
           </a>
           <span v-else>{{ row.run.issue.title }}</span>
           <ExampleTag v-if="row.run.demo" class="runs-table__tag" />
-          <span class="runs-table__source"
-            >{{ t.run.sources[row.run.issue.source]
-            }}<template v-if="row.run.issue.source === 'github-issue'">
-              #{{ row.run.issue.number }}</template
-            >
-            · {{ row.run.targetRepo }}</span
-          >
+          <span class="runs-table__source">{{ row.source }}</span>
         </div>
       </td>
+      <td :data-label="t.run.target" class="runs-table__repo">{{ row.run.targetRepo }}</td>
       <td :data-label="t.runs.columns.outcome">
         <StatusLabel :tone="outcomeTone(row.run.outcome)" :text="row.outcome" />
       </td>
@@ -100,6 +111,10 @@ a:hover {
 }
 .runs-table__tag {
   margin-left: var(--space-2);
+}
+
+.runs-table__repo {
+  white-space: nowrap;
 }
 
 .runs-table__source {

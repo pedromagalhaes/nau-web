@@ -4,11 +4,12 @@ import { useTemplateRef } from 'vue'
 import { useLocale } from '@/composables/useLocale'
 import { RUN_OUTCOMES, RISK_LEVELS, type RiskLevel, type RunOutcome } from '@/data/types'
 
-defineProps<{ models: string[]; active: boolean }>()
+defineProps<{ models: string[]; targetRepos: string[]; active: boolean }>()
 const search = defineModel<string>('search', { required: true })
 const outcome = defineModel<RunOutcome | 'all'>('outcome', { required: true })
 const risk = defineModel<RiskLevel | 'none' | 'all'>('risk', { required: true })
 const model = defineModel<string>('model', { required: true })
+const targetRepo = defineModel<string>('target-repo', { default: 'all' })
 const emit = defineEmits<{ reset: [] }>()
 const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 const { t } = useLocale()
@@ -51,6 +52,12 @@ function onReset() {
         <option v-for="value in models" :key="value" :value="value">{{ value }}</option>
       </select>
     </FilterField>
+    <FilterField class="run-filters__field" :label="t.run.target">
+      <select v-model="targetRepo" data-testid="filter-target-repo">
+        <option value="all">{{ t.runs.filters.all }}</option>
+        <option v-for="value in targetRepos" :key="value" :value="value">{{ value }}</option>
+      </select>
+    </FilterField>
     <button type="button" class="run-filters__clear" :disabled="!active" @click="onReset">
       {{ t.runs.clearFilters }}
     </button>
@@ -60,7 +67,7 @@ function onReset() {
 <style scoped>
 .run-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)) auto;
   margin-top: var(--space-4);
   align-items: flex-end;
   gap: var(--space-4);
@@ -98,6 +105,7 @@ function onReset() {
     gap: var(--space-3);
   }
   .run-filters__field:first-child,
+  .run-filters__field:nth-child(4),
   .run-filters__field:last-of-type {
     grid-column: 1/-1;
   }

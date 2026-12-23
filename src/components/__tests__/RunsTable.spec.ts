@@ -41,6 +41,19 @@ describe('RunsTable', () => {
     expect(wrapper.findAll('tbody tr:has([data-testid="example-tag"]) a')).toHaveLength(0)
   })
 
+  it('keeps the issue source and GitHub number separate from the repository', async () => {
+    const wrapper = await mountTable()
+    const sources = wrapper.findAll('.runs-table__source').map((item) => item.text())
+    expect(sources).toContain('Jira')
+    expect(sources.some((source) => /^GitHub #\d+$/.test(source))).toBe(true)
+    expect(sources).toEqual(
+      data.runs.map(({ issue }) => (issue.source === 'jira' ? 'Jira' : 'GitHub #' + issue.number)),
+    )
+    expect(wrapper.findAll('.runs-table__repo').map((cell) => cell.text())).toEqual(
+      data.runs.map((run) => run.targetRepo),
+    )
+  })
+
   it('formats each row with its values', async () => {
     const wrapper = await mountTable()
     const first = wrapper.findAll('tbody tr')[0]
@@ -103,6 +116,15 @@ describe('RunsTable', () => {
       .findAll('tbody tr')[0]
       ?.findAll('td')
       .map((td) => td.attributes('data-label'))
-    expect(labels).toEqual(Object.values(en.runs.columns))
+    expect(labels).toEqual([
+      en.runs.columns.date,
+      en.runs.columns.issue,
+      en.run.target,
+      en.runs.columns.outcome,
+      en.runs.columns.risk,
+      en.runs.columns.model,
+      en.runs.columns.cost,
+      en.runs.columns.duration,
+    ])
   })
 })
