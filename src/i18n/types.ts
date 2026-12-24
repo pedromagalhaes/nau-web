@@ -309,11 +309,18 @@ export interface SiteCopy {
   common: { notRecorded: string; example: string; capturedAt: string }
   roadmap: {
     intro: string
+    statusLabel: string
+    priorityLabel: string
+    all: string
+    allPriorities: string
+    empty: string
+    states: Record<string, string>
+    priorities: Record<string, string>
     phases: {
       label: string
       title: string
       text: string
-      items: { status: string; title: string; detail: string }[]
+      items: { status: string; priority: string; title: string; detail: string }[]
     }[]
   }
   home: HomeCopy

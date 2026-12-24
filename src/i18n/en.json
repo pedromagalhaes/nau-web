@@ -37,7 +37,7 @@
     "capturedAt": "Data captured {date}"
   },
   "roadmap": {
-    "intro": "Explore the four pillars of NAU. Open each one to see what works today, what comes next and which ideas are still being explored.",
+    "intro": "The pilot delivers changes for human review. We are connecting delivery events to each team’s workflow. Priorities are provisional.",
     "phases": [
       {
         "label": "Autonomy",
@@ -45,29 +45,52 @@
         "text": "Propose changes, resolve ambiguity and track delivery.",
         "items": [
           {
-            "status": "Available",
-            "title": "Jira to pull request",
-            "detail": "The pilot delivered a website change. A person decides whether to merge it."
+            "status": "active",
+            "priority": "high",
+            "title": "Delivery Events",
+            "detail": "The pilot checks when work starts, a PR opens or delivery stops. A local command verifies merge and deployment against GitHub."
           },
           {
-            "status": "Available",
-            "title": "Clarification requests",
-            "detail": "The agent can stop and report why without publishing the conversation."
-          },
-          {
-            "status": "Next",
-            "title": "Repository selection",
-            "detail": "When the target is unknown, suggest one repository or ask for clarification if several match."
-          },
-          {
-            "status": "Planned",
+            "status": "active",
             "title": "Jira updates",
-            "detail": "Show when work starts, when a PR opens and when the change is merged."
+            "detail": "Post a summary on the ticket and update its status only when the team allows it.",
+            "priority": "high"
           },
           {
-            "status": "Exploring",
+            "status": "active",
+            "priority": "high",
+            "title": "QA handoff",
+            "detail": "Prepare a checklist from the ticket after verifying the deployment. QA records the actual results."
+          },
+          {
+            "status": "planned",
+            "title": "Repository selection",
+            "detail": "When the target is unknown, suggest one repository or ask for clarification if several match.",
+            "priority": "medium"
+          },
+          {
+            "status": "exploring",
             "title": "Visual review",
-            "detail": "Give reviewers a preview link and before-and-after screenshots for each PR."
+            "detail": "Give reviewers a preview link and before-and-after screenshots for each PR.",
+            "priority": "low"
+          },
+          {
+            "status": "available",
+            "title": "Jira to pull request",
+            "detail": "The pilot delivered a website change. A person decides whether to merge it.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "title": "Clarification requests",
+            "detail": "The agent can stop and report why without publishing the conversation.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Automatic start after validation",
+            "detail": "Once authorised, the agent waits for the checks on the exact starting revision to pass."
           }
         ]
       },
@@ -77,29 +100,46 @@
         "text": "Limit agent access and prepare for private delivery.",
         "items": [
           {
-            "status": "Available",
-            "title": "Isolated execution",
-            "detail": "The agent works on a copy of the code without credentials or direct internet access."
-          },
-          {
-            "status": "Available",
-            "title": "Risk and tests",
-            "detail": "An independent check classifies changes and blocks high-risk proposals."
-          },
-          {
-            "status": "Planned",
+            "status": "planned",
             "title": "Encryption between steps",
-            "detail": "Encrypt patches and keep keys beyond the agent’s reach."
+            "detail": "Encrypt patches and keep keys beyond the agent’s reach.",
+            "priority": "high"
           },
           {
-            "status": "Planned",
+            "status": "active",
+            "priority": "high",
+            "title": "Protect approved requests",
+            "detail": "Distinguish authorised status updates from changes to the agreed scope before enabling Jira writes."
+          },
+          {
+            "status": "planned",
             "title": "Private delivery",
-            "detail": "Secure processing, logs and intermediate files before accepting confidential requests."
+            "detail": "Secure processing, logs and intermediate files before accepting confidential requests.",
+            "priority": "medium"
           },
           {
-            "status": "Exploring",
+            "status": "exploring",
             "title": "Continuous monitoring",
-            "detail": "Evaluate scheduled alerts, response times by severity and automated fixes subject to review."
+            "detail": "Evaluate scheduled alerts, response times by severity and automated fixes subject to review.",
+            "priority": "low"
+          },
+          {
+            "status": "available",
+            "title": "Isolated execution",
+            "detail": "The agent works on a copy of the code without credentials or direct internet access.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "title": "Risk and tests",
+            "detail": "An independent check classifies changes and blocks high-risk proposals.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "R3 diagnostics",
+            "detail": "Report which rules blocked a change without publishing the patch or file names."
           }
         ]
       },
@@ -109,24 +149,40 @@
         "text": "Measure total effort, including review and rework.",
         "items": [
           {
-            "status": "Available",
-            "title": "Per-run budget",
-            "detail": "Each paid attempt needs approval and has a model spending limit."
+            "status": "planned",
+            "priority": "high",
+            "title": "Budget per ticket",
+            "detail": "Track cumulative spend across attempts and stop before authorising another run beyond the ticket limit."
           },
           {
-            "status": "Next",
+            "status": "planned",
             "title": "Cost of automatic selection",
-            "detail": "Cap the cost of identifying the target repository before proposing code."
+            "detail": "Cap the cost of identifying the target repository before proposing code.",
+            "priority": "medium"
           },
           {
-            "status": "Exploring",
+            "status": "exploring",
             "title": "Agent comparison",
-            "detail": "Compare Codex and Claude Code on equivalent requests, including attempts without a PR."
+            "detail": "Compare Codex and Claude Code on equivalent requests, including attempts without a PR.",
+            "priority": "low"
           },
           {
-            "status": "Exploring",
+            "status": "exploring",
             "title": "Manual delivery comparison",
-            "detail": "Compare time, cost and rework on similar tasks from request to merge."
+            "detail": "Compare time, cost and rework on similar tasks from request to merge.",
+            "priority": "low"
+          },
+          {
+            "status": "available",
+            "title": "Per-run budget",
+            "detail": "Each paid attempt needs approval and has a model spending limit.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Filtered run costs",
+            "detail": "Run history shows totals, averages and how many visible runs have a known cost."
           }
         ]
       },
@@ -136,33 +192,66 @@
         "text": "Adapt delivery to each team and validate changes across projects.",
         "items": [
           {
-            "status": "Available",
-            "title": "Project configuration",
-            "detail": "Each project defines its permitted repositories and profiles. The same engine supports Codex and Claude Code."
+            "status": "active",
+            "priority": "high",
+            "title": "Workflow Profiles",
+            "detail": "Map each team’s Jira states and QA preferences. The current integration only reads Jira."
           },
           {
-            "status": "Available",
-            "title": "Request origin",
-            "detail": "With an external Jira integration, a request can start in Teams, ChatGPT or VS Code. NAU validates the Jira ticket."
-          },
-          {
-            "status": "Exploring",
-            "title": "Vue and React",
-            "detail": "The pilot uses Vue. The React profile has local tests and still needs a live delivery."
-          },
-          {
-            "status": "Planned",
+            "status": "planned",
             "title": "Shared libraries",
-            "detail": "Validate changes to the UI and core libraries, including the built packages."
+            "detail": "Validate changes to the UI and core libraries, including the built packages.",
+            "priority": "medium"
           },
           {
-            "status": "Exploring",
+            "status": "exploring",
+            "title": "Vue and React",
+            "detail": "The pilot uses Vue. The React profile has local tests and still needs a live delivery.",
+            "priority": "medium"
+          },
+          {
+            "status": "exploring",
             "title": "One request, multiple repositories",
-            "detail": "Test linked tasks from library to application, with a separate approval and PR for each repository."
+            "detail": "Test linked tasks from library to application, with a separate approval and PR for each repository.",
+            "priority": "medium"
+          },
+          {
+            "status": "available",
+            "title": "Project configuration",
+            "detail": "Each project defines its permitted repositories and profiles. The same engine supports Codex and Claude Code.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "title": "Request origin",
+            "detail": "With an external Jira integration, a request can start in Teams, ChatGPT or VS Code. NAU validates the Jira ticket.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Natural language requirements",
+            "detail": "Read acceptance criteria from the description or a dedicated Jira field."
           }
         ]
       }
-    ]
+    ],
+    "statusLabel": "Status",
+    "priorityLabel": "Priority",
+    "all": "All",
+    "allPriorities": "All priorities",
+    "empty": "No items match these filters.",
+    "states": {
+      "active": "In development",
+      "planned": "Planned",
+      "exploring": "Exploring",
+      "available": "Available"
+    },
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    }
   },
   "home": {
     "title": "AI Delivery Sandbox",
