@@ -37,7 +37,7 @@
     "capturedAt": "Dados recolhidos a {date}"
   },
   "roadmap": {
-    "intro": "Explora os quatro pilares do NAU. Abre cada um para distinguir as funcionalidades disponíveis dos próximos passos e das propostas em estudo.",
+    "intro": "O piloto já entrega alterações para revisão humana. Estamos a ligar os eventos de entrega aos fluxos de trabalho de cada equipa. As prioridades são indicativas.",
     "phases": [
       {
         "label": "Autonomia",
@@ -45,29 +45,52 @@
         "text": "Propor alterações, esclarecer dúvidas e acompanhar a entrega.",
         "items": [
           {
-            "status": "Disponível",
-            "title": "Do Jira ao pull request",
-            "detail": "O piloto já entregou uma alteração ao site. Uma pessoa decide se a integra."
+            "status": "active",
+            "priority": "high",
+            "title": "Eventos de entrega",
+            "detail": "O piloto identifica o início do trabalho, a abertura do PR e os bloqueios. Um comando local confirma o merge e a publicação no GitHub."
           },
           {
-            "status": "Disponível",
-            "title": "Pedidos de esclarecimento",
-            "detail": "O agente pode parar e indicar o motivo sem publicar a conversa."
-          },
-          {
-            "status": "A seguir",
-            "title": "Escolha do repositório",
-            "detail": "Quando o destino não for indicado, propor um repositório ou pedir esclarecimentos se houver várias opções."
-          },
-          {
-            "status": "Planeado",
+            "status": "active",
             "title": "Progresso no Jira",
-            "detail": "Distinguir o início do trabalho, a abertura do PR e a integração da alteração."
+            "detail": "Comentar o resultado no ticket e atualizar o estado apenas quando a equipa o permitir.",
+            "priority": "high"
           },
           {
-            "status": "Em estudo",
+            "status": "active",
+            "priority": "high",
+            "title": "Entrega à equipa de QA",
+            "detail": "Preparar uma lista de testes a partir do ticket após confirmar a publicação. A equipa de QA regista os resultados."
+          },
+          {
+            "status": "planned",
+            "title": "Escolha do repositório",
+            "detail": "Quando o destino não for indicado, propor um repositório ou pedir esclarecimentos se houver várias opções.",
+            "priority": "medium"
+          },
+          {
+            "status": "exploring",
             "title": "Revisão visual",
-            "detail": "Dar a cada PR uma pré-visualização e imagens do antes e depois."
+            "detail": "Dar a cada PR uma pré-visualização e imagens do antes e depois.",
+            "priority": "low"
+          },
+          {
+            "status": "available",
+            "title": "Do Jira ao pull request",
+            "detail": "O piloto já entregou uma alteração ao site. Uma pessoa decide se a integra.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "title": "Pedidos de esclarecimento",
+            "detail": "O agente pode parar e indicar o motivo sem publicar a conversa.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Arranque automático após validação",
+            "detail": "Após a autorização, o agente aguarda que os testes da versão de partida passem."
           }
         ]
       },
@@ -77,29 +100,46 @@
         "text": "Limitar o acesso do agente e preparar entregas privadas.",
         "items": [
           {
-            "status": "Disponível",
-            "title": "Execução isolada",
-            "detail": "O agente trabalha numa cópia do código sem credenciais nem acesso direto à Internet."
-          },
-          {
-            "status": "Disponível",
-            "title": "Risco e testes",
-            "detail": "Uma verificação independente classifica as alterações e bloqueia propostas de risco elevado."
-          },
-          {
-            "status": "Planeado",
+            "status": "planned",
             "title": "Cifragem entre etapas",
-            "detail": "Cifrar os patches e manter as chaves fora do alcance do agente."
+            "detail": "Cifrar os patches e manter as chaves fora do alcance do agente.",
+            "priority": "high"
           },
           {
-            "status": "Planeado",
+            "status": "active",
+            "priority": "high",
+            "title": "Proteger o pedido aprovado",
+            "detail": "Distinguir atualizações de estado autorizadas de mudanças de âmbito antes de permitir a escrita no Jira."
+          },
+          {
+            "status": "planned",
             "title": "Entregas privadas",
-            "detail": "Proteger o processamento, os registos e os ficheiros intermédios antes de aceitar pedidos confidenciais."
+            "detail": "Proteger o processamento, os registos e os ficheiros intermédios antes de aceitar pedidos confidenciais.",
+            "priority": "medium"
           },
           {
-            "status": "Em estudo",
+            "status": "exploring",
             "title": "Monitorização contínua",
-            "detail": "Avaliar alertas periódicos, prazos por gravidade e correções automáticas sujeitas a revisão."
+            "detail": "Avaliar alertas periódicos, prazos por gravidade e correções automáticas sujeitas a revisão.",
+            "priority": "low"
+          },
+          {
+            "status": "available",
+            "title": "Execução isolada",
+            "detail": "O agente trabalha numa cópia do código sem credenciais nem acesso direto à Internet.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "title": "Risco e testes",
+            "detail": "Uma verificação independente classifica as alterações e bloqueia propostas de risco elevado.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Diagnóstico de R3",
+            "detail": "Identificar as regras que bloquearam a alteração sem publicar o código ou os nomes dos ficheiros."
           }
         ]
       },
@@ -109,24 +149,40 @@
         "text": "Medir o esforço total, incluindo revisão e retrabalho.",
         "items": [
           {
-            "status": "Disponível",
-            "title": "Orçamento por execução",
-            "detail": "Cada tentativa paga requer autorização e tem um limite de consumo do modelo."
+            "status": "planned",
+            "priority": "high",
+            "title": "Orçamento por ticket",
+            "detail": "Somar os custos das tentativas e impedir uma nova autorização quando o limite do ticket for atingido."
           },
           {
-            "status": "A seguir",
+            "status": "planned",
             "title": "Custo da seleção automática",
-            "detail": "Limitar o custo de identificar o repositório antes de propor código."
+            "detail": "Limitar o custo de identificar o repositório antes de propor código.",
+            "priority": "medium"
           },
           {
-            "status": "Em estudo",
+            "status": "exploring",
             "title": "Comparação entre agentes",
-            "detail": "Comparar Codex e Claude Code em pedidos equivalentes, incluindo tentativas sem PR."
+            "detail": "Comparar Codex e Claude Code em pedidos equivalentes, incluindo tentativas sem PR.",
+            "priority": "low"
           },
           {
-            "status": "Em estudo",
+            "status": "exploring",
             "title": "Comparação com trabalho manual",
-            "detail": "Medir tempo, custo e retrabalho em tarefas semelhantes, desde o pedido até à integração."
+            "detail": "Medir tempo, custo e retrabalho em tarefas semelhantes, desde o pedido até à integração.",
+            "priority": "low"
+          },
+          {
+            "status": "available",
+            "title": "Orçamento por execução",
+            "detail": "Cada tentativa paga requer autorização e tem um limite de consumo do modelo.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Custos das execuções filtradas",
+            "detail": "O histórico mostra o total, a média e quantas execuções visíveis têm custo registado."
           }
         ]
       },
@@ -136,33 +192,66 @@
         "text": "Adaptar o processo à equipa e validar entregas entre projetos.",
         "items": [
           {
-            "status": "Disponível",
-            "title": "Configuração por projeto",
-            "detail": "Cada projeto define os repositórios e perfis permitidos. O mesmo motor suporta Codex e Claude Code."
+            "status": "active",
+            "priority": "high",
+            "title": "Perfis de fluxo de trabalho",
+            "detail": "Mapear os estados do Jira e as preferências de QA de cada equipa. O acesso ao Jira continua limitado à leitura."
           },
           {
-            "status": "Disponível",
-            "title": "Origem do pedido",
-            "detail": "Com uma integração externa do Jira, um pedido pode começar no Teams, ChatGPT ou VS Code. O NAU valida o ticket no Jira."
-          },
-          {
-            "status": "Em estudo",
-            "title": "Vue e React",
-            "detail": "O piloto usa Vue. O perfil React tem testes locais e falta validá-lo numa entrega real."
-          },
-          {
-            "status": "Planeado",
+            "status": "planned",
             "title": "Bibliotecas partilhadas",
-            "detail": "Validar alterações nas bibliotecas de interface e de lógica, incluindo os pacotes gerados."
+            "detail": "Validar alterações nas bibliotecas de interface e de lógica, incluindo os pacotes gerados.",
+            "priority": "medium"
           },
           {
-            "status": "Em estudo",
+            "status": "exploring",
+            "title": "Vue e React",
+            "detail": "O piloto usa Vue. O perfil React tem testes locais e falta validá-lo numa entrega real.",
+            "priority": "medium"
+          },
+          {
+            "status": "exploring",
             "title": "Um pedido, vários repositórios",
-            "detail": "Testar tarefas ligadas desde a biblioteca até à aplicação, com aprovação e PR separados para cada repositório."
+            "detail": "Testar tarefas ligadas desde a biblioteca até à aplicação, com aprovação e PR separados para cada repositório.",
+            "priority": "medium"
+          },
+          {
+            "status": "available",
+            "title": "Configuração por projeto",
+            "detail": "Cada projeto define os repositórios e perfis permitidos. O mesmo motor suporta Codex e Claude Code.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "title": "Origem do pedido",
+            "detail": "Com uma integração externa do Jira, um pedido pode começar no Teams, ChatGPT ou VS Code. O NAU valida o ticket no Jira.",
+            "priority": ""
+          },
+          {
+            "status": "available",
+            "priority": "",
+            "title": "Requisitos em linguagem natural",
+            "detail": "Ler os critérios de aceitação na descrição ou num campo próprio do Jira."
           }
         ]
       }
-    ]
+    ],
+    "statusLabel": "Estado",
+    "priorityLabel": "Prioridade",
+    "all": "Tudo",
+    "allPriorities": "Todas as prioridades",
+    "empty": "Não há itens com estes filtros.",
+    "states": {
+      "active": "Em desenvolvimento",
+      "planned": "Planeado",
+      "exploring": "Em estudo",
+      "available": "Disponível"
+    },
+    "priorities": {
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa"
+    }
   },
   "home": {
     "title": "AI Delivery Sandbox",

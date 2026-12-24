@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import en from '@/i18n/en.json'
+import pt from '@/i18n/pt.json'
 import App from '../App.vue'
 import { routes } from '@/router'
 import { stubIntersectionObserver, stubMatchMedia } from '@/composables/__tests__/browserStubs'
@@ -38,9 +40,45 @@ describe('App', () => {
     const main = (await mountAt('/roadmap')).get('main')
     expect(main.get('h1').text()).toBe('Roadmap')
     expect(main.findAll('details')).toHaveLength(4)
-    expect(main.findAll('dt')).toHaveLength(19)
+    const items = en.roadmap.phases.flatMap((phase) => phase.items)
+    expect(main.findAll('dt')).toHaveLength(items.length)
+    for (const item of items) expect(main.text()).toContain(item.title)
     expect(main.text()).not.toMatch(/NAU-\d+|https?:\/\/|@|\$\d/i)
     expect(main.find('a').exists()).toBe(false)
+  })
+
+  it('keeps roadmap priorities and states consistent across locales', () => {
+    for (const [index, phase] of en.roadmap.phases.entries()) {
+      const labels = phase.items.map(({ status, priority }) => [status, priority])
+      expect(
+        pt.roadmap.phases[index]?.items.map(({ status, priority }) => [status, priority]),
+      ).toEqual(labels)
+      for (const item of phase.items) {
+        expect(Object.keys(en.roadmap.states)).toContain(item.status)
+        const priorities = item.status === 'available' ? [''] : Object.keys(en.roadmap.priorities)
+        expect(priorities).toContain(item.priority)
+      }
+    }
+  })
+
+  it('filters roadmap categories by priority and state and restores all milestones', async () => {
+    const main = (await mountAt('/roadmap')).get('main')
+    const buttons = main.findAll('.toolbar button')
+    await buttons[1]!.trigger('click')
+    expect(main.findAll('details[open]')).toHaveLength(3)
+    expect(main.text()).toContain('Delivery Events')
+    expect(main.text()).toContain('Workflow Profiles')
+    expect(main.text()).toContain('QA handoff')
+    expect(main.text()).toContain('Jira updates')
+    expect(main.text()).toContain('Protect approved requests')
+    expect(main.text()).not.toContain('Repository selection')
+    await main.get('select').setValue('low')
+    expect(main.get('[role="status"]').text()).toBe(en.roadmap.empty)
+    await buttons[0]!.trigger('click')
+    expect(main.findAll('dt').length).toBeGreaterThan(0)
+    for (const tag of main.findAll('dt .priority')) expect(tag.text()).toContain('Low')
+    await main.get('select').setValue('')
+    expect(main.findAll('details')).toHaveLength(4)
   })
 
   it('shares one container across the header, page content and footer', async () => {
