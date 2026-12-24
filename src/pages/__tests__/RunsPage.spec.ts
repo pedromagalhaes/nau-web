@@ -89,6 +89,7 @@ describe('RunsPage', () => {
       await wrapper.find('[data-testid="filter-target-repo"]').setValue('nau-lib-ui')
       expect(rowCount(wrapper)).toBe(0)
       expect(wrapper.get('.runs__empty').text()).toBe(empty)
+      expect(wrapper.find('.cost-summary').exists()).toBe(false)
 
       const clear = wrapper.get('.run-filters__clear')
       expect(clear.text()).toBe(clearFilters)
@@ -96,6 +97,63 @@ describe('RunsPage', () => {
       expect(rowCount(wrapper)).toBe(data.runs.length)
       expect(wrapper.find('.runs__empty').exists()).toBe(false)
       expect(wrapper.text()).not.toContain(empty)
+    },
+  )
+
+  it.each([
+    {
+      locale: 'en',
+      title: 'Cost summary',
+      total: 'Total known cost',
+      average: 'Average known cost',
+      coverage: '2 of 3 visible runs have a recorded cost',
+    },
+    {
+      locale: 'pt',
+      title: 'Resumo de custos',
+      total: 'Custo conhecido total',
+      average: 'Custo médio conhecido',
+      coverage: '2 de 3 execuções visíveis têm custo registado',
+    },
+  ] as const)(
+    'summarises visible costs in $locale',
+    async ({ locale, title, total, average, coverage }) => {
+      useLocale().setLocale(locale)
+      const runs = [
+        {
+          ...data.runs[0]!,
+          id: 'cost-1',
+          costUsd: 0.1,
+          issue: { ...data.runs[0]!.issue, title: 'Alpha cost' },
+        },
+        {
+          ...data.runs[1]!,
+          id: 'cost-2',
+          costUsd: 0.3,
+          issue: { ...data.runs[1]!.issue, title: 'Beta cost' },
+        },
+        {
+          ...data.runs[2]!,
+          id: 'cost-3',
+          costUsd: null,
+          issue: { ...data.runs[2]!.issue, title: 'Gamma no cost' },
+        },
+      ]
+      const wrapper = await mountRuns({ ...data, runs })
+      const summary = wrapper.get('.cost-summary')
+      expect(summary.attributes('aria-label')).toBe(title)
+      expect(summary.text()).toContain(total)
+      expect(summary.text()).toContain(average)
+      expect(summary.text()).toContain(formatUsd(0.4, locale))
+      expect(summary.text()).toContain(formatUsd(0.2, locale))
+      expect(summary.text()).toContain(coverage)
+
+      await wrapper.get('[type="search"]').setValue('Alpha')
+      expect(wrapper.get('.cost-summary').text()).toContain(formatUsd(0.1, locale))
+      expect(wrapper.get('.cost-summary').text()).toContain('1')
+
+      await wrapper.get('.run-filters__clear').trigger('click')
+      expect(wrapper.get('.cost-summary').text()).toContain(formatUsd(0.4, locale))
     },
   )
 
