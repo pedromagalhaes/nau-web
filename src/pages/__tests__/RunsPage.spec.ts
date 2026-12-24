@@ -106,14 +106,14 @@ describe('RunsPage', () => {
       title: 'Cost summary',
       total: 'Total known cost',
       average: 'Average known cost',
-      coverage: '2 of 3 visible runs have a recorded cost',
+      coverage: 'Visible runs with a recorded cost · 2 of 3',
     },
     {
       locale: 'pt',
       title: 'Resumo de custos',
       total: 'Custo conhecido total',
       average: 'Custo médio conhecido',
-      coverage: '2 de 3 execuções visíveis têm custo registado',
+      coverage: 'Execuções visíveis com custo registado · 2 de 3',
     },
   ] as const)(
     'summarises visible costs in $locale',
@@ -150,12 +150,30 @@ describe('RunsPage', () => {
 
       await wrapper.get('[type="search"]').setValue('Alpha')
       expect(wrapper.get('.cost-summary').text()).toContain(formatUsd(0.1, locale))
-      expect(wrapper.get('.cost-summary').text()).toContain('1')
+      expect(wrapper.get('.cost-summary p').text()).toBe(
+        coverage.replace('2', '1').replace('3', '1'),
+      )
 
       await wrapper.get('.run-filters__clear').trigger('click')
       expect(wrapper.get('.cost-summary').text()).toContain(formatUsd(0.4, locale))
     },
   )
+
+  it.each(['en', 'pt'] as const)('distinguishes zero from missing costs in %s', async (locale) => {
+    useLocale().setLocale(locale)
+    const runs = [
+      { ...data.runs[0]!, costUsd: 0, issue: { ...data.runs[0]!.issue, title: 'Free run' } },
+      { ...data.runs[1]!, costUsd: null, issue: { ...data.runs[1]!.issue, title: 'Unknown run' } },
+    ]
+    const wrapper = await mountRuns({ ...data, runs })
+    const amounts = () => wrapper.findAll('.cost-summary strong').map((el) => el.text())
+    const zero = formatUsd(0, locale)
+    expect(amounts()).toEqual([zero, zero])
+    expect(wrapper.get('.cost-summary p').text()).toContain(locale === 'pt' ? '1 de 2' : '1 of 2')
+    await wrapper.get('[type="search"]').setValue('Unknown run')
+    expect(amounts()).toEqual(['-', '-'])
+    expect(wrapper.get('.cost-summary p').text()).toContain(locale === 'pt' ? '0 de 1' : '0 of 1')
+  })
 
   it('formats costs with a comma decimal in pt', async () => {
     useLocale().setLocale('pt')

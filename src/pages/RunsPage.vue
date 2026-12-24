@@ -42,21 +42,7 @@ const count = computed(() =>
     .replace('{shown}', formatCount(visible.value.length, locale.value))
     .replace('{total}', formatCount(data.runs.length, locale.value)),
 )
-const costSummaryLabels = computed(() =>
-  locale.value === 'pt'
-    ? {
-        title: 'Resumo de custos',
-        total: 'Custo conhecido total',
-        average: 'Custo médio conhecido',
-        coverage: '{known} de {total} execuções visíveis têm custo registado',
-      }
-    : {
-        title: 'Cost summary',
-        total: 'Total known cost',
-        average: 'Average known cost',
-        coverage: '{known} of {total} visible runs have a recorded cost',
-      },
-)
+const costSummaryLabels = computed(() => t.value.runs.costSummary)
 const costSummary = computed(() => {
   const knownCosts = visible.value.filter((run) => run.costUsd !== null)
   const knownCount = knownCosts.length
