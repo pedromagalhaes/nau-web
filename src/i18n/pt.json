@@ -339,6 +339,12 @@
     "title": "Execuções",
     "intro": "Explore os resultados, os custos e as verificações. Filtre o histórico ou abra uma execução para consultar os detalhes.",
     "caption": "Execuções registadas",
+    "costSummary": {
+      "title": "Resumo de custos",
+      "total": "Custo conhecido total",
+      "average": "Custo médio conhecido",
+      "coverage": "Execuções visíveis com custo registado · {known} de {total}"
+    },
     "empty": "Nenhuma execução corresponde a estes filtros. Experimenta limpar os filtros.",
     "clearFilters": "Limpar filtros",
     "filters": {

@@ -339,6 +339,12 @@
     "title": "Runs",
     "intro": "Explore delivery outcomes, costs and checks. Filter the history or open a run to inspect its details.",
     "caption": "Recorded runs",
+    "costSummary": {
+      "title": "Cost summary",
+      "total": "Total known cost",
+      "average": "Average known cost",
+      "coverage": "Visible runs with a recorded cost · {known} of {total}"
+    },
     "empty": "No runs match these filters. Try clearing the filters.",
     "clearFilters": "Clear filters",
     "filters": {

@@ -29,6 +29,7 @@ export interface RunsCopy extends PageTitle {
   count: string
   open: string
   caption: string
+  costSummary: { title: string; total: string; average: string; coverage: string }
   empty: string
   clearFilters: string
   filters: { outcome: string; risk: string; model: string; all: string; noRisk: string }
