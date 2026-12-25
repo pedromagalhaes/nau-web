@@ -434,7 +434,7 @@
       "average": "Average known cost",
       "coverage": "Visible runs with a recorded cost · {known} of {total}"
     },
-    "empty": "No runs match these filters. Try clearing the filters.",
+    "empty": "No runs match these filters. Clear the filters to see all runs.",
     "clearFilters": "Clear filters",
     "filters": {
       "outcome": "Outcome",
