@@ -291,6 +291,7 @@ export interface SiteCopy {
     github: string
     home: string
     pipeline: string
+    install: string
     roadmap: string
     runs: string
     security: string
@@ -307,6 +308,16 @@ export interface SiteCopy {
     top: string
   }
   common: { notRecorded: string; example: string; capturedAt: string }
+  install: {
+    intro: string
+    scope: string
+    steps: { title: string; text: string; check: string }[]
+    kit: string
+    controller: string
+    target: string
+    guide: string
+    limit: string
+  }
   roadmap: {
     intro: string
     statusLabel: string

@@ -19,17 +19,23 @@ test('an unknown route returns home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
 
-test('internal links stay on the landing page, Runs or Roadmap', async ({ page }) => {
-  for (const url of ['/#/', '/#/runs', '/#/roadmap']) {
+test('internal links stay on the landing page, Runs, Roadmap or Installation', async ({ page }) => {
+  for (const url of ['/#/', '/#/runs', '/#/roadmap', '/#/install']) {
     await page.goto(url)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const paths = await page.locator('a[href]').evaluateAll((links) =>
       links
         .map((a) => new URL((a as HTMLAnchorElement).href))
         .filter((url) => url.origin === location.origin)
-        .map((url) => url.hash.split('#')[1]),
+        .map((url) => url.hash.split('#')[1] ?? url.pathname),
     )
-    expect([...new Set(paths)].sort()).toEqual(['/', '/roadmap', '/runs'])
+    expect([...new Set(paths)].sort()).toEqual([
+      '/',
+      '/install',
+      ...(url === '/#/install' ? ['/pilot/nau.config.yml', '/pilot/nau.platform.yml'] : []),
+      '/roadmap',
+      '/runs',
+    ])
   }
 })
 
@@ -118,8 +124,37 @@ test('opens the bilingual roadmap from the footer on mobile', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Roadmap', level: 1 })).toBeVisible()
   const milestone = page.locator('main details').first()
   await milestone.locator('summary').click()
-  await expect(milestone.locator('dd').first()).toContainText('pilot')
+  await expect(
+    milestone.locator('dd').filter({ hasText: 'without exposing ticket content' }),
+  ).toBeVisible()
+  await expect(milestone.locator('dd').filter({ hasText: 'pilot checks' })).toBeVisible()
   await page.getByTestId('lang-pt').click()
-  await expect(milestone.locator('dd').first()).toContainText('piloto')
+  await expect(
+    milestone.locator('dd').filter({ hasText: 'sem expor o conteúdo do ticket' }),
+  ).toBeVisible()
+  await expect(milestone.locator('dd').filter({ hasText: 'piloto identifica' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+
+test('opens the bilingual installation guide and serves the pilot files', async ({ page }) => {
+  await page.goto('/#/')
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Installation' }).click()
+  await expect(page).toHaveURL(/#\/install$/)
+  await expect(page.locator('main ol li')).toHaveCount(5)
+  await page.getByTestId('lang-pt').click()
+  await expect(page.locator('main h1')).toHaveText('Instalação')
+  await expect(page.locator('main aside')).toContainText('dados fictícios')
+  for (const [file, content] of [
+    ['nau.platform.yml', 'storefront: vue/web'],
+    ['nau.config.yml', 'stack: vue'],
+  ] as const) {
+    const link = page.locator('main a[download="' + file + '"]')
+    const response = await page.request.get(
+      new URL((await link.getAttribute('href')) ?? '', page.url()).href,
+    )
+    expect(await response.text()).toContain(content)
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  )
 })
