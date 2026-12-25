@@ -8,7 +8,7 @@ import { LINKEDIN } from '@/data/types'
 import BrandSymbol from './icons/BrandSymbol.vue'
 
 const { t } = useLocale()
-const pages = ['roadmap', 'runs', 'security'] as const
+const pages = ['install', 'roadmap', 'runs', 'security'] as const
 const resources = { repo: SANDBOX_REPO_URL, site: SITE_REPO_URL, linkedin: LINKEDIN }
 
 function backToTop() {

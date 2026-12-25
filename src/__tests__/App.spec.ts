@@ -23,11 +23,12 @@ describe('App', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  it('serves the landing page, Runs and Roadmap', async () => {
+  it('serves the landing page, Runs, Roadmap and Installation', async () => {
     expect(routes.filter((route) => route.component).map((route) => route.path)).toEqual([
       '/',
       '/runs',
       '/roadmap',
+      '/install',
     ])
     for (const path of ['/pipeline', '/security', '/security/details', '/runs/9008-1']) {
       const router = createRouter({ history: createMemoryHistory(), routes })
@@ -65,13 +66,19 @@ describe('App', () => {
     const main = (await mountAt('/roadmap')).get('main')
     const buttons = main.findAll('.toolbar button')
     await buttons[1]!.trigger('click')
-    expect(main.findAll('details[open]')).toHaveLength(3)
+    expect(main.findAll('details[open]')).toHaveLength(4)
     expect(main.text()).toContain('Delivery Events')
     expect(main.text()).toContain('Workflow Profiles')
     expect(main.text()).toContain('QA handoff')
     expect(main.text()).toContain('Jira updates')
     expect(main.text()).toContain('Protect approved requests')
     expect(main.text()).not.toContain('Repository selection')
+    await main.get('select').setValue('high')
+    expect(main.text()).toContain('Reasons for blocked requests')
+    expect(main.text()).toContain('Regression tests')
+    expect(main.text()).toContain('Ticket checks before spending')
+    expect(main.text()).toContain('Test profiles')
+    expect(main.text()).toContain('Repository profiles')
     await main.get('select').setValue('low')
     expect(main.get('[role="status"]').text()).toBe(en.roadmap.empty)
     await buttons[0]!.trigger('click')

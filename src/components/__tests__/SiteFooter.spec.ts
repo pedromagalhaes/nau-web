@@ -37,6 +37,7 @@ describe('SiteFooter', () => {
     const wrapper = mountFooter()
     expect(wrapper.findAll('a').map((link) => link.attributes('href'))).toEqual([
       '/',
+      '/install',
       '/roadmap',
       '/runs',
       '/#s-security',

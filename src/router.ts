@@ -6,6 +6,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: landing, meta: { section: 'hero' } },
   { path: '/runs', name: 'runs', component: () => import('@/pages/RunsPage.vue') },
   { path: '/roadmap', name: 'roadmap', component: () => import('@/pages/RoadmapPage.vue') },
+  { path: '/install', name: 'install', component: () => import('@/pages/InstallPage.vue') },
   { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
 ]
 

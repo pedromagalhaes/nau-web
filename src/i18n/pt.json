@@ -9,7 +9,8 @@
     "pipeline": "Como funciona",
     "runs": "Execuções",
     "security": "Segurança",
-    "github": "GitHub"
+    "github": "GitHub",
+    "install": "Instalação"
   },
   "language": {
     "label": "Idioma",
@@ -44,6 +45,12 @@
         "title": "Do ticket à revisão humana",
         "text": "Propor alterações, esclarecer dúvidas e acompanhar a entrega.",
         "items": [
+          {
+            "status": "active",
+            "priority": "high",
+            "title": "Motivos de bloqueio",
+            "detail": "Identificar a etapa e a regra que levaram à recusa sem expor o conteúdo do ticket."
+          },
           {
             "status": "active",
             "priority": "high",
@@ -100,6 +107,12 @@
         "text": "Limitar o acesso do agente e preparar entregas privadas.",
         "items": [
           {
+            "status": "active",
+            "priority": "high",
+            "title": "Testes de regressão",
+            "detail": "Manter os testes de navegador intactos, exceto quando um revisor aprova a alteração exata ao resultado esperado."
+          },
+          {
             "status": "planned",
             "title": "Cifragem entre etapas",
             "detail": "Cifrar os patches e manter as chaves fora do alcance do agente.",
@@ -149,6 +162,12 @@
         "text": "Medir o esforço total, incluindo revisão e retrabalho.",
         "items": [
           {
+            "status": "active",
+            "priority": "high",
+            "title": "Validação antes de gastar",
+            "detail": "Detetar pedidos que proíbem a implementação antes de chamar um modelo."
+          },
+          {
             "status": "planned",
             "priority": "high",
             "title": "Orçamento por ticket",
@@ -194,8 +213,32 @@
           {
             "status": "active",
             "priority": "high",
+            "title": "Perfis de repositório",
+            "detail": "Permitir que cada projeto restrinja os ficheiros editáveis dentro da stack aprovada."
+          },
+          {
+            "status": "active",
+            "priority": "high",
+            "title": "Perfis de testes",
+            "detail": "Identificar testes unitários junto dos componentes ou numa pasta de testes separada."
+          },
+          {
+            "status": "active",
+            "priority": "high",
+            "title": "Instalação noutro projeto Vue",
+            "detail": "Validar o piloto num segundo projeto com Jira, GitHub Actions e Docker, com perfis específicos do projeto."
+          },
+          {
+            "status": "active",
+            "priority": "high",
             "title": "Perfis de fluxo de trabalho",
-            "detail": "Mapear os estados do Jira e as preferências de QA de cada equipa. O acesso ao Jira continua limitado à leitura."
+            "detail": "O perfil assistido permite comentários com aprovação humana. As mudanças de estado dependem da configuração da equipa."
+          },
+          {
+            "status": "planned",
+            "priority": "medium",
+            "title": "Novas tecnologias",
+            "detail": "Depois do piloto Vue, validar outros perfis de aplicação com os mesmos controlos."
           },
           {
             "status": "planned",
@@ -232,6 +275,12 @@
             "priority": "",
             "title": "Requisitos em linguagem natural",
             "detail": "Ler os critérios de aceitação na descrição ou num campo próprio do Jira."
+          },
+          {
+            "status": "planned",
+            "priority": "low",
+            "title": "Mais formatos de ticket",
+            "detail": "Adaptar a leitura a outros formatos de pedido depois de alargar o suporte tecnológico."
           }
         ]
       }
@@ -848,5 +897,41 @@
       "linkedin": "Fale comigo no LinkedIn",
       "honesty": "Os pedidos são fictícios. As execuções assinaladas como exemplos são simulações. As restantes têm registos reais."
     }
+  },
+  "install": {
+    "intro": "Experimenta o NAU numa aplicação Vue. Começa com um ticket fictício e confirma que o projeto passa nos testes sem usar IA.",
+    "scope": "Usa um repositório público de demonstração e dados fictícios. O piloto ainda não suporta repositórios de destino privados nem pedidos confidenciais.",
+    "kit": "Configuração de exemplo",
+    "controller": "Controlador · delivery-engine",
+    "target": "Aplicação · storefront",
+    "guide": "Consultar o guia técnico",
+    "limit": "O modo manual de QA está limitado a uma alteração específica do nau-web. Para abrir um PR noutro projeto com IA, o responsável tem de autorizar a entrega e o orçamento em separado.",
+    "steps": [
+      {
+        "title": "Verificar a aplicação",
+        "text": "Escolhe uma aplicação Vue 3 com pnpm e Playwright. Confirma as versões de Node e pnpm e os comandos de testes exigidos pelo perfil vue/web.",
+        "check": "A equipa consegue executar os testes antes de ligar o NAU."
+      },
+      {
+        "title": "Preparar o GitHub",
+        "text": "Cria um repositório para o motor a partir do código do NAU. Mantém a aplicação separada, na mesma organização e com o mesmo nome de ramo principal. Usa GitHub Actions com Linux e Docker.",
+        "check": "Protege o ramo principal e o registo run-log. Limita a GitHub App aos dois repositórios."
+      },
+      {
+        "title": "Adaptar os dois ficheiros",
+        "text": "No controlador, substitui os exemplos de organização, operador, aplicação e projeto Jira em nau.platform.yml. Na raiz da aplicação, coloca nau.config.yml. Guarda as credenciais apenas nas definições do GitHub Actions.",
+        "check": "Valida os dois perfis localmente com os comandos do guia técnico."
+      },
+      {
+        "title": "Ligar o Jira",
+        "text": "Mapeia os campos e a transição de aprovação da equipa. No exemplo, o projeto APP usa Backlog → Approved. Configura a leitura do Jira e identifica a pessoa autorizada a aprovar.",
+        "check": "O perfil advisory permite testar o fluxo sem publicar comentários nem alterar estados."
+      },
+      {
+        "title": "Ensaiar uma entrega",
+        "text": "No GitHub Actions, executa Jira target delivery em access. Cria um ticket fictício para storefront, pede a aprovação humana e executa Jira intake em transition.",
+        "check": "Confirma o repositório, a aprovação e os testes da versão atual. O ensaio termina sem PR e sem custos de IA."
+      }
+    ]
   }
 }
