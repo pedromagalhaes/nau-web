@@ -1,5 +1,6 @@
 import {
   SANDBOX,
+  engineRunBases,
   TARGETS,
   github,
   positiveId,
@@ -23,8 +24,7 @@ const startsWith =
 // Snapshot links end up in hrefs, so they must point where the site says they do.
 const isRunUrl: Check = (url) =>
   typeof url === 'string' &&
-  url.startsWith(github(SANDBOX)) &&
-  /^\/actions\/runs\/[1-9]\d*$/.test(url.slice(github(SANDBOX).length))
+  engineRunBases.some((base) => url.startsWith(base) && /^[1-9]\d*$/.test(url.slice(base.length)))
 const orNull =
   (check: Check): Check =>
   (v) =>

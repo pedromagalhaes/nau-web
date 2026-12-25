@@ -24,6 +24,11 @@ const files = { controller: 'nau.platform.yml', target: 'nau.config.yml' }
     <aside aria-labelledby="kit">
       <h2 id="kit">{{ t.install.kit }}</h2>
       <p>{{ t.install.scope }}</p>
+      <p>
+        <a href="https://github.com/pedromagalhaes/nau-controller-template"
+          >nau-controller-template</a
+        >
+      </p>
       <div v-for="(file, key) in files" :key="file" class="file">
         {{ t.install[key] }}
         <a :href="base + 'pilot/' + file" :download="file"

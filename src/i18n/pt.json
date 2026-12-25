@@ -213,6 +213,12 @@
           {
             "status": "active",
             "priority": "high",
+            "title": "Controlador NAU versionado",
+            "detail": "Validar o controlador leve antes de migrar o site e as duas bibliotecas para uma única instalação."
+          },
+          {
+            "status": "active",
+            "priority": "high",
             "title": "Perfis de repositório",
             "detail": "Permitir que cada projeto restrinja os ficheiros editáveis dentro da stack aprovada."
           },
@@ -902,7 +908,7 @@
     "intro": "Experimenta o NAU numa aplicação Vue. Começa com um ticket fictício e confirma que o projeto passa nos testes sem usar IA.",
     "scope": "Usa um repositório público de demonstração e dados fictícios. O piloto ainda não suporta repositórios de destino privados nem pedidos confidenciais.",
     "kit": "Configuração de exemplo",
-    "controller": "Controlador · delivery-engine",
+    "controller": "Controlador · nau-controller",
     "target": "Aplicação · storefront",
     "guide": "Consultar o guia técnico",
     "limit": "O modo manual de QA está limitado a uma alteração específica do nau-web. Para abrir um PR noutro projeto com IA, o responsável tem de autorizar a entrega e o orçamento em separado.",
@@ -914,7 +920,7 @@
       },
       {
         "title": "Preparar o GitHub",
-        "text": "Cria um repositório para o motor a partir do código do NAU. Mantém a aplicação separada, na mesma organização e com o mesmo nome de ramo principal. Usa GitHub Actions com Linux e Docker.",
+        "text": "Usa o nau-controller-template para criar o nau-controller. Mantém a aplicação separada, na mesma organização e com o mesmo nome de ramo principal. Usa GitHub Actions com Linux e Docker.",
         "check": "Protege o ramo principal e o registo run-log. Limita a GitHub App aos dois repositórios."
       },
       {

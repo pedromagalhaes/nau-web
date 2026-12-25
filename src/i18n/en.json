@@ -213,6 +213,12 @@
           {
             "status": "active",
             "priority": "high",
+            "title": "Versioned NAU controller",
+            "detail": "Validate the lightweight controller before moving the website and both libraries to one installation."
+          },
+          {
+            "status": "active",
+            "priority": "high",
             "title": "Repository profiles",
             "detail": "Let each project narrow the files an agent can edit within the approved stack."
           },
@@ -906,7 +912,7 @@
     "intro": "Try NAU with one Vue application. Start with a fictional ticket and check that the project passes its tests without using AI.",
     "scope": "Use a public demo repository and fictional data. The pilot does not yet support private target repositories or confidential requests.",
     "kit": "Sample configuration",
-    "controller": "Controller · delivery-engine",
+    "controller": "Controller · nau-controller",
     "target": "Application · storefront",
     "guide": "Read the technical guide",
     "limit": "Manual QA is limited to one specific nau-web change. Opening an AI-generated PR in another project requires separate approval for delivery and spending.",
@@ -918,7 +924,7 @@
       },
       {
         "title": "Prepare GitHub",
-        "text": "Create a controller repository from the NAU engine. Keep the application separate, under the same owner with the same default branch name. Use GitHub Actions with Linux and Docker.",
+        "text": "Use nau-controller-template to create nau-controller. Keep the application separate, under the same owner with the same default branch name. Use GitHub Actions with Linux and Docker.",
         "check": "Protect the default branch and run-log. Limit the GitHub App to these two repositories."
       },
       {

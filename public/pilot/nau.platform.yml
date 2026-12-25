@@ -1,7 +1,7 @@
 version: 1
 github:
   organisation: example-team
-  controller: delivery-engine
+  controller: nau-controller
   defaultBranch: main
   operator: example-maintainer
   appSlug: example-delivery

@@ -102,6 +102,14 @@ describe('multi-repository run log', () => {
     prUrl: undefined,
     issueUrl: undefined,
   }
+  it('accepts a renamed engine only for the same run and owner', () => {
+    const runUrl = 'https://github.com/pedromagalhaes/nau-engine/actions/runs/99'
+    const parse = (url: string) =>
+      parseRunRecord(JSON.stringify({ ...jira, runUrl: url }), 'runs/99.json')
+    expect(parse(runUrl)).toMatchObject({ runUrl })
+    for (const url of [runUrl + '1', runUrl.replace('pedromagalhaes', 'other'), runUrl + '?id=99'])
+      expect(() => parse(url)).toThrow('run reference')
+  })
   it.each(['nau-web', 'nau-lib-ui', 'nau-lib-core'])(
     'looks up only the target PR for Jira in %s',
     async (targetRepo) => {
