@@ -23,19 +23,23 @@ test('internal links stay on the landing page, Runs, Roadmap or Installation', a
   for (const url of ['/#/', '/#/runs', '/#/roadmap', '/#/install']) {
     await page.goto(url)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    const paths = await page.locator('a[href]').evaluateAll((links) =>
-      links
-        .map((a) => new URL((a as HTMLAnchorElement).href))
-        .filter((url) => url.origin === location.origin)
-        .map((url) => url.hash.split('#')[1] ?? url.pathname),
-    )
-    expect([...new Set(paths)].sort()).toEqual([
-      '/',
-      '/install',
-      ...(url === '/#/install' ? ['/pilot/nau.config.yml', '/pilot/nau.platform.yml'] : []),
-      '/roadmap',
-      '/runs',
-    ])
+    await expect
+      .poll(async () => {
+        const paths = await page.locator('a[href]').evaluateAll((links) =>
+          links
+            .map((a) => new URL((a as HTMLAnchorElement).href))
+            .filter((url) => url.origin === location.origin)
+            .map((url) => url.hash.split('#')[1] ?? url.pathname),
+        )
+        return [...new Set(paths)].sort()
+      })
+      .toEqual([
+        '/',
+        '/install',
+        ...(url === '/#/install' ? ['/pilot/nau.config.yml', '/pilot/nau.platform.yml'] : []),
+        '/roadmap',
+        '/runs',
+      ])
   }
 })
 
@@ -141,6 +145,10 @@ test('opens the bilingual installation guide and serves the pilot files', async 
   await page.getByRole('contentinfo').getByRole('link', { name: 'Installation' }).click()
   await expect(page).toHaveURL(/#\/install$/)
   await expect(page.locator('main ol li')).toHaveCount(5)
+  await expect(page.getByRole('link', { name: 'nau-controller-template' })).toHaveAttribute(
+    'href',
+    'https://github.com/pedromagalhaes/nau-controller-template',
+  )
   await page.getByTestId('lang-pt').click()
   await expect(page.locator('main h1')).toHaveText('Instalação')
   await expect(page.locator('main aside')).toContainText('dados fictícios')

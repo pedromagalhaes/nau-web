@@ -1,5 +1,6 @@
 import {
   SANDBOX,
+  engineRunBases,
   TARGETS,
   OWNER,
   github,
@@ -65,7 +66,7 @@ export function parseRunRecord(text: string, file: string) {
       if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(r.createdAt as string))
         throw new Error('Invalid Jira timestamp')
       const run = /^runs\/([1-9]\d*)(?:-[1-9]\d*)?\.json$/.exec(file)
-      if (!run || r.runUrl !== github(SANDBOX) + '/actions/runs/' + run[1])
+      if (!run || !engineRunBases.some((base) => r.runUrl === base + run[1]))
         throw new Error('Invalid Jira run reference')
       if (!jiraKey(r.ticket) || targetRepo === SANDBOX)
         throw new Error('Invalid Jira ticket or target')

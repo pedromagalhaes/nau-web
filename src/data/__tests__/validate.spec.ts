@@ -10,6 +10,14 @@ const clone = () =>
   structuredClone(fixture) as Record<string, unknown> & { runs: Record<string, unknown>[] }
 
 describe('validateSiteData', () => {
+  it('recognises the new engine run URL and rejects other owners', () => {
+    const data = clone()
+    const run = data.runs.find((r) => !r.demo)!
+    run.runUrl = 'https://github.com/pedromagalhaes/nau-engine/actions/runs/99'
+    expect(validate(data)).toEqual(data)
+    run.runUrl = 'https://github.com/other/nau-engine/actions/runs/99'
+    expect(() => validate(data)).toThrow(/runUrl/)
+  })
   it('accepts the fixture', () => {
     expect(validate(fixture)).toEqual(fixture)
   })
