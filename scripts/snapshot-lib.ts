@@ -1,5 +1,7 @@
 import {
   SANDBOX,
+  CONTROLLER,
+  controllerUrl,
   engineRunBases,
   TARGETS,
   OWNER,
@@ -83,7 +85,14 @@ export function parseRunRecord(text: string, file: string) {
     if (prNumber !== null && !positiveId(prNumber)) throw new Error('Invalid prNumber')
     if (r.prUrl && r.prUrl !== github(targetRepo as Target) + '/pull/' + prNumber)
       throw new Error('Invalid prUrl')
-    return { ...r, source, targetRepo: targetRepo as Target, prNumber, ticket: r.ticket as string }
+    return {
+      ...r,
+      source,
+      targetRepo: targetRepo as Target,
+      prNumber,
+      runUrl: r.runUrl as string,
+      ticket: r.ticket as string,
+    }
   } catch (err) {
     throw new Error(`${file}: ${(err as Error).message}`)
   }
@@ -154,8 +163,13 @@ export async function resolveRun(
   text: string,
   file: string,
   getJson: (url: string) => Promise<unknown>,
+  repo: typeof SANDBOX | typeof CONTROLLER = SANDBOX,
 ) {
   const record = parseRunRecord(text, file)
+  const controllerRun =
+    typeof record.runUrl === 'string' && record.runUrl.startsWith(controllerUrl + '/actions/runs/')
+  if (controllerRun !== (repo === CONTROLLER) || (controllerRun && record.source !== 'jira'))
+    throw new Error(file + ': unexpected run origin')
   const base = 'https://api.github.com/repos/' + OWNER + '/'
   let issue: { title: string } | null = null
   if (record.source === 'github-issue') {
@@ -184,4 +198,10 @@ export async function resolveRun(
     }
   }
   return toRunEntry(record, file, issue, pr)
+}
+
+export function combineHistory(archive: RunEntry[], current: RunEntry[]) {
+  const all = [...archive, ...current]
+  if (new Set(all.map((run) => run.id)).size !== all.length) throw new Error('Duplicate run record')
+  return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }

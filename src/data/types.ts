@@ -7,9 +7,13 @@ export const TARGETS = [SANDBOX, 'nau-web', 'nau-lib-ui', 'nau-lib-core'] as con
 export type Target = (typeof TARGETS)[number]
 export const OWNER = 'pedromagalhaes'
 export const github = (repo: Target) => `https://github.com/${OWNER}/${repo}`
-export const engineRunBases = [github(SANDBOX), 'https://github.com/' + OWNER + '/nau-engine'].map(
-  (repo) => repo + '/actions/runs/',
-)
+export const CONTROLLER = 'nau-controller'
+export const controllerUrl = 'https://github.com/' + OWNER + '/' + CONTROLLER
+export const engineRunBases = [
+  github(SANDBOX),
+  'https://github.com/' + OWNER + '/nau-engine',
+  controllerUrl,
+].map((repo) => repo + '/actions/runs/')
 export const sandboxFile = (path: string) => `${github(SANDBOX)}/blob/main/${path}`
 export const LINKEDIN = 'https://www.linkedin.com/in/pedroalexandremagalhaes/'
 export const jiraKey = (key: unknown) => typeof key === 'string' && /^NAU-[1-9]\d*$/.test(key)
