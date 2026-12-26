@@ -489,7 +489,7 @@
       "average": "Custo médio conhecido",
       "coverage": "Execuções visíveis com custo registado · {known} de {total}"
     },
-    "empty": "Nenhuma execução corresponde a estes filtros. Limpa os filtros para ver todas as execuções.",
+    "empty": "Nenhuma execução corresponde a estes filtros. Seleciona «Limpar filtros» para ver todas as execuções.",
     "clearFilters": "Limpar filtros",
     "filters": {
       "outcome": "Resultado",
