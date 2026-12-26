@@ -1,10 +1,10 @@
-// Captures the site data at build time: runs from the sandbox's run-log branch, their issues and PRs, and package versions.
+// Capture both run logs, their issues and PRs, and package versions at build time.
 import { writeFileSync } from 'node:fs'
 import { validateSiteData } from '../src/data/validate.ts'
 import type { PackageEntry, RunEntry, SiteData } from '../src/data/types.ts'
-import { resolveRun } from './snapshot-lib.ts'
+import { CONTROLLER, SANDBOX, OWNER } from '../src/data/types.ts'
+import { resolveRun, combineHistory } from './snapshot-lib.ts'
 
-const REPO = 'pedromagalhaes/ai-delivery-sandbox'
 const PACKAGES = ['@pedromagalhaes/nau-lib-core', '@pedromagalhaes/nau-lib-ui']
 const OUT = 'src/data/data.json'
 
@@ -30,20 +30,20 @@ async function getJson<T>(url: string): Promise<T> {
   }
 }
 
-async function runs(): Promise<RunEntry[]> {
+async function runs(repo: typeof SANDBOX | typeof CONTROLLER): Promise<RunEntry[]> {
   // The run log exists, so a 404 here means it moved: fail rather than publish an empty site.
   const files = await getJson<{ name: string; path: string; download_url: string }[]>(
-    `https://api.github.com/repos/${REPO}/contents/runs?ref=run-log`,
+    `https://api.github.com/repos/${OWNER}/${repo}/contents/runs?ref=run-log`,
   )
   const entries: RunEntry[] = []
   for (const file of files.filter((f) => f.name.endsWith('.json'))) {
     try {
-      entries.push(await resolveRun(await getText(file.download_url), file.path, getJson))
+      entries.push(await resolveRun(await getText(file.download_url), file.path, getJson, repo))
     } catch {
-      throw new Error(`Invalid run record at index ${entries.length}`)
+      throw new Error(`Invalid run record in ${repo} at index ${entries.length}`)
     }
   }
-  return entries.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return entries
 }
 
 async function packages(): Promise<PackageEntry[]> {
@@ -65,7 +65,7 @@ async function packages(): Promise<PackageEntry[]> {
 
 const data: SiteData = {
   capturedAt: new Date().toISOString(),
-  runs: await runs(),
+  runs: combineHistory(await runs(SANDBOX), await runs(CONTROLLER)),
   packages: await packages(),
 }
 writeFileSync(OUT, `${JSON.stringify(validateSiteData(data), null, 2)}\n`)

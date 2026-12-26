@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   resolveRun,
+  combineHistory,
   issueNumberOf,
   parseRunRecord,
   prNumberOf,
@@ -102,6 +103,36 @@ describe('multi-repository run log', () => {
     prUrl: undefined,
     issueUrl: undefined,
   }
+  it('preserves both histories and binds each record to its own repository', async () => {
+    const get = vi.fn<(url: string) => Promise<unknown>>()
+    const old = { ...jira, prNumber: null, outcome: 'blocked', createdAt: '2026-01-01T00:00:00Z' }
+    const current = {
+      ...old,
+      runUrl: 'https://github.com/pedromagalhaes/nau-controller/actions/runs/100',
+      createdAt: '2026-02-01T00:00:00Z',
+    }
+    const first = await resolveRun(JSON.stringify(old), 'runs/99-1.json', get)
+    const second = await resolveRun(
+      JSON.stringify(current),
+      'runs/100-1.json',
+      get,
+      'nau-controller',
+    )
+    expect(combineHistory([first], [])).toEqual([first])
+    expect(combineHistory([first], [second]).map((r) => r.runUrl)).toEqual([
+      current.runUrl,
+      old.runUrl,
+    ])
+    expect(() => combineHistory([first], [first])).toThrow('Duplicate')
+    await expect(
+      resolveRun(JSON.stringify(old), 'runs/99-1.json', get, 'nau-controller'),
+    ).rejects.toThrow('origin')
+    await expect(resolveRun(JSON.stringify(current), 'runs/100-1.json', get)).rejects.toThrow(
+      'origin',
+    )
+    expect(get).not.toHaveBeenCalled()
+  })
+
   it('accepts a renamed engine only for the same run and owner', () => {
     const runUrl = 'https://github.com/pedromagalhaes/nau-engine/actions/runs/99'
     const parse = (url: string) =>
