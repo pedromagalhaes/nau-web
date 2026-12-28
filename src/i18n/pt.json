@@ -24,7 +24,7 @@
     "dark": "Tema escuro"
   },
   "footer": {
-    "text": "Do ticket ao pull request, acompanhe como um agente propõe alterações a este site e a equipa decide o que integrar.",
+    "text": "Acompanha uma alteração a este site desde a aprovação no Jira até à revisão do código e à entrega à equipa de QA.",
     "repo": "Pipeline no GitHub",
     "explore": "Explorar",
     "resources": "Recursos",
@@ -38,11 +38,11 @@
     "capturedAt": "Dados recolhidos a {date}"
   },
   "roadmap": {
-    "intro": "O piloto já entrega alterações para revisão humana. Estamos a ligar os eventos de entrega aos fluxos de trabalho de cada equipa. As prioridades são indicativas.",
+    "intro": "O fluxo de entrega do site já chega a Ready for QA. As prioridades são reduzir as repetições e limitar o custo total por pedido antes de alargar o suporte a outras tecnologias.",
     "phases": [
       {
         "label": "Autonomia",
-        "title": "Do ticket à revisão humana",
+        "title": "Do pedido à equipa de QA",
         "text": "Propor alterações, esclarecer dúvidas e acompanhar a entrega.",
         "items": [
           {
@@ -52,22 +52,28 @@
             "detail": "Identificar a etapa e a regra que levaram à recusa sem expor o conteúdo do ticket."
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Eventos de entrega",
-            "detail": "O piloto identifica o início do trabalho, a abertura do PR e os bloqueios. Um comando local confirma o merge e a publicação no GitHub."
+            "detail": "O NAU acompanha o início do trabalho, os pull requests e os bloqueios. Confirma a integração e o deploy no GitHub."
           },
           {
-            "status": "active",
+            "status": "available",
             "title": "Progresso no Jira",
-            "detail": "Comentar o resultado no ticket e atualizar o estado apenas quando a equipa o permitir.",
-            "priority": "high"
+            "detail": "Com aprovação humana, a conta de serviço passa o pedido de Ready for AI para Ready for QA só depois de confirmar o deploy e publicar as instruções de teste.",
+            "priority": ""
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Entrega à equipa de QA",
-            "detail": "Preparar uma lista de testes a partir do ticket após confirmar a publicação. A equipa de QA regista os resultados."
+            "detail": "O NAU prepara passos de teste para cada critério de aceitação. A equipa de QA executa os testes e regista os resultados."
+          },
+          {
+            "status": "planned",
+            "priority": "high",
+            "title": "Autonomia em tarefas complexas",
+            "detail": "Usar exemplos R1 e R2 para reduzir as repetições sem alargar o acesso a ficheiros protegidos."
           },
           {
             "status": "planned",
@@ -84,7 +90,7 @@
           {
             "status": "available",
             "title": "Do Jira ao pull request",
-            "detail": "O piloto já entregou uma alteração ao site. Uma pessoa decide se a integra.",
+            "detail": "Um pedido aprovado pode dar origem a um pull request com testes. A equipa decide se o integra.",
             "priority": ""
           },
           {
@@ -119,10 +125,10 @@
             "priority": "high"
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Proteger o pedido aprovado",
-            "detail": "Distinguir atualizações de estado autorizadas de mudanças de âmbito antes de permitir a escrita no Jira."
+            "detail": "Antes de atualizar o Jira, o NAU valida a aprovação original e confirma que os requisitos se mantêm. Verifica se já existe um comentário de QA para evitar duplicados."
           },
           {
             "status": "planned",
@@ -211,10 +217,10 @@
         "text": "Adaptar o processo à equipa e validar entregas entre projetos.",
         "items": [
           {
-            "status": "active",
-            "priority": "high",
-            "title": "Controlador NAU versionado",
-            "detail": "Validar o controlador leve antes de migrar o site e as duas bibliotecas para uma única instalação."
+            "status": "available",
+            "priority": "",
+            "title": "Separação entre motor e controladores",
+            "detail": "Cada controlador fixa uma versão do motor comum e define os repositórios, limites e verificações dos seus projetos."
           },
           {
             "status": "active",
@@ -229,22 +235,22 @@
             "detail": "Identificar testes unitários junto dos componentes ou numa pasta de testes separada."
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Instalação noutro projeto Vue",
-            "detail": "Validar o piloto num segundo projeto com Jira, GitHub Actions e Docker, com perfis específicos do projeto."
+            "detail": "Um segundo projeto Vue usou Jira, GitHub Actions e Docker com configuração e testes próprios."
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Perfis de fluxo de trabalho",
-            "detail": "O perfil assistido permite comentários com aprovação humana. As mudanças de estado dependem da configuração da equipa."
+            "detail": "Cada equipa configura os estados do Jira e as ações permitidas. Publicar instruções e passar para Ready for QA exige permissões explícitas."
           },
           {
             "status": "planned",
             "priority": "medium",
             "title": "Novas tecnologias",
-            "detail": "Depois do piloto Vue, validar outros perfis de aplicação com os mesmos controlos."
+            "detail": "Estender as proteções e os testes usados em Vue e React a outras tecnologias."
           },
           {
             "status": "planned",
@@ -253,10 +259,10 @@
             "priority": "medium"
           },
           {
-            "status": "exploring",
+            "status": "available",
             "title": "Vue e React",
-            "detail": "O piloto usa Vue. O perfil React tem testes locais e falta validá-lo numa entrega real.",
-            "priority": "medium"
+            "detail": "As duas aplicações de exemplo receberam uma alteração revista por pull request. Cada uma usou o seu perfil de testes.",
+            "priority": ""
           },
           {
             "status": "exploring",
@@ -295,7 +301,7 @@
     "priorityLabel": "Prioridade",
     "all": "Tudo",
     "allPriorities": "Todas as prioridades",
-    "empty": "Nenhuma execução corresponde a estes filtros. Experimenta alterar um filtro. Para ver todas as execuções, seleciona «Limpar filtros».",
+    "empty": "Não há itens com estes filtros.",
     "states": {
       "active": "Em desenvolvimento",
       "planned": "Planeado",
@@ -323,7 +329,7 @@
         "does": "O Product Owner descreve o que deve mudar e como a equipa vai verificar o resultado.",
         "owner": "Product Owner",
         "example": "O pedido era tornar explícito, em português e inglês, que a entrega era assistida por IA.",
-        "summary": "A equipa define o pedido. Ready for AI inicia a validação."
+        "summary": "Uma pessoa aprova o pedido ao movê-lo para Ready for AI. O controlador confirma a aprovação antes de iniciar o trabalho."
       },
       "box": {
         "name": "Agente isolado",
@@ -351,7 +357,7 @@
         "does": "A decisão é da equipa. O agente não pode aprovar nem integrar o PR.",
         "owner": "Revisor e Product Owner",
         "example": "Exceção do piloto",
-        "summary": "Uma pessoa decide se integra a alteração."
+        "summary": "A equipa decide o que integrar. A entrega a QA depende da confirmação do deploy."
       }
     },
     "reposTitle": "Três repositórios, um destino por execução",
@@ -474,7 +480,7 @@
         },
         "merge": {
           "title": "Integrar",
-          "text": "Após a revisão e os testes, a equipa integra a alteração no ramo principal."
+          "text": "Após a integração, o NAU confirma o deploy. Com aprovação humana, publica instruções de teste no Jira antes de mover o pedido para Ready for QA."
         }
       }
     }
@@ -489,7 +495,7 @@
       "average": "Custo médio conhecido",
       "coverage": "Execuções visíveis com custo registado · {known} de {total}"
     },
-    "empty": "Nenhuma execução corresponde a estes filtros. Seleciona «Limpar filtros» para ver todas as execuções.",
+    "empty": "Nenhuma execução corresponde a estes filtros. Experimenta alterar um filtro. Para ver todas as execuções, seleciona «Limpar filtros».",
     "clearFilters": "Limpar filtros",
     "filters": {
       "outcome": "Resultado",
@@ -820,8 +826,8 @@
     },
     "hero": {
       "kicker": "AI Delivery Sandbox · Prova de conceito",
-      "title": "Do ticket ao pull request",
-      "lead": "A equipa aprova o ticket no Jira. A IA propõe código num ambiente isolado. Testes independentes verificam a alteração e a equipa decide o que integrar.",
+      "title": "Do ticket à equipa de QA",
+      "lead": "A equipa aprova o pedido no Jira. O Codex propõe uma alteração em isolamento. A equipa revê o código testado e decide o que integrar. Após o deploy, o NAU envia instruções de teste para o Jira.",
       "howItWorks": "Explorar passo a passo",
       "worksWith": "Funciona com",
       "replay": "Repetir animação",
@@ -873,22 +879,22 @@
     },
     "team": {
       "title": "Onde estamos e o que se segue",
-      "text": "Uma entrega no nau-web. Ainda é cedo para estimar a poupança de tempo.",
+      "text": "O site já chegou a Ready for QA. Precisamos de mais entregas para medir a poupança de tempo.",
       "plans": [
         {
           "phase": "Demonstrado",
-          "title": "Do Jira ao PR",
-          "text": "O NAU-4 passou as seis verificações no nau-web. O responsável integrou o PR #4 sem revisão formal, uma exceção do piloto."
+          "title": "Do Jira a QA",
+          "text": "No NAU-17, a equipa reviu e integrou o PR #36. Após confirmar o deploy, o NAU publicou instruções de teste no Jira e moveu o pedido para Ready for QA."
         },
         {
           "phase": "Próximo passo",
-          "title": "Escolha do repositório",
-          "text": "Testar a seleção automática de um único repositório, com um limite de custo. Se o destino for ambíguo, pedir esclarecimentos."
+          "title": "Autonomia e custo",
+          "text": "Reduzir as repetições em tarefas R1 e R2 e acompanhar o custo total de cada pedido ao longo das tentativas."
         },
         {
-          "phase": "Planeado, sem data",
-          "title": "Jira e bibliotecas",
-          "text": "Atualizar o estado no Jira e validar entregas nas duas bibliotecas. Comparar custo, tempo e retrabalho com entregas manuais."
+          "phase": "Demonstrado",
+          "title": "Vue e React",
+          "text": "Os exemplos em Vue e React receberam alterações através do mesmo motor. Falta validar as entregas nas duas bibliotecas partilhadas."
         },
         {
           "phase": "Planeado, sem data",

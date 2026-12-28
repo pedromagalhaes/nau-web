@@ -24,7 +24,7 @@
     "dark": "Dark theme"
   },
   "footer": {
-    "text": "From ticket to pull request, see how an agent proposes changes to this site and the team decides what to merge.",
+    "text": "Follow a change to this site from Jira approval through code review to the handoff to QA.",
     "repo": "Pipeline on GitHub",
     "explore": "Explore",
     "resources": "Resources",
@@ -38,11 +38,11 @@
     "capturedAt": "Data captured {date}"
   },
   "roadmap": {
-    "intro": "The pilot delivers changes for human review. We are connecting delivery events to each team’s workflow. Priorities are provisional.",
+    "intro": "The website delivery flow now reaches Ready for QA. Our priorities are to reduce retries and limit total cost per ticket before adding more stacks.",
     "phases": [
       {
         "label": "Autonomy",
-        "title": "From ticket to human review",
+        "title": "From ticket to QA",
         "text": "Propose changes, resolve ambiguity and track delivery.",
         "items": [
           {
@@ -52,22 +52,28 @@
             "detail": "Identify the stage and rule behind a refusal without exposing ticket content."
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Delivery Events",
-            "detail": "The pilot checks when work starts, a PR opens or delivery stops. A local command verifies merge and deployment against GitHub."
+            "detail": "NAU tracks the start of work, pull requests and blocked deliveries. It verifies merges and deployments against GitHub."
           },
           {
-            "status": "active",
+            "status": "available",
             "title": "Jira updates",
-            "detail": "Post a summary on the ticket and update its status only when the team allows it.",
-            "priority": "high"
+            "detail": "With human approval, the service account moves the ticket from Ready for AI to Ready for QA only after verified deployment and publication of test instructions.",
+            "priority": ""
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "QA handoff",
-            "detail": "Prepare a checklist from the ticket after verifying the deployment. QA records the actual results."
+            "detail": "NAU prepares test steps for each acceptance criterion. QA runs the tests and records the results."
+          },
+          {
+            "status": "planned",
+            "priority": "high",
+            "title": "Autonomy on complex tasks",
+            "detail": "Use R1 and R2 examples to reduce retries without expanding access to protected files."
           },
           {
             "status": "planned",
@@ -84,7 +90,7 @@
           {
             "status": "available",
             "title": "Jira to pull request",
-            "detail": "The pilot delivered a website change. A person decides whether to merge it.",
+            "detail": "An approved ticket can produce a tested pull request. The team decides whether to merge it.",
             "priority": ""
           },
           {
@@ -119,10 +125,10 @@
             "priority": "high"
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Protect approved requests",
-            "detail": "Distinguish authorised status updates from changes to the agreed scope before enabling Jira writes."
+            "detail": "Before updating Jira, NAU checks the original approval and verifies that the requirements have not changed. It checks for an existing QA comment to avoid duplicates."
           },
           {
             "status": "planned",
@@ -211,10 +217,10 @@
         "text": "Adapt delivery to each team and validate changes across projects.",
         "items": [
           {
-            "status": "active",
-            "priority": "high",
-            "title": "Versioned NAU controller",
-            "detail": "Validate the lightweight controller before moving the website and both libraries to one installation."
+            "status": "available",
+            "priority": "",
+            "title": "Engine and controller separation",
+            "detail": "Each controller pins a version of the shared engine and defines the repositories, limits and checks for its projects."
           },
           {
             "status": "active",
@@ -229,22 +235,22 @@
             "detail": "Locate unit tests alongside components or in a separate test folder."
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Installation in another Vue project",
-            "detail": "Validate the pilot in a second project with Jira, GitHub Actions and Docker using project-specific profiles."
+            "detail": "A second Vue project used Jira, GitHub Actions and Docker with its own configuration and tests."
           },
           {
-            "status": "active",
-            "priority": "high",
+            "status": "available",
+            "priority": "",
             "title": "Workflow Profiles",
-            "detail": "The assisted profile allows comments with human approval. Status changes depend on the team’s configuration."
+            "detail": "Teams configure Jira states and permitted actions. Publishing instructions and moving to Ready for QA require explicit permissions."
           },
           {
             "status": "planned",
             "priority": "medium",
             "title": "More technology stacks",
-            "detail": "After the Vue pilot, validate more application profiles with the same safeguards."
+            "detail": "Extend the safeguards and tests used for Vue and React to other stacks."
           },
           {
             "status": "planned",
@@ -253,10 +259,10 @@
             "priority": "medium"
           },
           {
-            "status": "exploring",
+            "status": "available",
             "title": "Vue and React",
-            "detail": "The pilot uses Vue. The React profile has local tests and still needs a live delivery.",
-            "priority": "medium"
+            "detail": "Both example applications received a reviewed change through a pull request. Each used its own test profile.",
+            "priority": ""
           },
           {
             "status": "exploring",
@@ -295,7 +301,7 @@
     "priorityLabel": "Priority",
     "all": "All",
     "allPriorities": "All priorities",
-    "empty": "No runs match these filters. Try changing one filter. To see all runs, select “Clear filters”.",
+    "empty": "No items match these filters.",
     "states": {
       "active": "In development",
       "planned": "Planned",
@@ -323,7 +329,7 @@
         "does": "The Product Owner describes what should change and how the team will verify the result.",
         "owner": "Product Owner",
         "example": "The request was to make AI assistance explicit in both the English and Portuguese homepage copy.",
-        "summary": "The team defines the request. Ready for AI starts validation."
+        "summary": "A person approves the ticket in Ready for AI. The controller checks that approval before starting work."
       },
       "box": {
         "name": "Isolated agent",
@@ -351,7 +357,7 @@
         "does": "The team decides. The agent cannot approve or merge the PR.",
         "owner": "Reviewer and Product Owner",
         "example": "Pilot exception",
-        "summary": "A person decides whether to merge the change."
+        "summary": "The team decides what to merge. QA follows a verified deployment."
       }
     },
     "reposTitle": "Three repositories, one target per run",
@@ -474,7 +480,7 @@
         },
         "merge": {
           "title": "Merge",
-          "text": "After review and checks, the team merges the change into the main branch."
+          "text": "After merge, NAU verifies deployment. With human approval, it posts test instructions in Jira before moving the ticket to Ready for QA."
         }
       }
     }
@@ -489,7 +495,7 @@
       "average": "Average known cost",
       "coverage": "Visible runs with a recorded cost · {known} of {total}"
     },
-    "empty": "No runs match these filters. Select “Clear filters” to see all runs.",
+    "empty": "No runs match these filters. Try changing one filter. To see all runs, select “Clear filters”.",
     "clearFilters": "Clear filters",
     "filters": {
       "outcome": "Outcome",
@@ -824,8 +830,8 @@
     },
     "hero": {
       "kicker": "AI Delivery Sandbox · Proof of concept",
-      "title": "From ticket to pull request",
-      "lead": "Your team approves a Jira ticket. AI proposes code in isolation. Independent checks test the change. Your team decides what to merge.",
+      "title": "From ticket to QA",
+      "lead": "Your team approves a Jira ticket. Codex proposes a change in isolation. People review the tested code and decide what to merge. After deployment, NAU sends test instructions to Jira.",
       "howItWorks": "Explore step by step",
       "worksWith": "Works with",
       "replay": "Replay animation",
@@ -877,22 +883,22 @@
     },
     "team": {
       "title": "Where we are and what comes next",
-      "text": "One delivery in nau-web. It’s too early to estimate time savings.",
+      "text": "The website has reached Ready for QA. We still need more deliveries to measure time savings.",
       "plans": [
         {
           "phase": "Demonstrated",
-          "title": "From Jira to PR",
-          "text": "NAU-4 passed all six checks in nau-web. The owner merged PR #4 without formal review as a one-off pilot exception."
+          "title": "Jira to QA",
+          "text": "For NAU-17, the team reviewed and merged PR #36. After deployment was verified, NAU posted test instructions in Jira and moved the ticket to Ready for QA."
         },
         {
           "phase": "Next step",
-          "title": "Repository selection",
-          "text": "Test automatic selection of a single repository with a spending limit. Ask for clarification when the target is ambiguous."
+          "title": "Autonomy and cost",
+          "text": "Reduce retries on R1 and R2 tasks and track the total cost of each ticket across attempts."
         },
         {
-          "phase": "Planned, no dates yet",
-          "title": "Jira and libraries",
-          "text": "Update Jira status and validate deliveries in both libraries. Compare cost, time and rework with manual delivery."
+          "phase": "Demonstrated",
+          "title": "Vue and React",
+          "text": "Separate Vue and React examples received changes through the same engine. The next step is to validate both shared libraries."
         },
         {
           "phase": "Planned, no date yet",
