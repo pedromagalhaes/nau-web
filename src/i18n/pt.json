@@ -905,38 +905,73 @@
     }
   },
   "install": {
-    "intro": "Experimenta o NAU numa aplicação Vue. Começa com um ticket fictício e confirma que o projeto passa nos testes sem usar IA.",
-    "scope": "Usa um repositório público de demonstração e dados fictícios. O piloto ainda não suporta repositórios de destino privados nem pedidos confidenciais.",
-    "kit": "Configuração de exemplo",
+    "intro": "Liga uma aplicação Vue ao Jira através do GitHub Actions. Usa um ticket fictício para verificar os acessos, a aprovação humana e os testes antes de gastar em IA.",
+    "scope": "Usa dois repositórios públicos e dados fictícios. Este piloto não suporta repositórios de destino privados nem pedidos confidenciais.",
+    "kit": "Ficheiros do exemplo",
     "controller": "Controlador · nau-controller",
     "target": "Aplicação · storefront",
     "guide": "Consultar o guia técnico",
-    "limit": "O modo manual de QA está limitado a uma alteração específica do nau-web. Para abrir um PR noutro projeto com IA, o responsável tem de autorizar a entrega e o orçamento em separado.",
+    "limit": "O ensaio termina antes de criar um PR. Para experimentar o Codex mais tarde, configura a chave do modelo no controlador e autoriza a entrega em separado. O exemplo limita cada execução a 0,25 USD. A publicação de comentários e as transições no Jira exigem configuração e permissões próprias. O modo manual de QA está reservado a um cenário específico do nau-web.",
+    "checkLabel": "Como confirmar",
     "steps": [
       {
-        "title": "Verificar a aplicação",
-        "text": "Escolhe uma aplicação Vue 3 com pnpm e Playwright. Confirma as versões de Node e pnpm e os comandos de testes exigidos pelo perfil vue/web.",
-        "check": "A equipa consegue executar os testes antes de ligar o NAU."
+        "title": "Verificar a aplicação Vue",
+        "text": "Vamos chamar storefront à aplicação. Antes de a ligar ao NAU, confirma que a equipa consegue instalar as dependências, compilar o projeto e correr os testes.",
+        "summary": "Requisitos do perfil vue/web",
+        "details": [
+          "Confirma que o projeto declara Vue 3 em dependencies ou peerDependencies. Inclui AGENTS.md com as regras do projeto e guarda pnpm-lock.yaml na raiz.",
+          "Usa as versões do motor selecionado pelo template. Nesta versão, indica 24.15.0 em .nvmrc e pnpm@12.30.1 em packageManager no package.json.",
+          "Executa pnpm install --frozen-lockfile. Depois corre os scripts lint, format:check, type-check, test, build-only e test:e2e com pnpm. O Playwright usa playwright.config.ts e os testes em e2e/."
+        ],
+        "check": "Os seis comandos passam na versão atual da aplicação. Resolve eventuais falhas antes de testar o NAU."
       },
       {
-        "title": "Preparar o GitHub",
-        "text": "Usa o nau-controller-template para criar o nau-controller. Mantém a aplicação separada, na mesma organização e com o mesmo nome de ramo principal. Usa GitHub Actions com Linux e Docker.",
-        "check": "Protege o ramo principal e o registo run-log. Limita a GitHub App aos dois repositórios."
+        "title": "Preparar os dois repositórios",
+        "text": "Cria nau-controller a partir de nau-controller-template. O controlador coordena as entregas. O código da aplicação continua em storefront.",
+        "summary": "Acessos e proteções no GitHub",
+        "details": [
+          "Mantém os dois repositórios na mesma conta ou organização, com o mesmo nome de ramo principal, por exemplo main. Ativa o GitHub Actions com Linux e Docker.",
+          "Instala uma GitHub App dedicada apenas nestes dois repositórios. No controlador, em Settings → Secrets and variables → Actions, cria a variável AI_AGENT_APP_CLIENT_ID e o segredo AI_AGENT_APP_PRIVATE_KEY.",
+          "Exige revisão humana e verificações no ramo principal de cada repositório. Cria o ramo run-log no controlador e restringe a escrita à aplicação de entrega. Não lhe dês permissão para contornar as regras de main.",
+          "Em storefront, cria as etiquetas risk:R0, risk:R1, risk:R2 e risk:R3. O controlador vai verificar se existem."
+        ],
+        "check": "A GitHub App tem acesso apenas ao controlador e à aplicação. Os ramos protegidos e as quatro etiquetas estão visíveis no GitHub."
       },
       {
-        "title": "Adaptar os dois ficheiros",
-        "text": "No controlador, substitui os exemplos de organização, operador, aplicação e projeto Jira em nau.platform.yml. Na raiz da aplicação, coloca nau.config.yml. Guarda as credenciais apenas nas definições do GitHub Actions.",
-        "check": "Valida os dois perfis localmente com os comandos do guia técnico."
+        "title": "Fazer corresponder os dois ficheiros",
+        "text": "O controlador identifica os repositórios autorizados. Cada aplicação declara a tecnologia e o perfil de testes que utiliza.",
+        "summary": "Onde colocar cada ficheiro",
+        "details": [
+          "Na raiz de nau-controller, edita o nau.platform.yml que vem com o template. Substitui os exemplos pelos nomes reais da conta, do controlador, do operador, da GitHub App e do ramo principal.",
+          "Em repositories, a entrada storefront: vue/web associa o nome curto do repositório ao perfil. Se a aplicação tiver outro nome, usa esse nome também no Jira.",
+          "Na raiz de storefront, adiciona nau.config.yml com version igual a 1, stack igual a vue e profile igual a web. Podes descarregar o exemplo nesta página.",
+          "No controlador, adapta a secção jira ao projeto descrito no passo seguinte. Mantém o perfil advisory. Depois de rever e integrar a configuração, executa PR checks no separador Actions do controlador."
+        ],
+        "check": "PR checks passa no controlador. O ensaio do passo 5 verifica também se o perfil da aplicação corresponde ao autorizado."
       },
       {
-        "title": "Ligar o Jira",
-        "text": "Mapeia os campos e a transição de aprovação da equipa. No exemplo, o projeto APP usa Backlog → Approved. Configura a leitura do Jira e identifica a pessoa autorizada a aprovar.",
-        "check": "O perfil advisory permite testar o fluxo sem publicar comentários nem alterar estados."
+        "title": "Ligar o Jira e definir quem aprova",
+        "text": "O exemplo usa o projeto APP e a passagem de Backlog para Approved. Adapta estes nomes ao fluxo da equipa.",
+        "summary": "Campos, credenciais e aprovação",
+        "details": [
+          "No Jira, usa campos de seleção única para o destino e o tipo de pedido. O exemplo chama-lhes Application e Category. Inclui storefront nas opções de Application. Mapeia os nomes exatos em nau.platform.yml.",
+          "Mapeia o campo de texto multilinha Acceptance criteria. Também podes escrever os critérios numa secção “Critérios de aceitação” na descrição e deixar o campo vazio.",
+          "No GitHub Actions do controlador, define JIRA_CLOUD_ID nas variáveis. Guarda JIRA_EMAIL e JIRA_API_TOKEN como segredos de uma conta com acesso de leitura ao ticket e ao histórico.",
+          "Guarda em JIRA_APPROVER_ID o identificador da conta Atlassian da pessoa que vai mudar o estado. Define os estados de origem e destino em workflow.approval. Deixa JIRA_DELIVERY_APPROVAL por definir."
+        ],
+        "check": "O nome do destino coincide no Jira e no controlador. O perfil advisory permite validar o pedido sem publicar comentários nem alterar estados."
       },
       {
-        "title": "Ensaiar uma entrega",
-        "text": "No GitHub Actions, executa Jira target delivery em access. Cria um ticket fictício para storefront, pede a aprovação humana e executa Jira intake em transition.",
-        "check": "Confirma o repositório, a aprovação e os testes da versão atual. O ensaio termina sem PR e sem custos de IA."
+        "title": "Ensaiar uma entrega sem IA",
+        "text": "No separador Actions de nau-controller, verifica os acessos antes de pedir a aprovação. Assim, a equipa tem tempo para corrigir a configuração.",
+        "summary": "Ordem das verificações",
+        "details": [
+          "Executa Jira target delivery em modo access para storefront. Deixa os campos do ticket vazios. Confirma o acesso da GitHub App, as proteções, o ramo run-log e as etiquetas.",
+          "Cria um ticket fictício em APP. Por exemplo, pede uma mensagem quando a pesquisa não devolve produtos. Indica o resultado esperado e escolhe storefront como destino.",
+          "Executa Jira intake em modo preview com a chave do ticket. Confirma o destino e os requisitos antes de mudar o estado.",
+          "A pessoa autorizada move o ticket de Backlog para Approved. Se a automação já lançou a validação, acompanha essa execução. Caso contrário, executa Jira intake em modo transition de imediato. A aprovação tem uma validade de 15 minutos."
+        ],
+        "check": "Confirma que a aprovação e os testes da versão atual de storefront passaram. Termina aqui, sem escolher deliver, chamar um modelo ou abrir um PR de entrega."
       }
     ]
   }

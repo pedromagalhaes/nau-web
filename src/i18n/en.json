@@ -909,38 +909,73 @@
     }
   },
   "install": {
-    "intro": "Try NAU with one Vue application. Start with a fictional ticket and check that the project passes its tests without using AI.",
-    "scope": "Use a public demo repository and fictional data. The pilot does not yet support private target repositories or confidential requests.",
-    "kit": "Sample configuration",
+    "intro": "Connect a Vue application to Jira through GitHub Actions. Use a fictional ticket to check access, human approval and tests before spending anything on AI.",
+    "scope": "Use two public repositories and fictional data. This pilot does not support private target repositories or confidential requests.",
+    "kit": "Example files",
     "controller": "Controller · nau-controller",
     "target": "Application · storefront",
     "guide": "Read the technical guide",
-    "limit": "Manual QA is limited to one specific nau-web change. Opening an AI-generated PR in another project requires separate approval for delivery and spending.",
+    "limit": "The rehearsal stops before a PR is created. To try Codex later, configure the model key in the controller and authorise delivery separately. The example limits each run to USD 0.25. Posting comments and changing Jira statuses require separate configuration and permissions.Manual QA mode is reserved for a specific nau-web scenario.",
+    "checkLabel": "How to verify",
     "steps": [
       {
-        "title": "Check the application",
-        "text": "Choose a Vue 3 application with pnpm and Playwright. Check the Node and pnpm versions and test scripts required by the vue/web profile.",
-        "check": "The team can run the tests before connecting NAU."
+        "title": "Check the Vue application",
+        "text": "We’ll call the application storefront. Before connecting it to NAU, make sure your team can install dependencies, build the application and run its tests.",
+        "summary": "Requirements for vue/web",
+        "details": [
+          "Declare Vue 3 in dependencies or peerDependencies. Include the project rules in AGENTS.md and commit pnpm-lock.yaml at the repository root.",
+          "Match the versions pinned by the engine used in the template. For this revision, set .nvmrc to 24.15.0 and packageManager in package.json to pnpm@12.30.1.",
+          "Run pnpm install --frozen-lockfile. Then use pnpm to run lint, format:check, type-check, test, build-only and test:e2e. Playwright needs playwright.config.ts and tests in e2e/."
+        ],
+        "check": "All six checks pass on the current application. Fix any failures before testing NAU."
       },
       {
-        "title": "Prepare GitHub",
-        "text": "Use nau-controller-template to create nau-controller. Keep the application separate, under the same owner with the same default branch name. Use GitHub Actions with Linux and Docker.",
-        "check": "Protect the default branch and run-log. Limit the GitHub App to these two repositories."
+        "title": "Prepare both repositories",
+        "text": "Create nau-controller from nau-controller-template. The controller coordinates deliveries. Your application code stays in storefront.",
+        "summary": "GitHub access and protections",
+        "details": [
+          "Keep both repositories under the same account or organisation. Use the same default branch name, such as main. Enable GitHub Actions with Linux and Docker.",
+          "Install a dedicated GitHub App on these two repositories only. In the controller, open Settings → Secrets and variables → Actions. Add AI_AGENT_APP_CLIENT_ID as a variable and AI_AGENT_APP_PRIVATE_KEY as a secret.",
+          "Require human review and checks on both default branches. Create the run-log branch in the controller and restrict writes to the delivery App. Give it no exceptions to the rules on main.",
+          "Create four labels in storefront. The controller checks for risk:R0, risk:R1, risk:R2 and risk:R3."
+        ],
+        "check": "The GitHub App can access only the controller and application. You can see the branch protections and all four labels in GitHub."
       },
       {
-        "title": "Adapt the two files",
-        "text": "Replace the example organisation, operator, application and Jira project in the controller’s nau.platform.yml. Place nau.config.yml at the application root. Keep credentials in GitHub Actions settings only.",
-        "check": "Validate both profiles locally with the commands in the technical guide."
+        "title": "Match the two configuration files",
+        "text": "The controller lists approved repositories. Each application declares its framework and test profile.",
+        "summary": "Where each file belongs",
+        "details": [
+          "Edit the template’s nau.platform.yml at the root of nau-controller. Replace the sample owner, controller name, operator login, GitHub App slug and default branch.",
+          "Under repositories, storefront: vue/web maps the short repository name to its profile. If your application has a different name, use that name in Jira too.",
+          "Add nau.config.yml at the root of storefront. Set version to 1, stack to vue and profile to web. You can download the example on this page.",
+          "In the controller, adapt the jira section to the project described in the next step. Keep the advisory profile. After reviewing and merging the configuration, run PR checks from the controller’s Actions tab."
+        ],
+        "check": "PR checks passes in the controller. The rehearsal in step 5 also verifies that the application matches its approved profile."
       },
       {
-        "title": "Connect Jira",
-        "text": "Map the team’s fields and approval transition. The example uses Backlog → Approved in project APP. Configure read access to Jira and identify the authorised reviewer.",
-        "check": "The advisory profile lets you check the workflow without posting comments or changing statuses."
+        "title": "Connect Jira and choose an approver",
+        "text": "The example uses project APP and a transition from Backlog to Approved. Substitute the names your team uses.",
+        "summary": "Fields, credentials and approval",
+        "details": [
+          "Use single-select Jira fields for the target and request type. The example calls them Application and Category. Add storefront as an Application option. Map the exact field names in nau.platform.yml.",
+          "Map the multiline Acceptance criteria field. You can also use an “Acceptance criteria” section in the description and leave the field empty.",
+          "In the controller’s Actions settings, add JIRA_CLOUD_ID as a variable. Store JIRA_EMAIL and JIRA_API_TOKEN as secrets for an account that can read the ticket and its history.",
+          "Set the JIRA_APPROVER_ID secret to the Atlassian account ID of the person who will change the status. Map the source and destination statuses in workflow.approval. Leave JIRA_DELIVERY_APPROVAL unset."
+        ],
+        "check": "The target name matches in Jira and the controller. The advisory profile lets you check the request without posting comments or changing statuses."
       },
       {
-        "title": "Rehearse a delivery",
-        "text": "In GitHub Actions, run Jira target delivery in access mode. Create a fictional ticket for storefront, obtain human approval and run Jira intake in transition mode.",
-        "check": "Confirm the repository, approval and baseline tests. The rehearsal ends without a PR or AI spend."
+        "title": "Rehearse a delivery without AI",
+        "text": "Use the Actions tab in nau-controller to check access before requesting approval. This gives the team time to fix configuration issues.",
+        "summary": "Which checks to run and when",
+        "details": [
+          "Run Jira target delivery in access mode for storefront. Leave the ticket fields empty. Check GitHub App access, branch protection, run-log and the risk labels.",
+          "Create a fictional ticket in APP. For example, request a message when a product search returns no results. Describe the expected outcome and select storefront as the target.",
+          "Run Jira intake in preview mode with the ticket key. Check the target and requirements before changing the status.",
+          "Have the authorised person move the ticket from Backlog to Approved. If automation already started validation, follow that run. Otherwise, immediately run Jira intake in transition mode. Approval is valid for 15 minutes."
+        ],
+        "check": "Confirm that approval and the tests on the current version of storefront passed. Stop here without selecting deliver, calling a model or opening a delivery PR."
       }
     ]
   }
