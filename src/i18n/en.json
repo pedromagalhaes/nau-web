@@ -295,7 +295,7 @@
     "priorityLabel": "Priority",
     "all": "All",
     "allPriorities": "All priorities",
-    "empty": "No items match these filters.",
+    "empty": "No runs match these filters. Try changing one filter. To see all runs, select “Clear filters”.",
     "states": {
       "active": "In development",
       "planned": "Planned",

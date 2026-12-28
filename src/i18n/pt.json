@@ -295,7 +295,7 @@
     "priorityLabel": "Prioridade",
     "all": "Tudo",
     "allPriorities": "Todas as prioridades",
-    "empty": "Não há itens com estes filtros.",
+    "empty": "Nenhuma execução corresponde a estes filtros. Experimenta alterar um filtro. Para ver todas as execuções, seleciona «Limpar filtros».",
     "states": {
       "active": "Em desenvolvimento",
       "planned": "Planeado",
