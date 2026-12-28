@@ -131,12 +131,18 @@ test('opens the bilingual roadmap from the footer on mobile', async ({ page }) =
   await expect(
     milestone.locator('dd').filter({ hasText: 'without exposing ticket content' }),
   ).toBeVisible()
-  await expect(milestone.locator('dd').filter({ hasText: 'pilot checks' })).toBeVisible()
+  await expect(
+    milestone
+      .locator('dd')
+      .filter({ hasText: 'moves the ticket from Ready for AI to Ready for QA' }),
+  ).toBeVisible()
   await page.getByTestId('lang-pt').click()
   await expect(
     milestone.locator('dd').filter({ hasText: 'sem expor o conteúdo do ticket' }),
   ).toBeVisible()
-  await expect(milestone.locator('dd').filter({ hasText: 'piloto identifica' })).toBeVisible()
+  await expect(
+    milestone.locator('dd').filter({ hasText: 'passa o pedido de Ready for AI para Ready for QA' }),
+  ).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
