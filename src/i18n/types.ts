@@ -311,7 +311,8 @@ export interface SiteCopy {
   install: {
     intro: string
     scope: string
-    steps: { title: string; text: string; check: string }[]
+    checkLabel: string
+    steps: { title: string; text: string; summary: string; details: string[]; check: string }[]
     kit: string
     controller: string
     target: string

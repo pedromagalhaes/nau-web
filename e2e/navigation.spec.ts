@@ -145,12 +145,21 @@ test('opens the bilingual installation guide and serves the pilot files', async 
   await page.getByRole('contentinfo').getByRole('link', { name: 'Installation' }).click()
   await expect(page).toHaveURL(/#\/install$/)
   await expect(page.locator('main ol li')).toHaveCount(5)
+  const steps = page.locator('main ol details')
+  await expect(steps).toHaveCount(5)
+  for (const step of await steps.all()) {
+    await step.locator('summary').click()
+    await expect(step.locator('p').first()).toBeVisible()
+  }
+  await expect(steps.last()).toContainText('preview')
   await expect(page.getByRole('link', { name: 'nau-controller-template' })).toHaveAttribute(
     'href',
     'https://github.com/pedromagalhaes/nau-controller-template',
   )
   await page.getByTestId('lang-pt').click()
   await expect(page.locator('main h1')).toHaveText('Instalação')
+  await expect(steps.last().locator('p').last()).toContainText('15 minutos')
+  await expect(steps.last().locator('p').last()).toBeVisible()
   await expect(page.locator('main aside')).toContainText('dados fictícios')
   for (const [file, content] of [
     ['nau.platform.yml', 'storefront: vue/web'],

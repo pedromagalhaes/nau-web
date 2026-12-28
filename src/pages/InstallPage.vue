@@ -17,7 +17,14 @@ const files = { controller: 'nau.platform.yml', target: 'nau.config.yml' }
         <div>
           <h2>{{ step.title }}</h2>
           <p>{{ step.text }}</p>
-          <p class="check">{{ step.check }}</p>
+          <details>
+            <summary>{{ step.summary }}</summary>
+            <p v-for="detail in step.details" :key="detail">{{ detail }}</p>
+          </details>
+          <p class="check">
+            <strong>{{ t.install.checkLabel }}</strong>
+            {{ step.check }}
+          </p>
         </div>
       </li>
     </ol>
@@ -60,6 +67,27 @@ li {
   gap: var(--space-4);
   padding-block: var(--space-6);
   border-bottom: 1px solid var(--color-border);
+}
+li > div {
+  min-width: 0;
+}
+details {
+  margin-block: var(--space-3);
+}
+summary {
+  cursor: pointer;
+  color: var(--color-accent);
+  font-weight: 600;
+  padding-block: var(--space-2);
+}
+details p {
+  border-inline-start: 2px solid var(--color-border);
+  padding-inline-start: var(--space-4);
+  margin-block: var(--space-3);
+}
+.check strong {
+  display: block;
+  color: var(--color-text);
 }
 li:first-child {
   padding-top: 0;
